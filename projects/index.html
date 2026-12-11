@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#000;--grey:#9e9e9e;--pink:#FF0099}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.45}
+  a{color:inherit;text-decoration:none}
+
+  /* menu: identical to the publications page */
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:10;font-size:17px;
+      background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l{font-weight:400}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+  main{padding:120px 1.2vw 120px calc(1.2vw + 4px)}
+  .jump{display:flex;gap:28px;margin:0 0 70px 30vw;font-size:13px;color:var(--grey)}
+  .jump a:hover{color:var(--pink)}
+
+  section{display:grid;grid-template-columns:30vw 1fr;margin-bottom:90px}
+  section h2{font-weight:400;font-style:italic;font-size:15px;padding-top:2px}
+  .rows{border-top:1px solid #000}
+  .row{display:grid;grid-template-columns:1.6fr 1.3fr .9fr 70px;gap:20px;padding:12px 0 13px;border-bottom:1px solid #e6e6e6;transition:color .25s}
+  .row .t{font-style:italic}
+  .row .m,.row .y{color:var(--grey)}
+  .row .y{text-align:right}
+  a.row:hover{color:var(--pink)} a.row:hover .m,a.row:hover .y{color:var(--pink)}
+  .row .go{opacity:0;transition:opacity .2s} a.row:hover .go{opacity:1}
+  .soon{color:var(--grey);padding:12px 0;border-bottom:1px solid #e6e6e6}
+  .soon i{color:var(--ink)}
+
+  /* the photo that follows the cursor */
+  #peek{position:fixed;left:0;top:0;width:220px;pointer-events:none;z-index:20;opacity:0;
+        transform:translate(0,-50%) scale(.92);transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  #peek.on{opacity:1;transform:translate(0,-50%) scale(1)}
+  #peek img{display:block;width:100%}
+
+  @media (max-width:699px){
+    nav{font-size:12px;height:44px}
+    nav a{top:15px}
+    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    main{padding:90px 14px 80px}
+    .jump{margin:0 0 44px;gap:18px}
+    section{grid-template-columns:1fr;margin-bottom:60px}
+    section h2{margin-bottom:10px}
+    .row{grid-template-columns:1fr auto;gap:2px 12px}
+    .row .t{grid-column:1/-1}
+    .row .go{display:none}
+    .row .thumb{grid-column:1/-1;width:60%;margin-top:8px}
+    #peek{display:none}
+  }
+  @media (min-width:700px){ .row .thumb{display:none} }
+</style>
+</head>
+<body>
+<nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l on" href="https://lescieur.xyz/work/" target="_top">projects</a>
+  <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav>
+
+<main>
+  <div class="jump"><a href="#exhibitions">exhibitions</a><a href="#editions">editions</a><a href="#graphic">graphic work</a></div>
+  <div id="list"></div>
+</main>
+<div id="peek"><img alt=""></div>
+
+<script>
+/* ===== EDIT YOUR PROJECTS HERE =====
+   t = title · m = what it is / where · y = year · href = its readymag page (leave "" if none yet)
+   img = the photo that floats beside the cursor (and shows under the title on phones) */
+const SITE="https://lescieur.xyz";
+const SECTIONS=[
+  {id:"exhibitions", name:"exhibitions", rows:[
+    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:""},
+    {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/01.jpg"},
+    {t:"porosidades", m:"spain · co-curator, exhibitor", y:"2022", href:"", img:""},
+  ]},
+  {id:"editions", name:"editions", rows:[
+    {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"../images/drought-erosion/01.jpg"},
+    {t:"This Is Where We Are", m:"artist's book, with joseph grigely", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/03.jpg"},
+    {t:"the tick, the tell, the […]", m:"riso publication, saic mavcs", y:"2025", href:"/thetick/", img:"../images/the-tick-the-tell/01.jpg"},
+  ]},
+  {id:"graphic", name:"graphic work", soon:["posters", "records", "email templates"]},
+];
+
+const list=document.getElementById('list');
+for(const s of SECTIONS){
+  const rows = s.rows ? s.rows.map(r=>{
+      const tag=r.href?'a':'div', link=r.href?` href="${SITE}${r.href}" target="_top"`:'';
+      return `<${tag} class="row"${link} data-img="${r.img}"><span class="t">${r.t}</span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
+    : s.soon.map(x=>`<div class="soon"><i>${x}</i> · coming soon</div>`).join('');
+  list.insertAdjacentHTML('beforeend',`<section id="${s.id}"><h2>${s.name}</h2><div class="rows">${rows}</div></section>`);
+}
+
+const peek=document.getElementById('peek'), pimg=peek.querySelector('img');
+let px=0,py=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{px=e.clientX+40;py=e.clientY});
+(function loop(){cx+=(px-cx)*.18;cy+=(py-cy)*.18;peek.style.left=cx+'px';peek.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('.row').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{const u=r.dataset.img; if(!u)return; pimg.src=u; peek.classList.add('on')});
+  r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+});
+</script>
+</body>
+</html>
