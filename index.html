@@ -324,7 +324,10 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
     cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0);
     const fs=Math.min(W*.13,130), o=document.createElement('canvas'); o.width=W; o.height=H;
     const x=o.getContext('2d'); x.font=`${fs}px "Noto Serif", serif`; x.textAlign='center'; x.textBaseline='middle';
-    x.fillText('cath lescieur',W/2, W<700? Math.min(H/2, H*.32+90) : H/2);   // phones: a bit higher, where the eye lands
+    // centre on the part of the box the device actually shows: on phones the embed can be taller than the
+    // screen, so use the screen's own height (minus the browser's bars) when that is smaller
+    const touch=matchMedia('(pointer:coarse)').matches, seen=touch? Math.min(H, (screen.availHeight||H) - 120) : H;
+    x.fillText('cath lescieur',W/2, seen/2);
     const d=x.getImageData(0,0,W,H).data; G=Math.max(4,Math.round(fs/22)); dots=[];
     for(let y=0;y<H;y+=G) for(let xx=0;xx<W;xx+=G){
       const a=d[(y*W+xx)*4+3]; if(a<60) continue;
