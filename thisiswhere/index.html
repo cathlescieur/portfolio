@@ -52,9 +52,9 @@
   .facts i{display:block;color:var(--c)}
   figure{margin:0} img{display:block}
   .cap{font-size:12px;color:var(--grey);margin-top:8px}
-  .sec{font-style:italic;color:var(--c);font-size:13px;margin:130px 0 18px}
+  .sec{font-style:italic;color:var(--c);font-size:13px;margin:90px 0 16px}
   /* the rosette: printed one riso plate at a time as you scroll */
-  .bloom{height:240vh;position:relative;margin-top:40px}
+  .bloom{height:150vh;position:relative;margin-top:40px}
   .bloom .pin{position:sticky;top:62px;height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center}
   .bloom svg{width:min(70vh,82vw);height:auto;overflow:visible}
   .bloom g.plate{mix-blend-mode:multiply;transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -64,8 +64,8 @@
   .txt p{margin-bottom:1em}
   .buy{display:inline-block;margin-top:6px;font-size:14px;color:var(--c);border-bottom:1px solid currentColor}
   /* spreads, each with a loupe */
-  .spreads{display:flex;flex-direction:column;gap:110px;align-items:center}
-  .sp{width:min(1100px,100%)} .sp.cov{width:min(420px,70%)}
+  .spreads{display:grid;grid-template-columns:1fr 2.4fr;gap:40px 1.6vw;align-items:end}
+  .sp{width:100%} .sp.wide{grid-column:1/-1}
   .lz{position:relative;cursor:none;overflow:hidden}
   .lz img{width:100%}
   .lens{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .25s;
@@ -74,7 +74,7 @@
   .hint{font-size:12px;color:var(--grey);text-align:center;margin:-70px 0 70px}
   .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
   .three img{width:100%;aspect-ratio:1;object-fit:cover}
-  @media (max-width:699px){ .txt{grid-template-columns:1fr;font-size:14px} .three{grid-template-columns:1fr 1fr} .spreads{gap:50px} .lz{cursor:auto} .lens{display:none} .hint{display:none} .bloom{height:180vh} }
+  @media (max-width:699px){ .spreads{grid-template-columns:1fr} .txt{grid-template-columns:1fr;font-size:14px} .three{grid-template-columns:1fr 1fr} .spreads{gap:50px} .lz{cursor:auto} .lens{display:none} .hint{display:none} .bloom{height:130vh} }
 @media (max-width:699px){ .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;margin:22px 0 32px!important} .facts>div{display:block;position:relative;padding-left:96px} .facts>div>i{position:absolute;left:0;top:0} h1{font-size:28px!important} }
 </style></head><body>
 <nav>
@@ -101,7 +101,7 @@
       <p>As Joseph’s research assistant, I designed the book with him, and its structure carries the argument. The essay is printed on narrower kraft leaves bound between full-width image pages, so every spread holds two levels at once and reading becomes a crossing from one to the other. The text is set in Luciole, a typeface made for readers with low vision.</p>
       <p><a class="buy" href="https://antennebooks.com/products/this-is-where-we-are" target="_blank" rel="noopener">get the book at antenne books ↗</a></p></div>
   <p class="sec">the book</p>
-  <div class="spreads"><figure class="sp cov"><div class="lz"><img src="img/tiwwa-spread-00-cover.jpg" alt="cover" loading="lazy"><span class="lens"></span></div><figcaption class="cap">cover</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-01-pp2-3.jpg" alt="pages 2–3" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 2–3</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-02-pp4-5.jpg" alt="pages 4–5" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 4–5</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-04-centerfold-pp8-9.jpg" alt="centerfold, screen printed by Lézard Graphique" loading="lazy"><span class="lens"></span></div><figcaption class="cap">centerfold, screen printed by Lézard Graphique</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-05-pp14-15.jpg" alt="pages 14–15" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 14–15</figcaption></figure></div>
+  <div class="spreads"><figure class="sp cov"><div class="lz"><img src="img/tiwwa-spread-00-cover.jpg" alt="cover" loading="lazy"><span class="lens"></span></div><figcaption class="cap">cover</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-01-pp2-3.jpg" alt="pages 2–3" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 2–3</figcaption></figure><figure class="sp wide"><div class="lz"><img src="img/tiwwa-spread-04-centerfold-pp8-9.jpg" alt="centerfold, screen printed by Lézard Graphique" loading="lazy"><span class="lens"></span></div><figcaption class="cap">centerfold, screen printed by Lézard Graphique</figcaption></figure></div>
   <p class="hint" style="margin-top:20px">move over a spread to look through the loupe</p>
   <p class="sec">making it</p>
   <div class="three"><figure><img class="zoom" src="img/02-rosette-pattern.jpg" alt=""><figcaption class="cap">rosette pattern</figcaption></figure><figure><img class="zoom" src="img/04-loupe-detail.jpg" alt=""><figcaption class="cap">under the loupe</figcaption></figure><figure><img class="zoom" src="img/07-centerfold-detail.jpg" alt=""><figcaption class="cap">centerfold, detail</figcaption></figure></div>
@@ -120,7 +120,7 @@ INKS.forEach((c,k)=>{ const g=document.createElementNS(NS,'g'); g.setAttribute('
   g.style.opacity=0; ros.appendChild(g); plates.push(g); });
 const bl=document.getElementById('bloom'), pn=document.getElementById('pn');
 function bloom(){ const r=bl.getBoundingClientRect(), t=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
-  let shown=0; plates.forEach((g,k)=>{ const s=Math.max(0,Math.min(1,t*7-k)); if(s>0)shown++;
+  let shown=0; plates.forEach((g,k)=>{ const s=Math.max(0,Math.min(1,t*6.5-k)); if(s>0)shown++;
     const off=(1-s)*30*(k%2?1:-1); g.style.opacity=s; g.style.transform=`translate(${off}px,${-off*.6}px) rotate(${(1-s)*-40}deg) scale(${.6+.4*s})`; });
   pn.textContent=shown; }
 addEventListener('scroll',bloom,{passive:true}); bloom();
