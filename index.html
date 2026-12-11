@@ -246,9 +246,14 @@ const ph=(s,n,w=600,h=800)=>Array.from({length:n},(_,i)=>`https://picsum.photos/
 
 // size:[width,height] in inches = the real page size (cards & flipbook use it)
 const PAPER={cotton:"cotton paper",natural:"natural uncoated",riso:"risograph",satin:"satin coated",gloss:"gloss",xerox:"photocopy",plastic:"laminated",bond:"bond paper",newsprint:"newsprint",passport:"security paper",silk:"silk",cardstock:"cardstock",linen:"linen"};
+function specOf(w){
+  if(w.spec) return w.spec;
+  const mm=v=>Math.round(v*25.4), [a,b]=w.size||[8.5,11];
+  return `${w.pages.length} pages · ${mm(a)} × ${mm(b)} mm · printed on ${PAPER[w.paper]||'paper'}`;
+}
 const editorial = [   // newest → oldest · thesis:true = highlighted
-  {paper:"cotton", thesis:true, title:"drought & erosion: desperately seeking utopia", meta:"digital thesis publication, mavcs, saic, 2026", size:[8.5,11], pages:seq("drought-erosion",86)},
-  {paper:"natural", format:"spreads", title:"This Is Where We Are", meta:"artist's book, co-designed with joseph grigely, palais de tokyo, paris, 2026", size:[5.5,8.5], pages:seq("this-is-where-we-are",7)},
+  {paper:"cotton", thesis:true, title:"drought & erosion: desperately seeking utopia", meta:"digital thesis publication, mavcs, saic, 2026", spec:"digital, not printed · 86 pages · letter (216 × 279 mm)", size:[8.5,11], pages:seq("drought-erosion",86)},
+  {paper:"natural", format:"spreads", title:"This Is Where We Are", meta:"artist's book, co-designed with joseph grigely, palais de tokyo, paris, 2026", spec:"32 pages · 170 × 270 mm · softcover", size:[6.69,10.63], pages:seq("this-is-where-we-are",7)},
   {paper:"riso", title:"the tick, the tell, the […]", meta:"riso publication, (saic mavs) 2025", size:[7.75,9], pages:seq("the-tick-the-tell",48)},
   {paper:"satin", title:"learning together: art education & community", meta:"mediation guide, gallery 400, chicago, 2024", size:[8.5,11], pages:seq("learning-together",16)},
   {paper:"gloss", title:"camp mix", meta:"essay, 2023", size:[8.5,11], pages:seq("camp-mix",22)},
@@ -258,7 +263,7 @@ const editorial = [   // newest → oldest · thesis:true = highlighted
   {paper:"newsprint", title:"guía rosi de una deriva: fronteras afectivas", meta:"guide, december 2020", size:[8.5,11], pages:seq("guia-rosi",16)},
   {paper:"passport", title:"pasaporte jazzatlán", meta:"festival passport, festival internacional jazzatlán, puebla, 2019", size:[8.5,11], pages:seq("pasaporte-jazzatlan",34)},
   {paper:"silk", title:"jazzatlán", meta:"festival dossier, festival internacional jazzatlán, puebla, 2019", size:[8.5,11], pages:seq("jazzatlan",9)},
-  {paper:"cardstock", format:"accordion", title:"memoria: reconstrucción del retrato de mi gemelo cholulteca…", meta:"accordion book, design proposal, museo amparo, 2018", size:[5.51,8.46], pages:seq("memoria-de-mi-hermano-cholulteca",60)},
+  {paper:"cardstock", format:"accordion", title:"memoria: reconstrucción del retrato de mi gemelo cholulteca…", meta:"accordion book, design proposal, museo amparo, 2018", spec:"never printed · 140 × 215 mm", size:[5.51,8.46], pages:seq("memoria-de-mi-hermano-cholulteca",60)},
   {paper:"linen", binding:"top", title:"threads", meta:"essay, saic, 2024", size:[11,8.5], pages:seq("threads",28)},
 ];
 
@@ -273,7 +278,7 @@ editorial.forEach((work,idx)=>{
   const el=document.createElement('div');
   el.className=`item zine p-${work.paper||'bond'}${work.thesis?' thesis':''}${work.binding==='top'?' top':''}`; el.style.setProperty('--tilt','0deg');
   el.dataset.type='zine'; el.dataset.i=idx;
-  const lab=`<div class="label"><i>${work.title}</i><span>${work.meta||'publication'}<br><span class="paperlabel">printed on ${PAPER[work.paper]||'paper'}</span></span></div>`;
+  const lab=`<div class="label"><i>${work.title}</i><span>${work.meta||'publication'}<br><span class="paperlabel">${specOf(work)}</span></span></div>`;
   if(work.format==="accordion"){
     el.innerHTML=work.pages.slice(0,5).map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2};background-image:url(${u})"></div>`).join('')+lab;
     el.classList.add('accordion');
