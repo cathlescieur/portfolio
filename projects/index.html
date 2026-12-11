@@ -61,7 +61,7 @@
     .row .thumb{grid-column:1/-1;width:72%;margin-top:10px;display:block}
     #peek{display:none}
   }
-  .row .thumb{display:none!important}
+  @media (min-width:1000px){ .row .thumb{display:none!important} }
 
 
   .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);transform:translateY(-2px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
@@ -87,21 +87,24 @@
   .row .t span.tt{display:inline}
 
 
-  /* phones + iPad: one picture at the top that changes to whichever project you've scrolled to */
+  /* phones + iPad: a tidy index — a small picture on the left, the words on the right, like a contact sheet */
   @media (max-width:999px){
-    main{padding:96px 5vw 50vh}
-    .jump{margin:0 0 28px;gap:18px}
-    section{margin:0 0 54px}
-    section h2{margin-bottom:8px}
-    #peek{display:block!important;position:sticky;top:62px;left:auto;width:100%;height:32vh;transform:none;margin:0 0 26px;z-index:3;background:#fff;padding-top:8px}
-    #peek img{object-position:left center}
-    .row{grid-template-columns:1fr auto;gap:2px 16px;padding:9px 0;align-items:baseline}
-    .row .t{grid-column:1/-1;font-size:clamp(19px,3.2vw,26px)}
-    .row .m,.row .y{font-size:12px}
-    .row .go{display:none}
-    .tt .mark{display:none}
-    .row.cur{color:var(--c)} .row.cur .m,.row.cur .y{color:var(--c)} .row.cur .dot{transform:translateY(-2px) scale(1.6)}
-    .soon i{font-size:clamp(19px,3.2vw,26px)}
+    main{padding:96px 5vw 60px}
+    .jump{margin:0 0 30px;gap:18px;font-size:13px}
+    section{margin:0 0 46px}
+    section h2{margin-bottom:12px}
+    #peek{display:none!important}
+    .row{display:grid!important;grid-template-columns:clamp(64px,16vw,110px) 1fr;grid-template-rows:auto auto auto;column-gap:16px;row-gap:3px;padding:12px 0;align-items:start;border-top:1px solid #eee}
+    .row .thumb{display:block!important;grid-column:1;grid-row:1/4;width:100%;aspect-ratio:1;object-fit:cover;margin:0;border-radius:2px;filter:grayscale(.15)}
+    .row .t{grid-column:2;font-size:clamp(18px,3vw,24px);line-height:1.2}
+    .row .m{grid-column:2;font-size:12px;line-height:1.4}
+    .row .y{grid-column:2;font-size:12px;text-align:left}
+    .row .go,.tt .mark{display:none}
+    .row .dot{width:7px;height:7px;margin-right:2px}
+    .row .t{gap:9px}
+    .row:active,.row:hover{color:var(--c)}
+    .soon{border-top:1px solid #eee;padding:12px 0}
+    .soon i{font-size:clamp(18px,3vw,24px)}
   }
 </style>
 </head>
@@ -157,7 +160,7 @@ show(rowsAll.find(r=>r.dataset.img)?.dataset.img);   // start with the first pro
 function spy(){ if(innerWidth>=1000) return; let best=null,bd=1e9; const mid=innerHeight*.62;
   rowsAll.forEach(r=>{ const b=r.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-mid); if(d<bd){bd=d;best=r;} });
   rowsAll.forEach(r=>r.classList.toggle('cur',r===best)); if(best) show(best.dataset.img); }
-addEventListener('scroll',spy,{passive:true}); addEventListener('resize',spy); setTimeout(spy,300);
+
 </script>
 </body>
 </html>
