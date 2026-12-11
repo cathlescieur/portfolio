@@ -85,7 +85,8 @@
   .fade{position:fixed;inset:0;pointer-events:none;z-index:5;
         background:radial-gradient(ellipse at 65% 45%,transparent 35%,rgba(255,255,255,.9) 100%),
                    linear-gradient(to top,#fff 0%,rgba(255,255,255,0) 38%)}
-  .hero{position:fixed;left:28px;bottom:36px;z-index:6;pointer-events:none;max-width:560px}
+  .hero{position:fixed;left:28px;bottom:36px;z-index:6;pointer-events:none;max-width:none}
+  .hero .ln{white-space:nowrap}
   .hero h1{font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.3}
   .hero h1 em{color:var(--pink);transition:color .4s ease}
   .hint{position:fixed;right:28px;bottom:36px;z-index:6;font-size:10px;color:var(--grey)}
@@ -156,7 +157,7 @@
     nav a{top:15px}
     nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
     .hero{left:14px;right:14px;bottom:18px;max-width:none}
-    .hero h1{font-size:17px}
+    .hero h1{font-size:15px}
     .hint{display:none}
     .label{display:none}
     #viewer{gap:14px;padding:0 8px}
@@ -224,7 +225,7 @@
 <div id="intro"><canvas id="htc"></canvas></div>
 <div id="stage"><div id="plane"></div></div>
 <div class="fade"></div>
-<div class="hero"><h1>artist and writer working across artistic research,<br><em>editorial projects</em>, and exhibitions.</h1></div>
+<div class="hero"><h1><span class="ln">artist and writer working across</span><br><span class="ln"><em>editorial projects</em> and artistic research.</span></h1></div>
 <div class="hint">publications, newest to oldest · drag to explore · click to read</div>
 
 <div id="zoom"><img id="zImg" alt=""><div class="zbar"><button id="zOut">−</button><span id="zPct">100%</span><button id="zIn">+</button><span>drag to move · scroll to zoom</span><button id="zClose">close ✕</button></div></div>
