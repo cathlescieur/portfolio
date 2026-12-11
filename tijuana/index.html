@@ -50,16 +50,20 @@
   .photos .trio{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
 
   .back{display:inline-block;margin-top:70px;font-size:13px}
-  .back:hover{color:var(--c)}
+  .back{color:var(--c)} .back:hover{text-decoration:underline}
+  nav .l.on,nav .l:hover{text-decoration-color:var(--c)}
+  .text a,.facts a{color:var(--c)}
 
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
     nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
     main{padding:80px 14px 60px}
+    h1{font-size:30px}
+    .facts{font-size:12px}
     h1 .mark{display:none}
     .facts{grid-template-columns:1fr;gap:12px;margin:26px 0 30px}
-    .text{grid-template-columns:1fr;font-size:16px;margin:40px 0 50px}
+    .text{grid-template-columns:1fr;font-size:14px;line-height:1.55;margin:36px 0 44px;gap:14px}
     .photos,.photos .trio{grid-template-columns:1fr}
   }
 </style>
@@ -73,12 +77,12 @@
 </nav>
 
 <main>
-  <h1>tijuana's late party assistant<i class="mark"></i></h1>
+  <h1>tijuana's late party assistant</h1>
 
   <div class="facts">
     <div><i>Video performance</i>2020<br>4:10</div>
     <div><i>Context</i>Thesis presentation for <em>affective frontiers</em><br>BA Honors Thesis, UDLAP</div>
-    <div><i>With</i>the curatorial team of Reforma 917:<br>Queen-Tangerine, Professor Silence, and Capitán Trueno</div>
+    <div><i>With</i>the curatorial team of Reforma 917:<br>Daniela Arroyo, Gabriela Cortes, and Rodrigo “Roco” Cabral</div>
   </div>
 
   <div class="frame"><img src="img/tijuana.gif" alt="four video windows from the performance"></div>
@@ -92,7 +96,7 @@
     <div class="col">
       <p>An afectography is a self-made aesthetic that grows from a fracture. It lets each of us read images through memories, real or invented, and as they unravel we write our history together. Friends who listen to K-pop and remake it far from where it was produced, spilling it into their own work across every format they can find, are building afectographies too.</p>
       <p>A remix works the same way: a recognizable arrangement, operating on a meta-level, that invites everyone to mix again and make new meaning. In <em>Remix Theory</em> (2012), Eduardo Navas describes the artist as curator-remixer, someone whose way of making resembles a curator's act of selection and sets up new relationships between viewer and author. For Navas, the borders between disciplines have mostly served to legitimize cultural authority; in the digital age, every activity belongs to one connected process of creation.</p>
-      <p>For this presentation, I asked the curatorial team of Reforma 917 to dance with me through their Zoom accounts and come to my party. Together we invented identities and scenarios that blurred the frontiers between disciplines and made new meanings through reappropriation.</p>
+      <p>For this presentation, I asked the curatorial team of Reforma 917, Daniela Arroyo, Gabriela Cortes, and Rodrigo “Roco” Cabral, to dance with me through their Zoom accounts and come to my party. Together we invented identities and scenarios that blurred the frontiers between disciplines and made new meanings through reappropriation.</p>
     </div>
   </div>
 
