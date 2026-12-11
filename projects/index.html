@@ -26,16 +26,17 @@
   .jump{display:flex;gap:28px;margin:0 0 70px 30vw;font-size:13px;color:var(--grey)}
   .jump a:hover{color:var(--pink)}
 
-  section{display:grid;grid-template-columns:30vw 1fr;margin-bottom:90px}
+  section{display:grid;grid-template-columns:30vw 1fr;margin-bottom:110px}
   section h2{font-weight:400;font-style:italic;font-size:15px;padding-top:2px}
-  .rows{border-top:1px solid #000}
-  .row{display:grid;grid-template-columns:1.6fr 1.3fr .9fr 70px;gap:20px;padding:12px 0 13px;border-bottom:1px solid #e6e6e6;transition:color .25s}
-  .row .t{font-style:italic}
+  .rows{}
+  .row{display:grid;grid-template-columns:1.6fr 1.3fr .9fr 70px;gap:20px;padding:7px 0;align-items:baseline;transition:color .25s}
+  .row .t{font-style:italic;font-size:22px;line-height:1.25;display:flex;align-items:baseline;gap:14px}
   .row .m,.row .y{color:var(--grey)}
   .row .y{text-align:right}
   a.row:hover{color:var(--pink)} a.row:hover .m,a.row:hover .y{color:var(--pink)}
   .row .go{opacity:0;transition:opacity .2s} a.row:hover .go{opacity:1}
-  .soon{color:var(--grey);padding:12px 0;border-bottom:1px solid #e6e6e6}
+  .soon{color:var(--grey);padding:7px 0;display:flex;align-items:baseline;gap:14px}
+  .soon i{font-size:22px}
   .soon i{color:var(--ink)}
 
   /* the photo that follows the cursor */
@@ -59,6 +60,14 @@
     #peek{display:none}
   }
   @media (min-width:700px){ .row .thumb{display:none} }
+
+  .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);transform:translateY(-2px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .row:hover .dot{transform:translateY(-2px) scale(1.6)}
+  a.row:hover{color:var(--c)} a.row:hover .m,a.row:hover .y{color:var(--c)}
+  #peek{width:200px;box-shadow:none}
+  #peek img{box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  #peek svg{display:none;width:120px;height:80px}
+  #peek.doodle img{display:none} #peek.doodle svg{display:block}
 </style>
 </head>
 <body>
@@ -73,7 +82,7 @@
   <div class="jump"><a href="#exhibitions">exhibitions</a><a href="#editions">editions</a><a href="#graphic">graphic work</a></div>
   <div id="list"></div>
 </main>
-<div id="peek"><img alt=""></div>
+<div id="peek"><img alt=""><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 30 C 16 27, 28 24, 40 21" stroke-width="2.2"/><path d="M45 9 L 48 33" stroke-width="3"/><path d="M36 15 L 57 27" stroke-width="3"/><path d="M37 27 L 56 14" stroke-width="3"/></svg></div>
 
 <script>
 /* ===== EDIT YOUR PROJECTS HERE =====
@@ -82,14 +91,14 @@
 const SITE="https://lescieur.xyz";
 const SECTIONS=[
   {id:"exhibitions", name:"exhibitions", rows:[
-    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:""},
-    {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/01.jpg"},
-    {t:"porosidades", m:"spain · co-curator, exhibitor", y:"2022", href:"", img:""},
+    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"", c:"#FF0099"},
+    {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/01.jpg", c:"#00AEEF"},
+    {t:"tijuana's last party", m:"assistant", y:"", href:"", img:"", c:"#FFD400"},
   ]},
   {id:"editions", name:"editions", rows:[
-    {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"../images/drought-erosion/01.jpg"},
-    {t:"This Is Where We Are", m:"artist's book, with joseph grigely", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/03.jpg"},
-    {t:"the tick, the tell, the […]", m:"riso publication, saic mavcs", y:"2025", href:"/thetick/", img:"../images/the-tick-the-tell/01.jpg"},
+    {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"../images/drought-erosion/01.jpg", c:"#141414"},
+    {t:"This Is Where We Are", m:"artist's book, with joseph grigely", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/03.jpg", c:"#00AEEF"},
+    {t:"the tick, the tell, the […]", m:"riso publication, saic mavcs", y:"2025", href:"/thetick/", img:"../images/the-tick-the-tell/01.jpg", c:"#FF0099"},
   ]},
   {id:"graphic", name:"graphic work", soon:["posters", "records", "email templates"]},
 ];
@@ -98,8 +107,8 @@ const list=document.getElementById('list');
 for(const s of SECTIONS){
   const rows = s.rows ? s.rows.map(r=>{
       const tag=r.href?'a':'div', link=r.href?` href="${SITE}${r.href}" target="_top"`:'';
-      return `<${tag} class="row"${link} data-img="${r.img}"><span class="t">${r.t}</span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
-    : s.soon.map(x=>`<div class="soon"><i>${x}</i> · coming soon</div>`).join('');
+      return `<${tag} class="row"${link} data-img="${r.img}" style="--c:${r.c}"><span class="t"><span class="dot"></span>${r.t}</span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
+    : s.soon.map(x=>`<div class="soon"><span class="dot" style="--c:#ddd"></span><i>${x}</i> · coming soon</div>`).join('');
   list.insertAdjacentHTML('beforeend',`<section id="${s.id}"><h2>${s.name}</h2><div class="rows">${rows}</div></section>`);
 }
 
@@ -107,8 +116,8 @@ const peek=document.getElementById('peek'), pimg=peek.querySelector('img');
 let px=0,py=0,cx=0,cy=0;
 addEventListener('mousemove',e=>{px=e.clientX+40;py=e.clientY});
 (function loop(){cx+=(px-cx)*.18;cy+=(py-cy)*.18;peek.style.left=cx+'px';peek.style.top=cy+'px';requestAnimationFrame(loop)})();
-document.querySelectorAll('.row').forEach(r=>{
-  r.addEventListener('mouseenter',()=>{const u=r.dataset.img; if(!u)return; pimg.src=u; peek.classList.add('on')});
+document.querySelectorAll('.row,.soon').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{const u=r.dataset.img; peek.style.color=getComputedStyle(r).getPropertyValue('--c'); peek.classList.toggle('doodle',!u); if(u)pimg.src=u; peek.classList.add('on')});
   r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
 });
 </script>
