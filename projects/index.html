@@ -80,10 +80,11 @@
   #peek svg{display:none!important}
   /* the hand-drawn mark, in the row's colour, appears beside the title on hover */
   .tt{position:relative}
-  .tt .mark{display:inline-block;vertical-align:middle;margin:-20px 0 -20px 10px;width:46px;height:50px;background:var(--c);
+  .tt .mark{display:inline-block;vertical-align:middle;margin:-20px 0 -20px 16px;width:40px;height:44px;background:var(--c);
     -webkit-mask:url(img/doodle.png) center/contain no-repeat;mask:url(img/doodle.png) center/contain no-repeat;
     opacity:0;transform:rotate(-25deg) scale(.4);transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
-  .row:hover .mark{opacity:1;transform:rotate(0) scale(1)}
+  .row:hover .mark{opacity:1;transform:rotate(-14deg) scale(1);animation:tilt 1.2s ease-in-out infinite alternate}
+  @keyframes tilt{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
   .row .t span.tt{display:inline}
 
 
@@ -106,6 +107,7 @@
     .soon{border-top:1px solid #eee;padding:12px 0}
     .soon i{font-size:clamp(18px,3vw,24px)}
   }
+@media (min-width:700px){main{padding-left:1.2vw!important;padding-right:1.2vw!important}}
 </style>
 </head>
 <body>

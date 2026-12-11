@@ -95,8 +95,8 @@
   #rd.on{display:block}
   #rd .rbar{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:20px;padding:0 1.6vw;font-size:13px}
   #rd .rt{margin-right:auto;color:#bbb} #rd .rn{color:#888;font-variant-numeric:tabular-nums} #rd .rx{cursor:pointer}
-  #rd .rpages{position:absolute;left:6vw;right:6vw;top:64px;bottom:28px;display:flex;justify-content:center;align-items:center;gap:0}
-  #rd .rpages img{max-height:100%;max-width:50%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff}
+  #rd .rpages{position:absolute;left:6vw;right:6vw;top:64px;bottom:44px;display:flex;justify-content:center;align-items:center;gap:0}
+  #rd .rpages img{max-height:calc(100vh - 120px);height:auto;max-width:50%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff}
   #rd .rpages img[hidden]{display:none}
   #rd .ra{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#eee;font-size:26px;cursor:pointer;padding:20px;font-family:inherit}
   #rd .prev{left:0} #rd .next{right:0}
@@ -135,6 +135,7 @@
     .reader .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;top:56px;height:calc(100vh - 70px)}
     .elsewhere{grid-template-columns:1fr}
   }
+@media (min-width:700px){main{padding-left:1.2vw!important;padding-right:1.2vw!important}}
 </style>
 </head>
 <body>
@@ -223,7 +224,7 @@
       <p class="note"><b>elsewhere</b></p>
       <div class="elsewhere">
         <img src="img/shot.jpg" alt="in case you come back, as a web page" loading="lazy">
-        <p>A poem from the thesis, <em>in case you come back</em>, was shown in <em>Scrolling Life</em>, a project by Iván Barajas Hurtado at Galería Santa Fe, Bogotá, 2026.</p>
+        <p>A poem from the thesis, <a href="https://scrollinglife.com/pages/pausa/in-case-you-come-back/" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor"><em>in case you come back</em></a>, was shown in <em>Scrolling Life</em>, a project by Iván Barajas Hurtado at Galería Santa Fe, Bogotá, 2026.</p>
       </div>
     </div>
 
@@ -315,6 +316,18 @@ const reader=document.getElementById('reader'), imgs=[...document.querySelectorA
 addEventListener('scroll',()=>{ const r=reader.getBoundingClientRect(), span=r.height-innerHeight;
   const t=Math.max(0,Math.min(.999,-r.top/Math.max(1,span))), i=Math.floor(t*imgs.length);
   imgs.forEach((m,k)=>m.classList.toggle('on',k===i)); cnum.textContent=String(i+1).padStart(2,'0'); cbar.style.width=((i+1)/imgs.length*100)+'%'; },{passive:true});
+
+// the maps: pick one up and move it around the table
+let zMap=10;
+document.querySelectorAll('.sheet').forEach(el=>{
+  let sx,sy,ox,oy,moved=false,down=false;
+  el.addEventListener('pointerdown',e=>{down=true;moved=false;el.setPointerCapture(e.pointerId);el.classList.add('held');el.style.zIndex=++zMap;
+    sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;});
+  el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+    el.style.left=(ox+dx)+'px';el.style.top=(oy+dy)+'px';});
+  el.addEventListener('pointerup',()=>{down=false;el.classList.remove('held');
+    if(!moved){const m=document.getElementById('mz');m.querySelector('img').src=el.querySelector('img').src;m.classList.add('on');}});
+});
 </script>
 </body>
 </html>

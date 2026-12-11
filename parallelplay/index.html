@@ -53,7 +53,7 @@
   .hero{width:100%;height:70vh;object-fit:cover;display:block}
   .lanes{display:grid;grid-template-columns:1fr 1fr;gap:3vw;position:relative;margin-bottom:90px}
   .lane{display:flex;flex-direction:column;gap:1.6vw}
-  .lane img{width:100%;display:block}
+  .lane figure{margin:0} .lane img{width:100%;display:block} .lane figcaption{font-size:12px;line-height:1.45;color:var(--grey);margin-top:7px}
   .lane h3{position:sticky;top:62px;z-index:3;background:#fff;font-weight:400;font-size:15px;padding:10px 0 8px;border-bottom:1px solid var(--c)} .lane h3 small{display:block;font-size:12px;color:var(--grey);font-style:italic}
   .posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;align-items:end}
   .posters img{width:100%;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -68,6 +68,7 @@
     .posters{grid-template-columns:1fr 1fr}
     .grid3{grid-template-columns:1fr 1fr}
   }
+@media (min-width:700px){main{padding-left:1.2vw!important;padding-right:1.2vw!important}}
 </style>
 </head>
 <body>
@@ -101,16 +102,28 @@
 
   <div class="page">
     
+    <div class="yarntext" style="max-width:720px;font-size:16px;line-height:1.6;margin:0 0 50px"><p><i style="color:var(--c)">yarn</i></p><p>My weavings come from <i>yarn</i>, an ongoing project about my grandmother: her life, her humor, her resilience, and how she made sense of everything that happened to her. Using the TC2 digital loom, I translate her photographs and words into pink, rose, and violet cloth, hung from wooden dowels with lace, ribbon, and pearls trailing below: the materials she worked with as a seamstress, and the things that still remind me of her.</p><p style="margin-top:1em">The project follows what Cristina Rivera Garza calls <i>necroescritura</i> (necrowriting): writing alongside the dead rather than about them. Through disappropriation, the story stays hers. The violence she endured is one thread among many, not the whole cloth. I’m not speaking for her. I’m rethreading her story with her, one thread at a time.</p></div>
     <div class="lanes" id="lanes">
       <div class="lane" id="l1">
-        <h3>my work <small>woven pieces by cath lescieur</small></h3>
-        <img class="zoom" src="img/643A4938.jpg" alt="" loading="lazy"><img class="zoom" src="img/4.jpg" alt="" loading="lazy"><img class="zoom" src="img/2.jpg" alt="" loading="lazy">
-        <img class="zoom" src="img/IMG_8891.jpg" alt="" loading="lazy"><img class="zoom" src="img/5.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9016-3.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_8972.jpg" alt="" loading="lazy">
+        <h3>yarn <small>cath lescieur</small></h3>
+        <figure><img class="zoom" src="img/6.jpg" alt="<i>HERSELF AND THE STARS!</i>, 2025. Jacquard weaving (TC2 loom), wool, 66 × 27 in." loading="lazy"><figcaption><i>HERSELF AND THE STARS!</i>, 2025. Jacquard weaving (TC2 loom), wool, 66 × 27 in.</figcaption></figure>
+        <figure><img class="zoom" src="img/3.jpg" alt="<i>Wedding portrait of my grandmother</i>, 2025. Pink risograph. 17 × 11 in." loading="lazy"><figcaption><i>Wedding portrait of my grandmother</i>, 2025. Pink risograph. 17 × 11 in.</figcaption></figure>
+        <figure><img class="zoom" src="img/4.jpg" alt="<i>i miss you so, so much</i>, 2025. Jacquard weaving (TC2 loom), wool. 18 × 27.5 in." loading="lazy"><figcaption><i>i miss you so, so much</i>, 2025. Jacquard weaving (TC2 loom), wool. 18 × 27.5 in.</figcaption></figure>
+        <figure><img class="zoom" src="img/2.jpg" alt="<i>Untitled</i>, 2025. Jacquard weaving (TC2 loom), wool. 10 × 24 in." loading="lazy"><figcaption><i>Untitled</i>, 2025. Jacquard weaving (TC2 loom), wool. 10 × 24 in.</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_9016-3.jpg" alt="Detail, <i>i miss you so, so much</i>" loading="lazy"><figcaption>Detail, <i>i miss you so, so much</i></figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_8891.jpg" alt="Detail, <i>HERSELF AND THE STARS!</i>" loading="lazy"><figcaption>Detail, <i>HERSELF AND THE STARS!</i></figcaption></figure>
       </div>
       <div class="lane" id="l2">
-        <h3>the show <small>works by the other artists in parallel play</small></h3>
-        <img class="zoom" src="img/4AC4D763-A62C-4CFF-B152-EDA2D2D2C341.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9208.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9082.jpg" alt="" loading="lazy">
-        <img class="zoom" src="img/IMG_7475-3.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9084.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9197.jpg" alt="" loading="lazy"><img class="zoom" src="img/3.jpg" alt="" loading="lazy">
+        <h3>the show <small>SAIC Galleries, Chicago, January 23–30, 2026</small></h3>
+        <figure><img class="zoom" src="img/IMG_9197.jpg" alt="Ian Gordon, detail" loading="lazy"><figcaption>Ian Gordon, detail</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_9084.jpg" alt="Exhibition zines" loading="lazy"><figcaption>Exhibition zines</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_9208.jpg" alt="Ian Gordon" loading="lazy"><figcaption>Ian Gordon</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_7372.jpg" alt="Rebekah Villacorta, installing" loading="lazy"><figcaption>Rebekah Villacorta, installing</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_8994.jpg" alt="Rebekah Villacorta, detail" loading="lazy"><figcaption>Rebekah Villacorta, detail</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_9090.jpg" alt="Rebekah Villacorta, detail" loading="lazy"><figcaption>Rebekah Villacorta, detail</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_9186.jpg" alt="Stickers, close up" loading="lazy"><figcaption>Stickers, close up</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_7475-3.jpg" alt="Archive boxes" loading="lazy"><figcaption>Archive boxes</figcaption></figure>
+        <figure><img class="zoom" src="img/IMG_9211.jpg" alt="Fiona and cath, opening night" loading="lazy"><figcaption>Fiona and cath, opening night</figcaption></figure>
       </div>
     </div>
   </div>
@@ -122,7 +135,7 @@
 
   <div class="page">
     <p class="note"><b>the room</b></p>
-    <div class="grid3"><img class="zoom" src="img/gradshow.jpg" alt="" loading="lazy"><img class="zoom" src="img/8C7EC035-966E-4256-AEE3-F0BAD1C42DEE.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9090.jpg" alt="" loading="lazy"></div>
+    <div class="grid3"><img class="zoom" src="img/gradshow.jpg" alt="" loading="lazy"><img class="zoom" src="img/8C7EC035-966E-4256-AEE3-F0BAD1C42DEE.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9082.jpg" alt="" loading="lazy"></div>
   </div>
 
   <div class="end"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>parallel play · 2026</span></div>
