@@ -78,6 +78,16 @@
   .reader .bar{height:2px;background:rgba(255,255,255,.15);margin-top:16px;width:70%}
   .reader .bar i{display:block;height:100%;width:0;background:currentColor;transition:width .3s}
 
+  .maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
+  .maps figure{margin:0;cursor:zoom-in}
+  .maps img{width:100%;display:block;border:1px solid #e6e6e6;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+  .maps figure:hover img{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+  .maps figcaption{font-size:12px;color:var(--grey);margin-top:8px}
+  #mz{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;overflow:auto;cursor:zoom-out}
+  #mz.on{display:block}
+  #mz img{display:block;margin:70px auto;width:min(92vw,1000px);box-shadow:0 10px 40px rgba(0,0,0,.1)}
+  #mz .x{position:fixed;right:2vw;top:18px;font-size:13px}
+  @media (max-width:699px){ .maps{grid-template-columns:1fr;gap:20px} }
   .frame{background:#000;padding:3vw}
   .frame img{display:block;width:100%}
 
@@ -155,6 +165,16 @@
     </div>
   </div>
 
+
+  <div class="page">
+    <p class="note"><b>maps</b><br>diagrams map the theory as a set of conversations. click to read.</p>
+    <div class="maps">
+      <figure><img src="img/map-1.jpg" alt="map: Hegel, Marx, Adorno, Bloch, Muñoz" loading="lazy"><figcaption>dialectics, from Hegel to Muñoz</figcaption></figure>
+      <figure><img src="img/map-2.jpg" alt="map: Freud and Bloch, wish content" loading="lazy"><figcaption>wish content: Freud / Bloch</figcaption></figure>
+      <figure><img src="img/map-3.jpg" alt="map: abstract and concrete utopia" loading="lazy"><figcaption>abstract / concrete utopia, warm and cool streams</figcaption></figure>
+    </div>
+  </div>
+
   <!-- from here the page turns black, like the book's confession pages -->
   <section id="dark">
     <div class="page">
@@ -197,6 +217,7 @@
   </section>
 </main>
 
+<div id="mz"><span class="x">close ✕</span><img alt=""></div>
 <script>
 /* ---------- the eroding title ----------
    the words are drawn once, broken into grains, and the grains blow off to the right as you scroll,
@@ -254,6 +275,11 @@ new IntersectionObserver(es=>document.body.classList.toggle('night',es[0].isInte
 /* "read the whole publication": leave a note for the publications page (same site, so it can read it), then go home;
    the wall sees the note and opens this book straight away */
 document.getElementById('readall').addEventListener('click',()=>{ try{ localStorage.setItem('openPublication','drought-erosion'); }catch(e){} });
+
+/* ---------- maps open big ---------- */
+const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
+document.querySelectorAll('.maps img').forEach(m=>m.addEventListener('click',()=>{ mzi.src=m.src; mz.classList.add('on'); mz.scrollTop=0; }));
+mz.addEventListener('click',()=>mz.classList.remove('on')); addEventListener('keydown',e=>{ if(e.key==='Escape') mz.classList.remove('on') });
 
 /* ---------- spreads turn as you scroll ---------- */
 const reader=document.getElementById('reader'), imgs=[...document.querySelectorAll('#stack img')], cnum=document.getElementById('cnum'), cbar=document.getElementById('cbar');
