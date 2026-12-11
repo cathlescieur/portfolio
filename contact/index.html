@@ -70,6 +70,31 @@
   .toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;font:12px -apple-system,sans-serif;padding:6px 12px;border-radius:12px;opacity:0;transition:opacity .3s}
   .toast.on{opacity:1}
   @media (max-width:699px){ .stage{padding:70px 10px 14px;align-items:stretch} .phone{border-width:5px;border-radius:26px;box-shadow:5px 5px 0 #FF0099;height:calc(100vh - 90px);min-height:0} .thread{font-size:15px} }
+
+  /* realism: titanium frame, side buttons, dynamic island, status bar, home bar */
+  .phone{border:0!important;padding:11px;background:linear-gradient(145deg,#d9d6d1,#8f8b85 40%,#cfccc6 70%,#7c7873);border-radius:56px!important;box-shadow:12px 12px 0 #FF0099,inset 0 0 0 1.5px rgba(255,255,255,.5)!important}
+  .screen{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:46px;overflow:hidden;position:relative;outline:5px solid #050505}
+  .btn{position:absolute;width:4px;background:#8f8b85;border-radius:2px}
+  .btn.a{left:-3px;top:110px;height:28px}.btn.b{left:-3px;top:160px;height:52px}.btn.c{left:-3px;top:222px;height:52px}.btn.d{right:-3px;top:180px;height:80px}
+  .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px;z-index:5}
+  .status{height:48px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0 34px;font:600 15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#f6f6f6}
+  .status .ic{display:flex;gap:5px;align-items:center}
+  .bars{display:flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:3px;background:#000;border-radius:1px}
+  .batt{width:25px;height:12px;border:1.3px solid #999;border-radius:4px;padding:1.5px;position:relative}.batt i{display:block;height:100%;width:78%;background:#000;border-radius:2px}
+  .top{position:relative;border-top:0!important;background:#f6f6f6!important;padding-top:2px!important}
+  .back{position:absolute;left:12px;top:16px;color:#007aff;font:400 30px/1 -apple-system,sans-serif}
+  .av{background:linear-gradient(#a5a5ab,#86868c)!important;font:600 18px -apple-system,sans-serif!important;font-style:normal!important}
+  .top b{font-size:12px!important}
+  .top b::after{content:" ›";color:#8e8e93}
+  .stamp{align-self:center;font:500 11px -apple-system,sans-serif;color:#8e8e93;margin:2px 0 6px}
+  .bar{padding-bottom:8px!important;border-top:0!important}
+  .plus{width:32px;height:32px;border-radius:50%;background:#e9e9eb;color:#8e8e93;display:flex;align-items:center;justify-content:center;font:300 24px -apple-system,sans-serif;flex:none}
+  .bar button{background:#007aff!important} .out{background:#007aff!important}
+  .home{height:5px;width:130px;background:#000;border-radius:3px;margin:4px auto 8px}
+  @media (max-width:699px){ .phone{padding:7px;border-radius:40px!important;box-shadow:6px 6px 0 #FF0099!important} .screen{border-radius:34px;outline-width:4px} .btn{display:none} }
+  .bar input{min-width:0}
+  .back{font-size:34px!important;top:10px!important;left:10px!important;font-weight:300!important}
+  @media (max-width:699px){ .island{width:84px;height:24px;top:9px} .status{padding:4px 18px 0 26px;font-size:13px;height:40px} .av{width:40px;height:40px} }
 </style></head><body>
 <nav>
   <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
@@ -77,14 +102,18 @@
   <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
   <a class="l on" href="https://lescieur.xyz/contact/" target="_top">contact</a>
 </nav>
-<div class="stage"><div class="phone">
-  <div class="top"><div class="av">c</div><b>cath lescieur</b><span>iMessage</span></div>
-  <div class="thread" id="th"><div class="typing" id="ty"><i></i><i></i><i></i></div></div>
-  <form class="bar" id="f"><input id="msg" placeholder="say hi…" autocomplete="off"><button id="go" disabled aria-label="send">↑</button></form>
+<div class="stage"><div class="phone"><i class="btn a"></i><i class="btn b"></i><i class="btn c"></i><i class="btn d"></i><div class="screen">
+  <div class="island"></div>
+  <div class="status"><span id="clock">9:41</span><span class="ic"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.6 6.6 0 0 1 9.2 0l-1.1 1.1a5 5 0 0 0-7 0zM1.2 4.6a9.8 9.8 0 0 1 13.6 0l-1.1 1.1a8.2 8.2 0 0 0-11.4 0z"/></svg><span class="batt"><i></i></span></span></div>
+  <div class="top"><span class="back">‹</span><div class="av">CL</div><b>cath lescieur</b></div>
+  <div class="thread" id="th"><div class="stamp">iMessage<br>Today <span id="now"></span></div><div class="typing" id="ty"><i></i><i></i><i></i></div></div>
+  <form class="bar" id="f"><span class="plus">+</span><input id="msg" placeholder="iMessage" autocomplete="off"><button id="go" disabled aria-label="send">↑</button></form>
+  <div class="home"></div>
   <div class="toast" id="toast">copied ✓</div>
-</div></div>
+</div></div></div>
 <script>
 const th=document.getElementById('th'), ty=document.getElementById('ty'), toast=document.getElementById('toast');
+const _d=new Date(),_t=_d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); document.getElementById('clock').textContent=_t.replace(/\s?[AP]M/i,''); document.getElementById('now').textContent=_t;
 const EMAIL='cathlescieur@gmail.com';
 const MSGS=[
   'hi! it’s cath 👋',
