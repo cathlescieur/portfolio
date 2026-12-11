@@ -194,6 +194,23 @@
   .face{position:absolute;inset:0;backface-visibility:hidden;background:#f7f5f0 center/cover no-repeat}
   .leaf.vis .face{box-shadow:0 3px 14px rgba(0,0,0,.08)}
   .face.back{transform:rotateY(180deg)}
+
+  /* page turn: the leaf lifts, bends and shades like paper instead of swinging like a board */
+  .leaf.turn-f{animation:pageF .9s cubic-bezier(.45,.05,.25,1) both}
+  .leaf.turn-b{animation:pageB .9s cubic-bezier(.45,.05,.25,1) both}
+  @keyframes pageF{0%{transform:rotateY(0)}
+    35%{transform:rotateY(-55deg) skewY(-2.5deg) scaleX(.96) translateZ(14px)}
+    60%{transform:rotateY(-110deg) skewY(2deg) scaleX(.97) translateZ(18px)}
+    100%{transform:rotateY(-180deg)}}
+  @keyframes pageB{0%{transform:rotateY(-180deg)}
+    40%{transform:rotateY(-125deg) skewY(2deg) scaleX(.97) translateZ(18px)}
+    65%{transform:rotateY(-70deg) skewY(-2.5deg) scaleX(.96) translateZ(14px)}
+    100%{transform:rotateY(0)}}
+  .leaf .face .shade{position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.06) 30%,rgba(255,255,255,.18) 55%,rgba(0,0,0,.1))}
+  .leaf.turn-f .face .shade,.leaf.turn-b .face .shade{animation:shade .9s ease both}
+  @keyframes shade{0%,100%{opacity:0}45%{opacity:1}}
+  .book.top .leaf.turn-f,.book.top .leaf.turn-b{animation:none}
   /* postcard back: lines + caption like a written card */
   .face.card-back{background:#fff;padding:8%;display:grid;grid-template-columns:1fr 1fr;gap:8%}
   .card-back .msg{font-style:italic;font-size:14px;line-height:1.7;border-right:1px solid #ddd;padding-right:8%}
@@ -428,7 +445,7 @@ function build(faces){ // faces: array of [frontHTML, backHTML]
   book.innerHTML=''; leaves=[]; cur=0;
   faces.forEach(([f,b])=>{
     const l=document.createElement('div'); l.className='leaf';
-    l.innerHTML=`<div class="face front" ${f}><i class="fs"></i></div><div class="face back ${b.cls||''}" ${b.attr||''}>${b.html||''}<i class="fs"></i></div>`;
+    l.innerHTML=`<div class="face front" ${f}><i class="fs"></i><i class="shade"></i></div><div class="face back ${b.cls||''}" ${b.attr||''}>${b.html||''}<i class="fs"></i><i class="shade"></i></div>`;
     l.onclick=()=>go(l.classList.contains('flipped')?-1:1);
     book.appendChild(l); leaves.push(l);
   });
@@ -477,7 +494,7 @@ function update(){
     if(slides){l.classList.remove('flipped');l.style.visibility='visible';l.style.transition='opacity .5s';l.style.opacity=k===cur?1:0;l.style.pointerEvents=k===cur?'auto':'none';return}
     l.style.opacity=1;l.style.pointerEvents='auto';
     l.style.visibility='visible';
-    l.classList.toggle('flipped',k<cur);l.classList.toggle('vis',k===cur||k===cur-1);l.style.zIndex=k<cur?k:leaves.length-k});
+    {const was=l.classList.contains('flipped'), now=k<cur; if(was!==now&&!single){ l.classList.remove('turn-f','turn-b'); void l.offsetWidth; l.classList.add(now?'turn-f':'turn-b'); clearTimeout(l._t); l._t=setTimeout(()=>l.classList.remove('turn-f','turn-b'),950);} l.classList.toggle('flipped',now);}l.classList.toggle('vis',k===cur||k===cur-1);l.style.zIndex=k<cur?k:leaves.length-k});
   book.classList.toggle('closed',cur===0); book.classList.toggle('ended',cur===leaves.length);
   count.textContent=slides?`${cur+1} / ${leaves.length}`:single?(cur===0?'front':'back'):cur===0?'cover':cur===leaves.length?'back':`${cur*2}–${cur*2+1}`;
 }
