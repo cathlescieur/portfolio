@@ -294,8 +294,8 @@ function layout(){
   const vw=innerWidth, mobile=vw<700;
   TOP=mobile?70:90;
   const cols=mobile?3:4;   // desktop: 4 per row, big   // desktop: as many columns as fill the width
-  const s=mobile?(vw*.5)/CELLW:Math.min(2,(vw-40)/(cols*CELLW));          // shrink cells to fit the window
-  const cw=mobile?CELLW*s:(vw-40)/cols, PX=17*Math.min(s,1.7), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+30:maxH+60*s;
+  const s=mobile?(vw*.5)/CELLW:Math.min(2,(vw-120)/(cols*CELLW));          // shrink cells to fit the window
+  const cw=mobile?CELLW*s:(vw-120)/cols, PX=17*Math.min(s,1.7), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+30:maxH+60*s;
   GW=cols*cw; GH=Math.ceil(items.length/cols)*ch + (mobile?220:300); // room so the last row can be dragged clear of the headline
   items.forEach((it,idx)=>{
     const [iw,ih]=it.work.size||[5.5,8.5]; const W=iw*PX, H=ih*PX; let CW=W;
@@ -388,7 +388,7 @@ items.forEach(it=>{
 });
 
 let vx=0,vy=0,down=false,moved=0,lx=0,ly=0, tx=0,ty=0,x=0,y=0;
-const lim=()=>({X:Math.max(0,(GW-innerWidth)/2)+(innerWidth<700?10:120), Y:Math.max(0,(GH+TOP-innerHeight)/2)+60});
+const lim=()=>({X:Math.max(0,(GW-innerWidth)/2)+(innerWidth<700?10:0), Y:Math.max(0,(GH+TOP-innerHeight)/2)+60});
 (function loop(){
   if(!down){tx+=vx;ty+=vy;vx*=.9;vy*=.9;}
   const L=lim(); tx=Math.max(-L.X,Math.min(L.X,tx)); ty=Math.max(Math.min(0,innerHeight-(GH+TOP))-40,Math.min(40,ty));
