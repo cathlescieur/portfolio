@@ -48,7 +48,9 @@
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
-    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    nav{display:flex;align-items:center;gap:18px;padding:0 14px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
     main{padding:90px 14px 80px}
     .jump{margin:0 0 44px;gap:18px}
     section{grid-template-columns:1fr;margin-bottom:60px}
@@ -56,10 +58,21 @@
     .row{grid-template-columns:1fr auto;gap:2px 12px}
     .row .t{grid-column:1/-1}
     .row .go{display:none}
-    .row .thumb{grid-column:1/-1;width:60%;margin-top:8px}
+    .row .thumb{grid-column:1/-1;width:72%;margin-top:10px;display:block}
     #peek{display:none}
   }
-  @media (min-width:700px){ .row .thumb{display:none} }
+  @media (min-width:1000px){ .row .thumb{display:none} }
+  @media (min-width:700px) and (max-width:999px){
+    main{padding:100px 4vw 80px}
+    .jump{margin:0 0 50px}
+    section{margin:0 0 70px}
+    #peek{display:none}
+    .row{grid-template-columns:1fr auto;gap:4px 18px;padding:12px 0}
+    .row .t{grid-column:1/-1;font-size:24px}
+    .row .go{display:none}
+    .row .thumb{grid-column:1/-1;width:46%;margin-top:10px}
+    .tt .mark{display:none}
+  }
 
   .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);transform:translateY(-2px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
   .row:hover .dot{transform:translateY(-2px) scale(1.6)}

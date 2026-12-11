@@ -29,9 +29,9 @@
   h1{font-weight:600;font-size:min(6.9vw,124px);line-height:.98;letter-spacing:-.03em;position:relative;color:transparent}
   h1 .k,h1 .p{position:absolute;inset:0;white-space:nowrap}
   h1 .k{color:var(--blue);mix-blend-mode:multiply}
-  h1 .p{color:var(--pink);mix-blend-mode:multiply;transform:translate(var(--rx,6px),var(--ry,-4px));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  h1 .p{color:var(--pink);mix-blend-mode:multiply;transform:translate(calc(var(--rx,.05) * 1em),calc(var(--ry,-.035) * 1em));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
   h1 .sz{visibility:hidden;white-space:nowrap}
-  .head:hover h1 .p{--rx:1px;--ry:0px}
+  .head:hover h1 .p{--rx:.008;--ry:0}
   .bracket{font-weight:400}
   .cycle{font-style:italic}
   .caret{display:inline-block;width:.06em;height:.8em;background:currentColor;vertical-align:-.05em;margin-left:.04em;animation:blink 1s steps(1) infinite}
@@ -86,7 +86,9 @@
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
-    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    nav{display:flex;align-items:center;gap:18px;padding:0 14px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
     main{padding:76px 14px 60px}
     h1{font-size:10.5vw;line-height:1.05}
     h1 .k,h1 .p,h1 .sz{white-space:normal}
@@ -200,8 +202,8 @@ function step(){
 step();
 // the two inks drift a little as you scroll, and settle when you stop
 const P=document.querySelector('h1 .p'); let t;
-addEventListener('scroll',()=>{ const v=Math.min(14,scrollY/40); P.style.setProperty('--rx',(6+v)+'px'); P.style.setProperty('--ry',(-4-v/2)+'px');
-  clearTimeout(t); t=setTimeout(()=>{P.style.setProperty('--rx','6px');P.style.setProperty('--ry','-4px')},500); },{passive:true});
+addEventListener('scroll',()=>{ const v=Math.min(14,scrollY/40); P.style.setProperty('--rx',(.05+v/250).toFixed(3)); P.style.setProperty('--ry',(-.035-v/500).toFixed(3));
+  clearTimeout(t); t=setTimeout(()=>{P.style.setProperty('--rx','.05');P.style.setProperty('--ry','-.035')},500); },{passive:true});
 // the editor's note list, item by item
 const L="the frame around the picture · the signature on the back of the canvas · the bonus features · the director’s commentary · the squeaky wheel · the editor’s note · a pictograph legend · a pregnant pause · déjà vu · a scribe’s doodle · a bad tattoo · a comment section · a sidebar conversation · incorrect captions · chatter marks and website cookies · easter eggs · dead pixels · too many tabs open · what goes unsaid and what goes without saying · an involuntary tick · a tossed in towel · the carried remainder";
 document.getElementById('list').innerHTML=L.split(' · ').map(s=>`<span>${s}</span>`).join(', ')+'.';

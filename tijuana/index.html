@@ -59,7 +59,9 @@
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
-    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    nav{display:flex;align-items:center;gap:18px;padding:0 14px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
     main{padding:80px 14px 60px}
     h1{font-size:30px}
     .facts{font-size:12px}
@@ -172,18 +174,18 @@ const stage=document.getElementById('drift'), belt=stage.querySelector('.belt');
 belt.innerHTML=[...PICS,...PICS].map((u,i)=>`<img src="${u}" data-i="${i%PICS.length}" alt="" loading="lazy">`).join('');
 // pop-ups: little windows open one after another around the text, like tabs you can't stop opening;
 // the oldest closes when there are too many. hover pauses them; click opens the photo big.
-const wins=[]; let next=0, paused=false, MAX=innerWidth<700?5:8;
-stage.addEventListener('mouseenter',()=>paused=true); stage.addEventListener('mouseleave',()=>paused=false);
+const wins=[]; let next=0, paused=false, MAX=innerWidth<700?4:innerWidth<1000?6:8;
+stage.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') paused=true }); stage.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') paused=false });
 function spot(w,h){ const W=stage.clientWidth, H=stage.clientHeight-(innerWidth<700?100:140);
   for(let k=0;k<40;k++){ const x=10+Math.random()*(W-w-20), y=60+Math.random()*(H-h-70);
     const c=stage.querySelector('.center').getBoundingClientRect(), r=stage.getBoundingClientRect();
-    const cx0=c.left-r.left-24, cx1=c.right-r.left+24, cy0=c.top-r.top-24, cy1=c.bottom-r.top+24;
+    const m=innerWidth<1000?14:24, cx0=c.left-r.left-m, cx1=c.right-r.left+m, cy0=c.top-r.top-m, cy1=c.bottom-r.top+m;
     const nearText = x < cx1 && x+w+6 > cx0 && y < cy1 && y+h+30 > cy0;
     if(!nearText) return [x,y]; }
   return [10,10]; }
 function popup(){
   const i=next%PICS.length; next++;
-  const w=(innerWidth<700?110:150)+Math.random()*(innerWidth<700?40:90);
+  const w=innerWidth<700?84+Math.random()*30:innerWidth<1000?110+Math.random()*50:150+Math.random()*90;
   const el=document.createElement('div'); el.className='pop'; el.dataset.i=i; el.style.width=w+'px';
   el.innerHTML=`<div class="bar"><span>tijuana_${String(i+1).padStart(3,'0')}.jpg</span><b class="cl">×</b></div><img src="${PICS[i]}" alt="">`;
   stage.appendChild(el);

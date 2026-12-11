@@ -95,7 +95,9 @@
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
-    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    nav{display:flex;align-items:center;gap:18px;padding:0 14px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
     main{padding:76px 14px 60px}
     .title{height:40vw}
     .title canvas{left:-14px;width:calc(100% + 28px)}
