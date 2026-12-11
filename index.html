@@ -314,6 +314,7 @@ editorial.forEach((work,idx)=>{
   items.push({el, work, jitter:Math.random()*30-15});
 });
 function layout(){
+  if(innerWidth<10) return setTimeout(layout,100);
   const vw=innerWidth, mobile=vw<700;
   TOP=mobile?70:90;
   const cols=mobile?3:4;   // desktop: 4 per row, big   // desktop: as many columns as fill the width
@@ -381,8 +382,12 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
     if(!done && shown>.985){ done=true; setTimeout(()=>intro.classList.add('done'),700); return; }
     requestAnimationFrame(frame);
   }
-  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{build();requestAnimationFrame(frame)});
-  addEventListener('resize',()=>{ if(!done) build(); });
+  // Readymag sometimes opens the frame at 0×0 for a moment; wait until it has a size, and never leave the page blank
+  function start(){ if(innerWidth<10||innerHeight<10){ setTimeout(start,100); return; }
+    try{ build(); requestAnimationFrame(frame); }catch(e){ intro.classList.add('done'); } }
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(start);
+  setTimeout(()=>{ done=true; intro.classList.add('done'); },6000);   // safety: the intro always lifts
+  addEventListener('resize',()=>{ if(!done && innerWidth>10){ try{build()}catch(e){} } });
   intro.addEventListener('click',()=>intro.classList.add('done'));
 })();
 
