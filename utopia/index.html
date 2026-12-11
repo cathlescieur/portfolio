@@ -38,7 +38,7 @@
   .facts i{display:block;color:var(--grey)}
 
   /* ---------- unsent ---------- */
-  .unsent{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin:0 auto 90px;min-height:150px}
+  .unsent{display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:min(560px,100%);margin:0 auto 90px;min-height:150px}
   .unsent .sys{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--grey);align-self:center;opacity:0;transition:opacity .6s}
   .bubble{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:clamp(22px,2.6vw,34px);padding:.42em .8em;border-radius:1.1em;background:#8e8e93;color:#fff;
     opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.3,1.4,.5,1),filter .9s}
@@ -122,9 +122,9 @@
     nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
     nav .name{margin-right:auto}
     main{padding:76px 14px 60px}
-    .title{height:40vw}
+    .title{height:62vw}
     .title canvas{left:-14px;width:calc(100% + 28px)}
-    .facts{grid-template-columns:1fr 1fr;gap:14px;margin-bottom:50px}
+    .facts{grid-template-columns:1fr 1fr;gap:14px 18px;margin-bottom:50px;font-size:12px}
     .unsent{margin-bottom:60px;padding-right:0}
     .bubble{font-size:22px}
     .page{grid-template-columns:1fr;margin-bottom:56px}
@@ -244,11 +244,13 @@ let grains=[], W=0,H=0,dpr=1, word=null, wordW=null;
 function build(){
   dpr=Math.min(2,devicePixelRatio||1); W=Math.round(cv.clientWidth); H=Math.round(cv.clientHeight);
   cv.width=W*dpr; cv.height=H*dpr;
-  const pad=innerWidth<700?14:innerWidth*.016, big=Math.min(W*.105,150), small=big*.52;
+  const pad=innerWidth<700?14:innerWidth*.016, big=innerWidth<700?W*.14:Math.min(W*.105,150), small=big*.52;
   // crisp copies of the words: one black, one white (for the dark part of the page)
   const make=col=>{ const o=document.createElement('canvas'); o.width=W*dpr; o.height=H*dpr; const x=o.getContext('2d'); x.scale(dpr,dpr); x.fillStyle=col;
-    x.font=`600 ${big}px "Noto Serif", serif`; x.fillText('drought & erosion:',pad,big);
-    x.font=`italic 400 ${small}px "Noto Serif", serif`; const l2='desperately seeking utopia'; let y2=big+small*1.35;
+    x.font=`600 ${big}px "Noto Serif", serif`; let y2;
+    if(x.measureText('drought & erosion:').width>W-pad*2-4){ x.fillText('drought &',pad,big); x.fillText('erosion:',pad,big*2.05); y2=big*2.05+small*1.4; }
+    else { x.fillText('drought & erosion:',pad,big); y2=big+small*1.35; }
+    x.font=`italic 400 ${small}px "Noto Serif", serif`; const l2='desperately seeking utopia';
     if(x.measureText(l2).width>W-pad*2){ x.fillText('desperately seeking',pad,y2); x.fillText('utopia',pad,y2+small*1.2);} else x.fillText(l2,pad,y2); return o; };
   word=make('#000');
   const d=word.getContext('2d').getImageData(0,0,W*dpr,H*dpr).data, st=innerWidth<700?3:3; grains=[];
