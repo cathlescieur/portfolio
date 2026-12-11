@@ -154,8 +154,8 @@ const rowsAll=[...document.querySelectorAll('.row')];
 rowsAll.forEach(r=>{const u=r.dataset.img; if(u&&!shown[u]){const im=new Image(); im.src=u; im.alt=''; peek.appendChild(im); shown[u]=im;}});
 let cur=null;
 function show(u){ if(!u||u===cur) return; cur=u; Object.entries(shown).forEach(([k,im])=>im.classList.toggle('on',k===u)); }
-rowsAll.forEach(r=>r.addEventListener('mouseenter',()=>show(r.dataset.img)));
-show(rowsAll.find(r=>r.dataset.img)?.dataset.img);   // start with the first project showing
+rowsAll.forEach(r=>{ r.addEventListener('mouseenter',()=>show(r.dataset.img)); r.addEventListener('mouseleave',()=>{ cur=null; Object.values(shown).forEach(im=>im.classList.remove('on')); }); });
+
 // on phones and iPad there is no hover: the row nearest the middle of the screen becomes the current one
 function spy(){ if(innerWidth>=1000) return; let best=null,bd=1e9; const mid=innerHeight*.62;
   rowsAll.forEach(r=>{ const b=r.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-mid); if(d<bd){bd=d;best=r;} });

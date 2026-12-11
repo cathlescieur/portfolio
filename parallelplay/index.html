@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — parallel play</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#000;--grey:#9e9e9e;--c:#FF0099}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;font-size:17px;background:#fff}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--c)}
+  main{padding:110px 1.6vw 90px}
+  .top-back{display:inline-block;font-size:13px;margin-top:6px;color:var(--c)}
+  .top-back:hover{text-decoration:underline}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--c)}
+  .page{display:grid;grid-template-columns:24vw 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
+  .note{font-size:12px;line-height:1.5;color:var(--grey);position:sticky;top:90px}
+  .note b{font-weight:400;font-style:italic;color:var(--c)}
+  .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw;font-size:17px;line-height:1.62;max-width:1150px}
+  .body p+p{margin-top:1em}
+  .end{display:flex;justify-content:space-between;align-items:baseline;margin-top:90px;font-size:13px;color:var(--grey)}
+  .end a{color:var(--c)} .end a:hover{text-decoration:underline}
+  #mz{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;cursor:zoom-out;align-items:center;justify-content:center}
+  #mz.on{display:flex}
+  #mz img{max-width:92vw;max-height:88vh;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  .zoom{cursor:zoom-in}
+  @media (max-width:699px){
+    nav{display:flex;align-items:center;gap:18px;padding:14px 14px 0;height:62px!important;font-size:12px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
+    main{padding:80px 14px 60px}
+    .facts{grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 36px}
+    .page{grid-template-columns:1fr;margin-bottom:56px}
+    .note{position:static;margin-bottom:12px}
+    .body{grid-template-columns:1fr;font-size:15px}
+  }
+
+  /* side by side: the title's two words drift apart as you scroll; two lanes of pictures move at different speeds */
+  .ttl{position:relative;height:clamp(120px,14vw,210px);margin-top:14px;white-space:nowrap}
+  .ttl span{position:absolute;top:0;font-size:clamp(56px,10.5vw,170px);line-height:1;letter-spacing:-.02em;will-change:transform}
+  .ttl .a{left:0;font-weight:600}
+  .ttl .b{left:0;font-style:italic;color:var(--c)}
+  .thread{height:1px;background:var(--c);transform-origin:left;margin:6px 0 0;width:100%;transform:scaleX(var(--t,0))}
+  .hero{width:100%;height:78vh;object-fit:cover;display:block}
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;height:min(150vh,1500px);overflow:hidden;position:relative;margin:0 -1.6vw;padding:0 1.6vw}
+  .lane{display:flex;flex-direction:column;gap:1.6vw;will-change:transform}
+  .lane img{width:100%;display:block}
+  .lane h3{font-weight:400;font-style:italic;font-size:13px;color:var(--c);padding:4px 0}
+  .posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;align-items:end}
+  .posters img{width:100%;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .posters img:hover{transform:translateY(-8px) rotate(-1deg)}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
+  .grid3 img{width:100%;display:block}
+  @media (max-width:699px){
+    .ttl{height:34vw} .ttl span{font-size:15vw}
+    .hero{height:52vh}
+    .lanes{height:auto;grid-template-columns:1fr 1fr;margin:0;padding:0}
+    .lane{transform:none!important}
+    .posters{grid-template-columns:1fr 1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l on" href="https://lescieur.xyz/projects/" target="_top">projects</a>
+  <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav>
+<main>
+  <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
+  <h1 class="ttl" aria-label="parallel play"><span class="a" id="ta">parallel</span><span class="b" id="tb">play</span></h1>
+  <div class="thread" id="thread"></div>
+
+  <div class="facts">
+    <div><i>Venue</i>SAIC Galleries<br>School of the Art Institute of Chicago</div>
+    <div><i>Exhibition</i>MAVCS graduate show<br>January 23–30, 2026</div>
+    <div><i>Role</i>Artist and co-curator<br>(with Rebekah Villacorta)</div>
+    <div><i>Organizers</i>Corbly Brockman and Callie Elms</div>
+  </div>
+
+  <img class="hero zoom" src="img/6.jpg" alt="woven work in the gallery">
+
+  <div class="page" style="margin-top:70px">
+    <p class="note"><b>side by side</b></p>
+    <div class="body">
+      <p><em>parallel play</em> is what kids do before they learn to play together: side by side, absorbed in their own game, aware of each other. Our 2026 graduate show at the School of the Art Institute of Chicago took that as its structure. Rebekah Villacorta, Ian Gordon, and I worked alongside each other, and the archive became our playground: memory to be handled, turned over and rethreaded until it spoke again.</p>
+      <p>With Rebekah Villacorta, I co-curated the show and co-wrote its exhibition text.</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>two lanes</b><br>my woven work on the left, the show on the right — moving at their own pace, next to each other.</p>
+    <div class="lanes" id="lanes">
+      <div class="lane" id="l1">
+        <h3>woven works</h3>
+        <img class="zoom" src="img/643A4938.jpg" alt="" loading="lazy"><img class="zoom" src="img/4.jpg" alt="" loading="lazy"><img class="zoom" src="img/2.jpg" alt="" loading="lazy">
+        <img class="zoom" src="img/IMG_8891.jpg" alt="" loading="lazy"><img class="zoom" src="img/5.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9016-3.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_8972.jpg" alt="" loading="lazy">
+      </div>
+      <div class="lane" id="l2">
+        <h3>the show</h3>
+        <img class="zoom" src="img/4AC4D763-A62C-4CFF-B152-EDA2D2D2C341.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9208.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9082.jpg" alt="" loading="lazy">
+        <img class="zoom" src="img/IMG_7475-3.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9084.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9197.jpg" alt="" loading="lazy"><img class="zoom" src="img/3.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>the poster</b><br>drafts.</p>
+    <div class="posters"><img class="zoom" src="img/drafts-01.jpg" alt="" loading="lazy"><img class="zoom" src="img/drafts-03.jpg" alt="" loading="lazy"><img class="zoom" src="img/drafts-04.jpg" alt="" loading="lazy"><img class="zoom" src="img/posters.gif" alt="" loading="lazy"></div>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>the room</b></p>
+    <div class="grid3"><img class="zoom" src="img/gradshow.jpg" alt="" loading="lazy"><img class="zoom" src="img/8C7EC035-966E-4256-AEE3-F0BAD1C42DEE.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9090.jpg" alt="" loading="lazy"></div>
+  </div>
+
+  <div class="end"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>parallel play · 2026</span></div>
+</main>
+<div id="mz"><img alt=""></div>
+<script>
+// the two words of the title start side by side and drift apart as you scroll; a pink thread stretches between them
+const ta=document.getElementById('ta'), tb=document.getElementById('tb'), th=document.getElementById('thread');
+function title(){ const W=innerWidth, gap=ta.offsetWidth+W*.02, p=Math.min(1,scrollY/(innerHeight*.9));
+  ta.style.transform=`translateX(${-p*W*.08}px)`;
+  tb.style.transform=`translateX(${gap + p*(W*.96-gap-tb.offsetWidth)}px)`;
+  th.style.setProperty('--t',(.15+p*.85).toFixed(3)); }
+// the two lanes travel at different speeds
+const lanes=document.getElementById('lanes'), l1=document.getElementById('l1'), l2=document.getElementById('l2');
+function lanesMove(){ if(innerWidth<700) return; const r=lanes.getBoundingClientRect(), span=r.height+innerHeight, t=Math.max(0,Math.min(1,(innerHeight-r.top)/span));
+  const o1=l1.scrollHeight-r.height, o2=l2.scrollHeight-r.height;
+  l1.style.transform=`translateY(${-Math.max(0,o1)*t}px)`; l2.style.transform=`translateY(${-Math.max(0,o2)*(1-t)}px)`; }
+addEventListener('scroll',()=>{title();lanesMove()},{passive:true}); addEventListener('resize',()=>{title();lanesMove()});
+document.fonts.ready.then(()=>{title();lanesMove()}); setTimeout(()=>{title();lanesMove()},300);
+// click any picture to see it big
+const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
+document.querySelectorAll('.zoom').forEach(i=>i.addEventListener('click',()=>{mzi.src=i.src;mz.classList.add('on')}));
+mz.onclick=()=>mz.classList.remove('on'); addEventListener('keydown',e=>{if(e.key==='Escape')mz.classList.remove('on')});
+</script>
+</body>
+</html>
