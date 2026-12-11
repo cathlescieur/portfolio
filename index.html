@@ -302,7 +302,7 @@ function layout(){
     if(it.work.format==="accordion"){ it.el.style.setProperty('--p',(W*.8)+'px'); CW=W*.8*5*Math.cos(50*Math.PI/180); }
     it.el.style.width=CW+'px'; it.el.style.height=H+'px';
     const c=idx%cols, r=Math.floor(idx/cols);
-    it.bx=c*cw+(cw-CW)/2+it.jitter*s; it.by=r*ch+(ch-40*s)-H; it.w=CW; it.h=H;
+    it.bx=c*cw+(cw-CW)/2; it.by=r*ch+(ch-40*s)-H; it.w=CW; it.h=H;
   });
 }
 layout(); addEventListener('resize',layout);
