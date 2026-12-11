@@ -26,7 +26,8 @@
   .jump{display:flex;gap:28px;margin:0 0 70px 30vw;font-size:13px;color:var(--grey)}
   .jump a:hover{color:var(--pink)}
 
-  section{display:grid;grid-template-columns:30vw 1fr;margin-bottom:110px}
+  section{margin:0 0 90px 30vw}
+  section h2{margin-bottom:14px;color:var(--grey);font-size:13px}
   section h2{font-weight:400;font-style:italic;font-size:15px;padding-top:2px}
   .rows{}
   .row{display:grid;grid-template-columns:1.6fr 1.3fr .9fr 70px;gap:20px;padding:7px 0;align-items:baseline;transition:color .25s}
@@ -68,6 +69,21 @@
   #peek img{box-shadow:0 10px 30px rgba(0,0,0,.18)}
   #peek svg{display:none;width:120px;height:80px}
   #peek.doodle img{display:none} #peek.doodle svg{display:block}
+
+  /* preview: a fixed frame in the left column; pictures cross-fade in place, like the readymag work page */
+  #peek{position:fixed;left:1.2vw;top:50%;width:25vw;height:62vh;transform:translateY(-46%);opacity:1;pointer-events:none;box-shadow:none;z-index:1}
+  #peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;opacity:0;
+            transform:scale(.985);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:none}
+  #peek img.on{opacity:1;transform:scale(1)}
+  #peek svg{display:none!important}
+  /* the hand-drawn mark, in the row's colour, appears beside the title on hover */
+  .tt{position:relative}
+  .tt .mark{position:absolute;right:-64px;top:50%;width:54px;height:58px;background:var(--c);
+    -webkit-mask:url(img/doodle.png) center/contain no-repeat;mask:url(img/doodle.png) center/contain no-repeat;
+    opacity:0;transform:translateY(-55%) rotate(-25deg) scale(.4);transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .row:hover .mark{opacity:1;transform:translateY(-55%) rotate(0) scale(1)}
+  .row .t span.tt{display:inline}
+  @media (max-width:699px){ section{margin:0 0 60px} #peek{display:none} .tt .mark{display:none} }
 </style>
 </head>
 <body>
@@ -82,7 +98,7 @@
   <div class="jump"><a href="#exhibitions">exhibitions</a><a href="#editions">editions</a><a href="#graphic">graphic work</a></div>
   <div id="list"></div>
 </main>
-<div id="peek"><img alt=""><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 30 C 16 27, 28 24, 40 21" stroke-width="2.2"/><path d="M45 9 L 48 33" stroke-width="3"/><path d="M36 15 L 57 27" stroke-width="3"/><path d="M37 27 L 56 14" stroke-width="3"/></svg></div>
+<div id="peek"></div>
 
 <script>
 /* ===== EDIT YOUR PROJECTS HERE =====
@@ -91,14 +107,14 @@
 const SITE="https://lescieur.xyz";
 const SECTIONS=[
   {id:"exhibitions", name:"exhibitions", rows:[
-    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"", c:"#FF0099"},
-    {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/01.jpg", c:"#00AEEF"},
+    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"img/parallel-play.jpg", c:"#FF0099"},
+    {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
     {t:"tijuana's last party", m:"assistant", y:"", href:"", img:"", c:"#FFD400"},
   ]},
   {id:"editions", name:"editions", rows:[
-    {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"../images/drought-erosion/01.jpg", c:"#141414"},
-    {t:"This Is Where We Are", m:"artist's book, with joseph grigely", y:"2026", href:"/thisiswhere/", img:"../images/this-is-where-we-are/03.jpg", c:"#00AEEF"},
-    {t:"the tick, the tell, the […]", m:"riso publication, saic mavcs", y:"2025", href:"/thetick/", img:"../images/the-tick-the-tell/01.jpg", c:"#FF0099"},
+    {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"img/drought.gif", c:"#141414"},
+    {t:"This Is Where We Are", m:"artist's book, with joseph grigely", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
+    {t:"the tick, the tell, the […]", m:"riso publication, saic mavcs", y:"2025", href:"/thetick/", img:"img/the-tick.gif", c:"#FF0099"},
   ]},
   {id:"graphic", name:"graphic work", soon:["posters", "records", "email templates"]},
 ];
@@ -107,19 +123,18 @@ const list=document.getElementById('list');
 for(const s of SECTIONS){
   const rows = s.rows ? s.rows.map(r=>{
       const tag=r.href?'a':'div', link=r.href?` href="${SITE}${r.href}" target="_top"`:'';
-      return `<${tag} class="row"${link} data-img="${r.img}" style="--c:${r.c}"><span class="t"><span class="dot"></span>${r.t}</span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
+      return `<${tag} class="row"${link} data-img="${r.img}" style="--c:${r.c}"><span class="t"><span class="dot"></span><span class="tt">${r.t}<i class="mark"></i></span></span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
     : s.soon.map(x=>`<div class="soon"><span class="dot" style="--c:#ddd"></span><i>${x}</i> · coming soon</div>`).join('');
   list.insertAdjacentHTML('beforeend',`<section id="${s.id}"><h2>${s.name}</h2><div class="rows">${rows}</div></section>`);
 }
 
-const peek=document.getElementById('peek'), pimg=peek.querySelector('img');
-let px=0,py=0,cx=0,cy=0;
-addEventListener('mousemove',e=>{px=e.clientX+40;py=e.clientY});
-(function loop(){cx+=(px-cx)*.18;cy+=(py-cy)*.18;peek.style.left=cx+'px';peek.style.top=cy+'px';requestAnimationFrame(loop)})();
-document.querySelectorAll('.row,.soon').forEach(r=>{
-  r.addEventListener('mouseenter',()=>{const u=r.dataset.img; peek.style.color=getComputedStyle(r).getPropertyValue('--c'); peek.classList.toggle('doodle',!u); if(u)pimg.src=u; peek.classList.add('on')});
-  r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
-});
+const peek=document.getElementById('peek'), shown={};
+const rowsAll=[...document.querySelectorAll('.row')];
+rowsAll.forEach(r=>{const u=r.dataset.img; if(u&&!shown[u]){const im=new Image(); im.src=u; im.alt=''; peek.appendChild(im); shown[u]=im;}});
+let cur=null;
+function show(u){ if(!u||u===cur) return; cur=u; Object.entries(shown).forEach(([k,im])=>im.classList.toggle('on',k===u)); }
+rowsAll.forEach(r=>r.addEventListener('mouseenter',()=>show(r.dataset.img)));
+show(rowsAll.find(r=>r.dataset.img)?.dataset.img);   // start with the first project showing
 </script>
 </body>
 </html>
