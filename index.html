@@ -159,8 +159,9 @@
   #intro .ct{position:absolute;left:0;right:0;bottom:4vh;text-align:center;font-size:10px;letter-spacing:.4em;color:#888;font-variant-numeric:tabular-nums;text-transform:uppercase}
   /* ======= PHONES ======= */
   @media (max-width:700px){
-    nav{padding:12px 12px;gap:6px;font-size:12px;overflow-x:auto;white-space:nowrap}
-    nav .btn{padding:7px 10px;font-size:10px}
+    nav{padding:12px 12px 10px;gap:6px;font-size:13px;flex-wrap:wrap}
+    nav .name{width:100%;margin:0 0 4px}
+    nav .btn{flex:1;text-align:center;padding:7px 0;font-size:10px;letter-spacing:.04em}
     .hero{left:14px;right:14px;bottom:18px;max-width:none}
     .hero h1{font-size:17px}
     .hint{display:none}
@@ -294,10 +295,10 @@ editorial.forEach((work,idx)=>{
 });
 function layout(){
   const vw=innerWidth, mobile=vw<700;
-  TOP=mobile?64:90;
-  const cols=mobile?3:Math.max(2,Math.min(5,Math.floor((vw-40)/CELLW)));   // phones: a wall bigger than the screen, drag around
-  const s=mobile?(vw*.5)/CELLW:Math.min(1,(vw-60)/(cols*CELLW));          // shrink cells to fit the window
-  const cw=CELLW*s, PX=17*s, maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+40:maxH+150*s;
+  TOP=mobile?104:90;
+  const cols=mobile?3:Math.max(3,Math.min(8,Math.round((vw-40)/CELLW)));   // desktop: as many columns as fill the width
+  const s=mobile?(vw*.5)/CELLW:Math.min(1.25,(vw-40)/(cols*CELLW));          // shrink cells to fit the window
+  const cw=mobile?CELLW*s:(vw-40)/cols, PX=17*Math.min(s,1.1), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+40:maxH+150*s;
   GW=cols*cw; GH=Math.ceil(items.length/cols)*ch + (mobile?150:120); // room for the headline at the bottom
   items.forEach((it,idx)=>{
     const [iw,ih]=it.work.size||[5.5,8.5]; const W=iw*PX, H=ih*PX; let CW=W;
@@ -308,6 +309,8 @@ function layout(){
   });
 }
 layout(); addEventListener('resize',layout);
+// on phones, start at the left edge so the newest publication is the first thing you see
+if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0); }
 
 /* intro: the photocopier. the light bar passes down the sheet and your name comes out behind it in toner;
    it keeps making copies while the covers load (copy 001 … 013), then the copy slides out of the machine */
