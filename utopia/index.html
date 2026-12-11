@@ -18,8 +18,8 @@
   a{color:inherit;text-decoration:none}
 
   nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;font-size:17px;
-      background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .8s,color .8s}
-  body.night nav{background:rgba(11,11,11,.72);color:#eee}
+      background:#fff;transition:background .8s,color .8s}
+  body.night nav{background:#0b0b0b;color:#eee}
   nav a{position:absolute;top:20px}
   nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
   nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
@@ -39,12 +39,12 @@
 
   /* ---------- unsent ---------- */
   .unsent{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin:0 auto 90px;min-height:150px}
-  .unsent .sys{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--grey);align-self:center;opacity:0;transition:opacity .6s}
-  .bubble{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:19px;padding:9px 16px;border-radius:20px;background:#8e8e93;color:#fff;
+  .unsent .sys{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--grey);align-self:center;opacity:0;transition:opacity .6s}
+  .bubble{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:clamp(22px,2.6vw,34px);padding:.42em .8em;border-radius:1.1em;background:#8e8e93;color:#fff;
     opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.3,1.4,.5,1),filter .9s}
   .bubble.on{opacity:1;transform:none}
   .bubble.gone{opacity:0;filter:blur(6px);transform:scale(.9)}
-  .unsent .del{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:11px;color:var(--grey);opacity:0;transition:opacity .4s}
+  .unsent .del{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--grey);opacity:0;transition:opacity .4s}
 
   /* ---------- argument (white) ---------- */
   .page{display:grid;grid-template-columns:24vw 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
@@ -126,7 +126,7 @@
     .title canvas{left:-14px;width:calc(100% + 28px)}
     .facts{grid-template-columns:1fr 1fr;gap:14px;margin-bottom:50px}
     .unsent{margin-bottom:60px;padding-right:0}
-    .bubble{font-size:16px}
+    .bubble{font-size:22px}
     .page{grid-template-columns:1fr;margin-bottom:56px}
     .note{position:static;margin-bottom:12px}
     .body{grid-template-columns:1fr;font-size:15px}
