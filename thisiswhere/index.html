@@ -102,9 +102,7 @@
       <p>The book follows that project from research to proposal, pairing his essay on why a ramp is so hard to make with models, drawings, press clippings and archival documents. It carries forward the question behind three decades of his work: access as a medium.</p>
       <p>As Joseph’s research assistant, I designed the book with him, and its structure carries the argument. The essay is printed on narrower kraft leaves bound between full-width image pages, so every spread holds two levels at once and reading becomes a crossing from one to the other. The text is set in Luciole, a typeface made for readers with low vision.</p>
       <a class="buy" href="https://antennebooks.com/products/this-is-where-we-are" target="_blank" rel="noopener">get the book at antenne books ↗</a></div><div class="pad"></div></div>
-  <p class="sec">the spreads</p>
-  <div class="ramp" id="ramp" style="margin-top:0"><svg class="rl"><line id="rline" x1="0" y1="0" x2="0" y2="0"/></svg><figure style="margin-left:0%"><img class="zoom" src="img/tiwwa-spread-01-pp2-3.jpg" alt=""></figure><figure style="margin-left:14%"><img class="zoom" src="img/tiwwa-spread-02-pp4-5.jpg" alt=""></figure><figure style="margin-left:28%"><img class="zoom" src="img/tiwwa-spread-04-centerfold-pp8-9.jpg" alt=""></figure><figure style="margin-left:42%"><img class="zoom" src="img/tiwwa-spread-05-pp14-15.jpg" alt=""></figure></div>
-  <p class="sec" style="margin-top:12vw">making it</p>
+  <p class="sec">making it</p>
   <div class="three"><figure><img class="zoom" src="img/01-sketch-adjustment.jpg" alt=""><figcaption class="cap">sketch, adjustment #2</figcaption></figure><figure><img class="zoom" src="img/05-proofs.jpg" alt=""><figcaption class="cap">proofs</figcaption></figure><figure><img class="zoom" src="img/09-studio-table.jpg" alt=""><figcaption class="cap">studio table</figcaption></figure></div><div class="end" style="margin-top:120px"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>This Is Where We Are · 2026</span></div>
 </main><div id="mz"><img alt=""></div>
 <script>
@@ -113,10 +111,4 @@ document.querySelectorAll('.zoom').forEach(i=>i.addEventListener('click',()=>{mz
 mz.onclick=()=>mz.classList.remove('on'); addEventListener('keydown',e=>{if(e.key==='Escape')mz.classList.remove('on')});
 const SP=['tiwwa-spread-01-pp2-3.jpg', 'tiwwa-spread-02-pp4-5.jpg', 'tiwwa-spread-04-centerfold-pp8-9.jpg', 'tiwwa-spread-05-pp14-15.jpg']; const im=document.getElementById('spimg'), lv=document.querySelector('.lv');
 addEventListener('scroll',()=>{const r=lv.getBoundingClientRect(),t=Math.max(0,Math.min(.999,-r.top/(r.height-innerHeight)));const n='img/'+SP[Math.floor(t*SP.length)];if(!im.src.endsWith(n))im.src=n;},{passive:true});
-const rp=document.getElementById('ramp'), ln=document.getElementById('rline');
-function rl(){const f=[...rp.querySelectorAll('figure')], a=f[0].getBoundingClientRect(), b=f[f.length-1].getBoundingClientRect(), o=rp.getBoundingClientRect();
- const t=Math.max(0,Math.min(1,(innerHeight*.8-o.top)/o.height));
- const x1=a.left-o.left, y1=a.bottom-o.top+10, x2=b.right-o.left, y2=b.bottom-o.top+10;
- ln.setAttribute('x1',x1); ln.setAttribute('y1',y1); ln.setAttribute('x2',x1+(x2-x1)*t); ln.setAttribute('y2',y1+(y2-y1)*t);}
-addEventListener('scroll',rl,{passive:true}); addEventListener('resize',rl); addEventListener('load',rl); setTimeout(rl,800);
 </script></body></html>
