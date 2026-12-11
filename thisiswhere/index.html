@@ -94,7 +94,7 @@
     <div><i>Exhibition</i>Palais de Tokyo, Paris<br>April 3–September 13, 2026<br>Curated by Horya Makhlouf</div>
   </div>
   <div class="bloom" id="bloom"><div class="pin"><svg id="ros" viewBox="-200 -200 400 400"></svg>
-    <p class="lbl" id="lbl">screen print · layer <b id="pn">0</b> / 6</p></div></div>
+    <p class="lbl" id="lbl">screen print · layer <b id="pn">0</b> / 6 · scroll to print</p></div></div>
   <div class="txt">
       
       <p><em>This Is Where We Are</em> is the artist’s book Joseph Grigely made for his exhibition <em>This Is Where We Are / Nous en sommes là</em> at the Palais de Tokyo. Invited to work in one of the building’s least accessible spaces for people with reduced mobility, he set out to design what he calls an “architectural prosthesis”: a stair and a ramp meeting at the entrance, one path that disabled and non-disabled visitors could share instead of taking separate routes.</p>
@@ -128,10 +128,17 @@ function bloom(){ const r=bl.getBoundingClientRect(), t=Math.max(0,Math.min(1,-r
   pn.textContent=shown; }
 // phones (and frames that don't scroll themselves): print the layers on a timer once the rosette is in view
 const timed=true; // Readymag scrolls the page around the frame, so time the print instead of tying it to scroll
-if(timed){ // Readymag scrolls the page around this frame, so we can't tell when you reach it: the print just keeps running, like a press
-  const set=k=>{ plates.forEach((g,i)=>{ const on=i<k; g.style.opacity=on?1:0; g.style.transform=on?'none':'rotate(-40deg) scale(.6)'; }); pn.textContent=Math.max(1,Math.min(k,6)); };
-  let k=1; set(1);
-  const step=()=>{ if(k<6){ k++; set(k); setTimeout(step,700); } else { setTimeout(()=>{ k=1; set(1); setTimeout(step,900); },3500); } };
+if(timed){ // Readymag scrolls the page around this frame, so the frame never scrolls itself.
+  // Instead the print follows your own movement: the wheel/trackpad, a finger dragging, or the cursor sweeping over it.
+  let p=0;
+  const draw=()=>{ let shown=0; plates.forEach((g,k)=>{ const s=k===0?1:Math.max(0,Math.min(1,p*6-(k-1))); if(s>0)shown++;
+    const off=(1-s)*30*(k%2?1:-1); g.style.opacity=s; g.style.transform=`translate(${off}px,${-off*.6}px) rotate(${(1-s)*-40}deg) scale(${.6+.4*s})`; }); pn.textContent=shown; };
+  const nudge=d=>{ p=Math.max(0,Math.min(1,p+d)); draw(); };
+  addEventListener('wheel',e=>nudge(e.deltaY/1400),{passive:true});
+  let ly=null; addEventListener('touchmove',e=>{ const y=e.touches[0].clientY; if(ly!==null) nudge((ly-y)/700); ly=y; },{passive:true}); addEventListener('touchend',()=>ly=null);
+  let lx=null; bl.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; if(lx!==null) nudge(Math.abs(e.clientX-lx)/2500); lx=e.clientX; });
+  draw();
+} else { setTimeout(()=>{ k=1; set(1); setTimeout(step,900); },3500); } };
   setTimeout(step,900);
   bl.addEventListener('click',()=>{ k=1; set(1); });
 } else { addEventListener('scroll',bloom,{passive:true}); bloom(); }
