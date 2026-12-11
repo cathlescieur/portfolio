@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   /* the tick, the tell, the […] — a riso publication about marginalia.
-     two inks (blue + pink) that never quite line up; notes live in the margin. */
-  :root{--ink:#000;--grey:#9e9e9e;--blue:#2E3BD9;--pink:#FF0099;--c:#FF0099;--margin:24vw}
+     two inks (cornflower blue + purple) that never quite line up; notes live in the margin. */
+  :root{--ink:#000;--grey:#9e9e9e;--blue:#6495ED;--pink:#B57EDC;--c:#B57EDC;--margin:24vw}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5}
@@ -46,9 +46,13 @@
   .note b{font-weight:400;color:var(--pink);font-style:italic}
   .note .ref{color:var(--blue)}
 
+  .frame{background:#000;padding:3vw}
+  .frame img{display:block;width:100%}
+  .top-back{display:inline-block;font-size:13px;color:var(--c);margin-top:6px}
+  .top-back:hover{text-decoration:underline}
   .riso{display:block;width:100%;transition:filter .5s}
   .riso.hero{height:78vh;object-fit:cover;object-position:50% 40%}
-  .riso:hover{filter:drop-shadow(5px -3px 0 rgba(255,0,153,.55)) drop-shadow(-4px 3px 0 rgba(46,59,217,.45))}
+  .riso:hover{filter:drop-shadow(5px -3px 0 rgba(181,126,220,.6)) drop-shadow(-4px 3px 0 rgba(100,149,237,.55))}
 
   .lead{font-size:clamp(26px,3.1vw,46px);line-height:1.18;letter-spacing:-.01em;max-width:24ch}
   .lead em{color:var(--pink)}
@@ -106,6 +110,7 @@
 </nav>
 
 <main>
+  <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
   <div class="head" title="hover to bring the two inks into register">
     <h1>
       <span class="sz">the tick, the tell, <span class="bracket">[</span>the traitor<span class="bracket">]</span></span>
@@ -128,18 +133,22 @@
   <div class="page">
     <p class="note"><b>note</b><br>the annual publication of the <span class="ref">MAVCS</span> program at SAIC; this is its 2025 issue.</p>
     <div>
-      <p class="lead">A margin is where <em>a reader talks back.</em></p>
-      <div class="body">
+      <div class="body" style="margin-top:0">
         <div>
           <p><em>the tick, the tell, the […]</em> is the 2025 issue of Canon, the annual publication made by graduate students in Visual and Critical Studies (MAVCS) at the School of the Art Institute of Chicago.</p>
           <p>It collects marginalia: the frame around the picture, the director’s commentary, the incorrect caption, the pregnant pause, the dead pixel, too many tabs open. It’s about what goes unsaid and what goes without saying, and what remains and gets carried over.</p>
         </div>
         <div>
-          <p>A margin is where a reader talks back. Rebekah Villacorta and I co-edited the issue as that kind of space, a collection of notes on what usually gets left out. I also art-directed and wrote for it. Risograph suited the idea: no two copies print quite the same, and the errors of misregistration, bleed, and drift do what the texts do.</p>
+          <p>Rebekah Villacorta and I co-edited the issue as that kind of space, a collection of notes on what usually gets left out. I also art-directed and wrote for it. Risograph suited the idea: no two copies print quite the same, and the errors of misregistration, bleed, and drift do what the texts do.</p>
           <p class="tell">They are the tell.</p>
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>fig. 2</b><br>flipping through the issue.</p>
+    <div class="frame"><img src="img/the-tick.gif" alt="flipping through the tick, the tell, the […]"></div>
   </div>
 
   <div class="spreads" id="spreads"><div class="row">
