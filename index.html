@@ -206,13 +206,15 @@
   .controls button{background:none;border:none;font:inherit;cursor:pointer;color:var(--ink)}
   .controls button:hover{color:var(--pink)}
   #count{color:var(--grey)}
+  .vinfo .pv{color:var(--grey)}
+  .vinfo .buy{color:var(--pink);text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
 </style>
 </head>
 <body>
 
 <nav>
   <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
-  <a class="l on" href="https://lescieur.xyz/work/" target="_top">work</a>
+  <a class="l" href="https://lescieur.xyz/work/" target="_top">work</a>
   <a class="l" href="https://lescieur.xyz/about" target="_top">about</a>
   <a class="l" href="https://lescieur.xyz/contact" target="_top">contact</a>
 </nav>
@@ -253,7 +255,7 @@ function specOf(w){
 }
 const editorial = [   // newest → oldest · thesis:true = highlighted
   {paper:"cotton", thesis:true, title:"drought & erosion: desperately seeking utopia", meta:"digital thesis publication, mavcs, saic, 2026", spec:"digital, not printed · 86 pages · letter (216 × 279 mm)", size:[8.5,11], pages:seq("drought-erosion",86)},
-  {paper:"natural", format:"spreads", title:"This Is Where We Are", meta:"artist's book, co-designed with joseph grigely, palais de tokyo, paris, 2026", spec:"32 pages · 170 × 270 mm · softcover", size:[6.69,10.63], pages:seq("this-is-where-we-are",7)},
+  {paper:"natural", format:"spreads", title:"This Is Where We Are", meta:"artist's book, co-designed with joseph grigely, palais de tokyo, paris, 2026", spec:"32 pages · 170 × 270 mm · softcover · a preview of selected spreads", buy:"https://antennebooks.com/products/this-is-where-we-are", size:[6.69,10.63], pages:seq("this-is-where-we-are",7)},
   {paper:"riso", title:"the tick, the tell, the […]", meta:"riso publication, (saic mavs) 2025", size:[7.75,9], pages:seq("the-tick-the-tell",48)},
   {paper:"linen", binding:"top", title:"threads", meta:"essay, saic, 2024", size:[11,8.5], pages:seq("threads",28)},
   {paper:"satin", title:"learning together: art education & community", meta:"mediation guide, gallery 400, chicago, 2024", size:[8.5,11], pages:seq("learning-together",16)},
@@ -461,7 +463,7 @@ function open(type,i){
     build(f); show(w);
   }
 }
-function show(w){const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||''; if(c)heroEm.style.color=c; vTitle.textContent=w.title;vMeta.textContent=w.meta;book.classList.toggle('single',single);update();viewer.classList.add('open')}
+function show(w){const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||''; if(c)heroEm.style.color=c; vTitle.textContent=w.title;vMeta.textContent=w.meta; if(w.buy){vMeta.insertAdjacentHTML('beforeend',` <span class="pv">· a preview of selected spreads ·</span> <a class="buy" href="${w.buy}" target="_blank" rel="noopener">get the book at antenne books ↗</a>`)}book.classList.toggle('single',single);update();viewer.classList.add('open')}
 function go(d){cur=Math.max(0,Math.min(acc?panels.length-1:slides?leaves.length-1:leaves.length,cur+d));update()}
 function update(){
   if(acc){ // one continuous folded strip; slide so the current page sits in the middle
