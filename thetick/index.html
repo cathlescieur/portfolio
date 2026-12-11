@@ -113,9 +113,9 @@
   <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
   <div class="head" title="hover to bring the two inks into register">
     <h1>
-      <span class="sz">the tick, the tell, <span class="bracket">[</span>the traitor<span class="bracket">]</span></span>
-      <span class="k">the tick, the tell, <span class="bracket">[</span><span class="cycle"></span><span class="caret"></span><span class="bracket">]</span></span>
-      <span class="p">the tick, the tell, <span class="bracket">[</span><span class="cycle"></span><span class="bracket">]</span></span>
+      <span class="sz">the tick, the tell, the <span class="bracket">[</span>traitor<span class="bracket">]</span></span>
+      <span class="k">the tick, the tell, the <span class="bracket">[</span><span class="cycle"></span><span class="caret"></span><span class="bracket">]</span></span>
+      <span class="p">the tick, the tell, the <span class="bracket">[</span><span class="cycle"></span><span class="bracket">]</span></span>
     </h1>
   </div>
 
@@ -188,11 +188,11 @@
 
 <script>
 // the bracket keeps rewriting itself with the words from the cover
-const words=["the trace","the total","the towel","the terror","the tender","the traitor","[…]"];
+const words=["trace","total","towel","terror","tender","traitor","…"];
 const cyc=[...document.querySelectorAll('.cycle')]; let wi=0, ci=0, del=false;
 function step(){
   const w=words[wi]; ci+= del?-1:1; cyc.forEach(c=>c.textContent=w.slice(0,ci));
-  if(!del && ci===w.length){ del=true; return setTimeout(step, w==="[…]"?2600:1300); }
+  if(!del && ci===w.length){ del=true; return setTimeout(step, w==="…"?2600:1300); }
   if(del && ci===0){ del=false; wi=(wi+1)%words.length; return setTimeout(step,250); }
   setTimeout(step, del?35:85);
 }
