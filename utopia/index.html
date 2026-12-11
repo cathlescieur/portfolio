@@ -38,7 +38,7 @@
   .facts i{display:block;color:var(--grey)}
 
   /* ---------- unsent ---------- */
-  .unsent{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:560px;margin:0 0 90px auto;padding-right:4vw;min-height:150px}
+  .unsent{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin:0 auto 90px;min-height:150px}
   .unsent .sys{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--grey);align-self:center;opacity:0;transition:opacity .6s}
   .bubble{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:19px;padding:9px 16px;border-radius:20px;background:#8e8e93;color:#fff;
     opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.3,1.4,.5,1),filter .9s}
@@ -142,7 +142,7 @@
   </div>
 
   <div class="page">
-    <p class="note"><b>argument</b><br>white pages hold the argument.</p>
+    <p class="note"><b>argument</b></p>
     <div class="body">
       <div>
         <p><em>drought &amp; erosion: desperately seeking utopia</em> is my thesis for my second master’s degree, in Visual and Critical Studies at the School of the Art Institute of Chicago, written and designed as a digital publication. It asks what remains of utopia once the word has been exhausted: worn down by institutional overuse, colonial violence, and the fatigue of wanting something that keeps being deferred. Instead of settling on one definition, it follows utopia through its historical registers (political program, theological category, literary genre, queer futurity) and through Thomas More, Charles Fourier, Friedrich Engels, Ernst Bloch, and José Esteban Muñoz.</p>
@@ -170,7 +170,7 @@
 
     <div class="reader" id="reader" style="--n:7">
       <div class="pin">
-        <div class="count"><b id="cnum">01</b>/ 07 spreads<div class="bar"><i id="cbar"></i></div><a class="cta" href="https://lescieur.xyz/" target="_top">read the whole publication →</a></div>
+        <div class="count"><b id="cnum">01</b>/ 07 spreads<div class="bar"><i id="cbar"></i></div><a class="cta" id="readall" href="https://lescieur.xyz/" target="_top">read the whole publication →</a></div>
         <div class="stack" id="stack">
           <img src="img/spread-1.jpg" alt="" class="on"><img src="img/spread-2.jpg" alt=""><img src="img/spread-3.jpg" alt="">
           <img src="img/spread-4.jpg" alt=""><img src="img/spread-6.jpg" alt=""><img src="img/spread-7.jpg" alt=""><img src="img/spread-8.jpg" alt="">
@@ -179,7 +179,7 @@
     </div>
 
     <div class="page" style="margin-top:40px">
-      <p class="note"><b>the book, moving</b></p>
+      <p class="note"><b>the thesis, in movement</b></p>
       <div class="frame"><img src="img/drought.gif" alt="drought & erosion, pages turning" loading="lazy"></div>
     </div>
   </section>
@@ -250,6 +250,10 @@ function play(){
 /* ---------- the page turns black for the poems and confessions ---------- */
 const dark=document.getElementById('dark');
 new IntersectionObserver(es=>document.body.classList.toggle('night',es[0].isIntersecting),{rootMargin:'-45% 0px -45% 0px'}).observe(dark);
+
+/* "read the whole publication": leave a note for the publications page (same site, so it can read it), then go home;
+   the wall sees the note and opens this book straight away */
+document.getElementById('readall').addEventListener('click',()=>{ try{ localStorage.setItem('openPublication','drought-erosion'); }catch(e){} });
 
 /* ---------- spreads turn as you scroll ---------- */
 const reader=document.getElementById('reader'), imgs=[...document.querySelectorAll('#stack img')], cnum=document.getElementById('cnum'), cbar=document.getElementById('cbar');

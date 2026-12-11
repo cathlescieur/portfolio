@@ -329,6 +329,9 @@ function layout(){
   });
 }
 layout(); addEventListener('resize',layout);
+// arriving from a project page's "read the whole publication": open that book
+try{ const want=localStorage.getItem('openPublication'); if(want){ localStorage.removeItem('openPublication');
+  const i=editorial.findIndex(w=>w.pages[0].includes('/'+want+'/')); if(i>-1) setTimeout(()=>open("zine",i),2800); } }catch(e){}
 // on phones, start at the left edge so the newest publication is the first thing you see
 if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0); }
 
