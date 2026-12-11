@@ -205,6 +205,7 @@
   .controls{display:flex;gap:28px;font-size:11px}
   .controls button{background:none;border:none;font:inherit;cursor:pointer;color:var(--ink)}
   .controls button:hover{color:var(--pink)}
+  #viewer:not(.open), #viewer:not(.open) *{pointer-events:none !important}   /* a closed book must never catch clicks meant for the wall */
   #count{color:var(--grey)}
   .vinfo .pv{color:var(--grey)}
   .vinfo .buy{color:var(--pink);text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
