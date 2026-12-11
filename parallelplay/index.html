@@ -79,6 +79,16 @@
     .pc figcaption,.pc.l figcaption,.pc.r figcaption{position:static;width:auto;text-align:left;margin-top:8px}
     .show,.posters{grid-template-columns:1fr 1fr}
   }
+
+/* calmer type everywhere (Readymag scales the frame up on big screens) */
+@media (min-width:700px){
+  h1,.ttl{font-size:clamp(30px,4vw,60px)!important}
+  h1 .fr{font-size:.55em!important}
+  .ttl span{font-size:clamp(30px,4vw,60px)!important}
+  .facts{font-size:11.5px!important;gap:18px!important}
+  .txt,.lede,.body,.text,.kraft .leaf,.lv .col{font-size:14px!important}
+  .top-back{font-size:12px!important}
+}
 </style>
 </head>
 <body>

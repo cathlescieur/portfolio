@@ -138,6 +138,16 @@
 @media (min-width:700px){main{padding-left:1.2vw!important;padding-right:1.2vw!important}}
 
 @media (max-width:699px){ .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;line-height:1.45!important;margin:22px 0 32px!important;max-width:none} .facts>div{display:block;position:relative;padding-left:96px} .facts>div>i{position:absolute;left:0;top:0} }
+
+/* calmer type everywhere (Readymag scales the frame up on big screens) */
+@media (min-width:700px){
+  h1,.ttl{font-size:clamp(30px,4vw,60px)!important}
+  h1 .fr{font-size:.55em!important}
+  .ttl span{font-size:clamp(30px,4vw,60px)!important}
+  .facts{font-size:11.5px!important;gap:18px!important}
+  .txt,.lede,.body,.text,.kraft .leaf,.lv .col{font-size:14px!important}
+  .top-back{font-size:12px!important}
+}
 </style>
 </head>
 <body>
