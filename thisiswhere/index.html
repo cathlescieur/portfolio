@@ -74,7 +74,7 @@
   .hint{font-size:12px;color:var(--grey);text-align:center;margin:-70px 0 70px}
   .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
   .three img{width:100%;aspect-ratio:1;object-fit:cover}
-  @media (max-width:699px){ .spreads{grid-template-columns:1fr} .txt{grid-template-columns:1fr;font-size:14px} .three{grid-template-columns:1fr 1fr} .spreads{gap:50px} .lz{cursor:auto} .lens{display:none} .hint{display:none} .bloom{height:130vh} }
+  @media (max-width:699px){ .spreads{grid-template-columns:1fr} .txt{grid-template-columns:1fr;font-size:14px} .three{grid-template-columns:1fr 1fr} .spreads{gap:50px} .lz{cursor:auto} .lens{display:none} .hint{display:none} .bloom{height:auto!important} .bloom .pin{position:static;height:auto;padding:30px 0 50px} .bloom svg{width:86vw!important} .bloom .lbl{position:static;margin-bottom:14px} }
 @media (max-width:699px){ .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;margin:22px 0 32px!important} .facts>div{display:block;position:relative;padding-left:96px} .facts>div>i{position:absolute;left:0;top:0} h1{font-size:28px!important} }
 </style></head><body>
 <nav>
@@ -125,7 +125,12 @@ function bloom(){ const r=bl.getBoundingClientRect(), t=Math.max(0,Math.min(1,-r
   let shown=0; plates.forEach((g,k)=>{ const s=k===0?1:Math.max(0,Math.min(1,t*6-(k-1))); if(s>0)shown++;
     const off=(1-s)*30*(k%2?1:-1); g.style.opacity=s; g.style.transform=`translate(${off}px,${-off*.6}px) rotate(${(1-s)*-40}deg) scale(${.6+.4*s})`; });
   pn.textContent=shown; }
-addEventListener('scroll',bloom,{passive:true}); bloom();
+// phones (and frames that don't scroll themselves): print the layers on a timer once the rosette is in view
+const timed=innerWidth<700;
+if(timed){ let k=0; const show=()=>{ k++; plates.forEach((g,i)=>{ const s=i<k?1:0; g.style.opacity=s; g.style.transform=s?'none':`rotate(-40deg) scale(.6)`; }); pn.textContent=Math.min(k,6); if(k<6) setTimeout(show,650); };
+  plates.forEach((g,i)=>{ if(i){g.style.opacity=0;} });
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); show(); } },{threshold:.3}).observe(bl);
+} else { addEventListener('scroll',bloom,{passive:true}); bloom(); }
 // the loupe: 3× the spread, under your cursor
 document.querySelectorAll('.lz').forEach(z=>{ const im=z.querySelector('img'), L=z.querySelector('.lens'), Z=3;
   z.addEventListener('pointermove',e=>{ const r=z.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
