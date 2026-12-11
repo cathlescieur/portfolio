@@ -159,7 +159,9 @@ function path(){
     d+=` C ${x0} ${py+(y-py)*.6}, ${xin} ${y-60}, ${xin} ${y+h*.2} S ${xout} ${mid}, ${xout} ${y+h*.85}`;
     x0=xout; py=y+h*.85;
   });
-  d+=` S ${W*.5} ${wv.clientHeight}, ${W*.5} ${wv.clientHeight}`;
+  // finish like a thread: drift to the left margin and tie off in a small knot
+  const H=wv.clientHeight, kx=phone?W*.06:W*.04, ky=H-20;
+  d+=` S ${kx+60} ${ky-30}, ${kx} ${ky} c -14 -16, 10 -26, 12 -8 s -18 14, -6 18`;
   th.setAttribute('d',d); L=th.getTotalLength(); th.style.strokeDasharray=L; draw();
 }
 function draw(){ const r=wv.getBoundingClientRect(), t=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height)); th.style.strokeDashoffset=L*(1-t); }
