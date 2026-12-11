@@ -45,68 +45,45 @@
   }
 
   
-  h1{font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.02em;margin-top:14px}
-  h1 .fr{display:block;font-weight:400;font-style:italic;color:var(--c);font-size:.5em;margin-top:6px}
-  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 0;max-width:1100px;font-size:13px;line-height:1.45}
+  body{overflow-x:hidden}
+  h1{font-weight:600;font-size:clamp(30px,4vw,60px);line-height:1.02;letter-spacing:-.02em;margin-top:14px}
+  h1 .fr{display:block;font-weight:400;font-style:italic;color:var(--c);font-size:.55em;margin-top:6px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:36px 0 0;max-width:1100px;font-size:12px;line-height:1.45}
   .facts i{display:block;color:var(--c)}
   figure{margin:0} img{display:block}
-  .txt{font-size:16px;line-height:1.62} .txt p+p{margin-top:1em}
-  .buy{display:inline-block;margin-top:22px;font-size:14px;color:var(--c);border-bottom:1px solid currentColor}
-  .sec{font-style:italic;color:var(--c);font-size:13px;margin:140px 0 18px}
-  .cap{font-size:12px;color:var(--grey);margin-top:7px}
-  #mz{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:80;display:none;align-items:center;justify-content:center;cursor:zoom-out}
-  #mz.on{display:flex} #mz img{max-width:92vw;max-height:90vh}
-  @media (max-width:699px){ h1{font-size:34px} .facts{grid-template-columns:1fr} .sec{margin-top:80px} }
-
-  .q1{display:grid;grid-template-columns:5fr 7fr;gap:6vw;margin-top:120px;align-items:start}
-  .q1 img{width:100%}
-  .big{margin-top:140px} .big img{width:100%}
-  .big+.big{margin-top:110px}
+  .cap{font-size:12px;color:var(--grey);margin-top:8px}
+  .sec{font-style:italic;color:var(--c);font-size:13px;margin:130px 0 18px}
+  /* the rosette: printed one riso plate at a time as you scroll */
+  .bloom{height:240vh;position:relative;margin-top:40px}
+  .bloom .pin{position:sticky;top:62px;height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center}
+  .bloom svg{width:min(70vh,82vw);height:auto;overflow:visible}
+  .bloom g.plate{mix-blend-mode:multiply;transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .bloom .lbl{position:absolute;left:0;bottom:30px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+  .bloom .lbl b{font-weight:400;color:var(--ink)}
+  .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4vw;max-width:1100px;font-size:15px;line-height:1.62}
+  .txt p{margin-bottom:1em}
+  .buy{display:inline-block;margin-top:6px;font-size:14px;color:var(--c);border-bottom:1px solid currentColor}
+  /* spreads, each with a loupe */
+  .spreads{display:flex;flex-direction:column;gap:110px;align-items:center}
+  .sp{width:min(1100px,100%)} .sp.cov{width:min(420px,70%)}
+  .lz{position:relative;cursor:none;overflow:hidden}
+  .lz img{width:100%}
+  .lens{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .25s;
+    box-shadow:0 0 0 2px #fff,0 0 0 5px #111,0 14px 40px rgba(0,0,0,.35);background-repeat:no-repeat;background-color:#fff}
+  .lz:hover .lens{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .hint{font-size:12px;color:var(--grey);text-align:center;margin:-70px 0 70px}
   .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
   .three img{width:100%;aspect-ratio:1;object-fit:cover}
-  @media (max-width:699px){ .q1{grid-template-columns:1fr} .three{grid-template-columns:1fr 1fr} }
-
-  .lv{position:relative;margin:120px -1.2vw 0}
-  .lv .sp{position:sticky;top:58px;height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;background:#ecebe7}
-  .lv .sp img{max-width:92%;max-height:86%;transition:opacity .8s}
-  .lv .col{position:relative;z-index:2;width:min(34vw,460px);margin:-55vh 0 0 58vw;background:#d8b88f;color:#2a2116;padding:34px 30px 40px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-  .lv .pad{height:70vh}
-  @media (max-width:699px){ .lv .col{width:auto;margin:-30vh 14px 0} }
-
-  .rtxt{max-width:620px;margin:120px 0 0 auto;margin-right:6vw}
-  .ramp{position:relative;margin-top:120px}
-  .ramp figure{width:52%;margin-bottom:-6vw;position:relative;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-  .ramp img{width:100%;box-shadow:0 16px 40px rgba(0,0,0,.12)}
-  .ramp .rl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-  .ramp .rl line{stroke:var(--c);stroke-width:1.5}
-  @media (max-width:699px){ .ramp figure{width:80%;margin-bottom:24px} }
-
-/* calmer type everywhere (Readymag scales the frame up on big screens) */
-@media (min-width:700px){
-  h1,.ttl{font-size:clamp(30px,4vw,60px)!important}
-  h1 .fr{font-size:.55em!important}
-  .ttl span{font-size:clamp(30px,4vw,60px)!important}
-  .facts{font-size:11.5px!important;gap:18px!important}
-  .txt,.lede,.body,.text,.kraft .leaf,.lv .col{font-size:14px!important}
-  .top-back{font-size:12px!important}
-}
-
-/* phone: same compact details everywhere */
-@media (max-width:699px){
-  html,body{overflow-x:hidden}
-  .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;line-height:1.45!important;margin:22px 0 32px!important;max-width:none}
-  .facts>div{display:block;position:relative;padding-left:96px}
-  .facts>div>i{position:absolute;left:0;top:0}
-  h1:not(.title h1){font-size:28px!important}
-  .top-back{font-size:12px!important}
-  main{padding-left:14px!important;padding-right:14px!important}
-}
-</style></head><body><nav>
+  @media (max-width:699px){ .txt{grid-template-columns:1fr;font-size:14px} .three{grid-template-columns:1fr 1fr} .spreads{gap:50px} .lz{cursor:auto} .lens{display:none} .hint{display:none} .bloom{height:180vh} }
+@media (max-width:699px){ .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;margin:22px 0 32px!important} .facts>div{display:block;position:relative;padding-left:96px} .facts>div>i{position:absolute;left:0;top:0} h1{font-size:28px!important} }
+</style></head><body>
+<nav>
   <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
   <a class="l on" href="https://lescieur.xyz/projects/" target="_top">projects</a>
   <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
   <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
-</nav><main>
+</nav>
+<main>
   <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
   <h1>This Is Where We Are<span class="fr">Nous en sommes là</span></h1>
   <div class="facts">
@@ -115,21 +92,44 @@
     <div><i>Printing</i>Risograph in six colors; centerfold screen printed by Lézard Graphique</div>
     <div><i>Exhibition</i>Palais de Tokyo, Paris<br>April 3–September 13, 2026<br>Curated by Horya Makhlouf</div>
   </div>
-  <figure style="width:min(420px,70%);margin:120px auto 0"><img class="zoom" src="img/tiwwa-spread-00-cover.jpg" alt="cover" style="width:100%"></figure>
-  <div class="lv"><div class="sp"><img id="spimg" src="img/tiwwa-spread-01-pp2-3.jpg" alt=""></div>
-    <div class="col txt">
+  <div class="bloom" id="bloom"><div class="pin"><svg id="ros" viewBox="-200 -200 400 400"></svg>
+    <p class="lbl" id="lbl">risograph in six colors · plate <b id="pn">0</b> / 6</p></div></div>
+  <div class="txt">
       
       <p><em>This Is Where We Are</em> is the artist’s book Joseph Grigely made for his exhibition <em>This Is Where We Are / Nous en sommes là</em> at the Palais de Tokyo. Invited to work in one of the building’s least accessible spaces for people with reduced mobility, he set out to design what he calls an “architectural prosthesis”: a stair and a ramp meeting at the entrance, one path that disabled and non-disabled visitors could share instead of taking separate routes.</p>
       <p>The book follows that project from research to proposal, pairing his essay on why a ramp is so hard to make with models, drawings, press clippings and archival documents. It carries forward the question behind three decades of his work: access as a medium.</p>
       <p>As Joseph’s research assistant, I designed the book with him, and its structure carries the argument. The essay is printed on narrower kraft leaves bound between full-width image pages, so every spread holds two levels at once and reading becomes a crossing from one to the other. The text is set in Luciole, a typeface made for readers with low vision.</p>
-      <a class="buy" href="https://antennebooks.com/products/this-is-where-we-are" target="_blank" rel="noopener">get the book at antenne books ↗</a></div><div class="pad"></div></div>
+      <p><a class="buy" href="https://antennebooks.com/products/this-is-where-we-are" target="_blank" rel="noopener">get the book at antenne books ↗</a></p></div>
+  <p class="sec">the book</p>
+  <div class="spreads"><figure class="sp cov"><div class="lz"><img src="img/tiwwa-spread-00-cover.jpg" alt="cover" loading="lazy"><span class="lens"></span></div><figcaption class="cap">cover</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-01-pp2-3.jpg" alt="pages 2–3" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 2–3</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-02-pp4-5.jpg" alt="pages 4–5" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 4–5</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-04-centerfold-pp8-9.jpg" alt="centerfold, screen printed by Lézard Graphique" loading="lazy"><span class="lens"></span></div><figcaption class="cap">centerfold, screen printed by Lézard Graphique</figcaption></figure><figure class="sp"><div class="lz"><img src="img/tiwwa-spread-05-pp14-15.jpg" alt="pages 14–15" loading="lazy"><span class="lens"></span></div><figcaption class="cap">pages 14–15</figcaption></figure></div>
+  <p class="hint" style="margin-top:20px">move over a spread to look through the loupe</p>
   <p class="sec">making it</p>
-  <div class="three"><figure><img class="zoom" src="img/01-sketch-adjustment.jpg" alt=""><figcaption class="cap">sketch, adjustment #2</figcaption></figure><figure><img class="zoom" src="img/05-proofs.jpg" alt=""><figcaption class="cap">proofs</figcaption></figure><figure><img class="zoom" src="img/09-studio-table.jpg" alt=""><figcaption class="cap">studio table</figcaption></figure></div><div class="end" style="margin-top:120px"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>This Is Where We Are · 2026</span></div>
-</main><div id="mz"><img alt=""></div>
+  <div class="three"><figure><img class="zoom" src="img/02-rosette-pattern.jpg" alt=""><figcaption class="cap">rosette pattern</figcaption></figure><figure><img class="zoom" src="img/04-loupe-detail.jpg" alt=""><figcaption class="cap">under the loupe</figcaption></figure><figure><img class="zoom" src="img/07-centerfold-detail.jpg" alt=""><figcaption class="cap">centerfold, detail</figcaption></figure></div>
+  <div class="end" style="margin-top:120px"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>This Is Where We Are · 2026</span></div>
+</main>
+<div id="mz"><img alt=""></div>
 <script>
+// six riso plates, printed one after another; each sits slightly out of register, then settles
+const INKS=['#F2C200','#FF6B35','#E4002B','#B57EDC','#00838F','#1D3557'];
+const ros=document.getElementById('ros'), NS='http://www.w3.org/2000/svg', plates=[];
+INKS.forEach((c,k)=>{ const g=document.createElementNS(NS,'g'); g.setAttribute('class','plate'); const n=18, r1=[150,140,120,100,70,36][k];
+  for(let i=0;i<n;i++){ const e=document.createElementNS(NS,'ellipse'); const a=(i/n)*360+k*5;
+    e.setAttribute('cx',0); e.setAttribute('cy',-r1*.55); e.setAttribute('rx',r1*.16); e.setAttribute('ry',r1*.5); e.setAttribute('fill',c); e.setAttribute('opacity',k<3?.75:.6);
+    e.setAttribute('transform',`rotate(${a})`); g.appendChild(e); }
+  if(k===5){ const ci=document.createElementNS(NS,'circle'); ci.setAttribute('r',18); ci.setAttribute('fill',c); g.appendChild(ci); }
+  g.style.opacity=0; ros.appendChild(g); plates.push(g); });
+const bl=document.getElementById('bloom'), pn=document.getElementById('pn');
+function bloom(){ const r=bl.getBoundingClientRect(), t=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+  let shown=0; plates.forEach((g,k)=>{ const s=Math.max(0,Math.min(1,t*7-k)); if(s>0)shown++;
+    const off=(1-s)*30*(k%2?1:-1); g.style.opacity=s; g.style.transform=`translate(${off}px,${-off*.6}px) rotate(${(1-s)*-40}deg) scale(${.6+.4*s})`; });
+  pn.textContent=shown; }
+addEventListener('scroll',bloom,{passive:true}); bloom();
+// the loupe: 3× the spread, under your cursor
+document.querySelectorAll('.lz').forEach(z=>{ const im=z.querySelector('img'), L=z.querySelector('.lens'), Z=3;
+  z.addEventListener('pointermove',e=>{ const r=z.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    L.style.left=x+'px'; L.style.top=y+'px'; L.style.backgroundImage=`url(${im.src})`;
+    L.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`; L.style.backgroundPosition=`${-x*Z+95}px ${-y*Z+95}px`; }); });
 const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
 document.querySelectorAll('.zoom').forEach(i=>i.addEventListener('click',()=>{mzi.src=i.src;mz.classList.add('on')}));
-mz.onclick=()=>mz.classList.remove('on'); addEventListener('keydown',e=>{if(e.key==='Escape')mz.classList.remove('on')});
-const SP=['tiwwa-spread-01-pp2-3.jpg', 'tiwwa-spread-02-pp4-5.jpg', 'tiwwa-spread-04-centerfold-pp8-9.jpg', 'tiwwa-spread-05-pp14-15.jpg']; const im=document.getElementById('spimg'), lv=document.querySelector('.lv');
-addEventListener('scroll',()=>{const r=lv.getBoundingClientRect(),t=Math.max(0,Math.min(.999,-r.top/(r.height-innerHeight)));const n='img/'+SP[Math.floor(t*SP.length)];if(!im.src.endsWith(n))im.src=n;},{passive:true});
+mz.onclick=()=>mz.classList.remove('on');
 </script></body></html>
