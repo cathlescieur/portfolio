@@ -78,16 +78,29 @@
   .reader .bar{height:2px;background:rgba(255,255,255,.15);margin-top:16px;width:70%}
   .reader .bar i{display:block;height:100%;width:0;background:currentColor;transition:width .3s}
 
-  .maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
-  .maps figure{margin:0;cursor:zoom-in}
-  .maps img{width:100%;display:block;border:1px solid #e6e6e6;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-  .maps figure:hover img{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-  .maps figcaption{font-size:12px;color:var(--grey);margin-top:8px}
+  .table{position:relative;height:min(50vw,640px);border-radius:2px}
+  .sheet{position:absolute;left:var(--x);top:var(--y);width:31%;margin:0;transform:rotate(var(--r));cursor:grab;touch-action:none;user-select:none;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 6px 18px rgba(0,0,0,.10);background:#fff}
+  .sheet img{display:block;width:100%;pointer-events:none}
+  .sheet figcaption{position:absolute;left:0;bottom:-22px;font-size:12px;color:var(--grey);white-space:nowrap}
+  .sheet:hover{transform:rotate(calc(var(--r) * .4)) translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.16)}
+  .sheet.held{cursor:grabbing;transition:box-shadow .2s;box-shadow:0 28px 60px rgba(0,0,0,.22)}
+  .hand{position:absolute;right:0;bottom:-6px;font-size:12px;font-style:italic;color:var(--grey)}
   #mz{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;overflow:auto;cursor:zoom-out}
   #mz.on{display:block}
   #mz img{display:block;margin:70px auto;width:min(92vw,1000px);box-shadow:0 10px 40px rgba(0,0,0,.1)}
   #mz .x{position:fixed;right:2vw;top:18px;font-size:13px}
-  @media (max-width:699px){ .maps{grid-template-columns:1fr;gap:20px} }
+  @media (max-width:699px){ .table{height:150vw} .sheet{width:58%} .sheet:nth-child(1){--x:0%;--y:0%} .sheet:nth-child(2){--x:38%;--y:30%} .sheet:nth-child(3){--x:6%;--y:62%} }
+  #rd{position:fixed;inset:0;z-index:70;background:#0b0b0b;color:#eee;display:none}
+  #rd.on{display:block}
+  #rd .rbar{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:20px;padding:0 1.6vw;font-size:13px}
+  #rd .rt{margin-right:auto;color:#bbb} #rd .rn{color:#888;font-variant-numeric:tabular-nums} #rd .rx{cursor:pointer}
+  #rd .rpages{position:absolute;left:6vw;right:6vw;top:64px;bottom:28px;display:flex;justify-content:center;align-items:center;gap:0}
+  #rd .rpages img{max-height:100%;max-width:50%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff}
+  #rd .rpages img[hidden]{display:none}
+  #rd .ra{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#eee;font-size:26px;cursor:pointer;padding:20px;font-family:inherit}
+  #rd .prev{left:0} #rd .next{right:0}
+  @media (max-width:699px){ #rd .rpages{left:10px;right:10px} #rd .rpages img{max-width:100%} #rd .rt{display:none} }
   .frame{background:#000;padding:3vw}
   .frame img{display:block;width:100%}
 
@@ -105,7 +118,7 @@
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
-    nav{display:flex;align-items:center;gap:18px;padding:0 14px}
+    nav{display:flex;align-items:center;gap:18px;padding:14px 14px 0;height:62px!important}
     nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
     nav .name{margin-right:auto}
     main{padding:76px 14px 60px}
@@ -167,11 +180,12 @@
 
 
   <div class="page">
-    <p class="note"><b>maps</b><br>diagrams map the theory as a set of conversations. click to read.</p>
-    <div class="maps">
-      <figure><img src="img/map-1.jpg" alt="map: Hegel, Marx, Adorno, Bloch, Muñoz" loading="lazy"><figcaption>dialectics, from Hegel to Muñoz</figcaption></figure>
-      <figure><img src="img/map-2.jpg" alt="map: Freud and Bloch, wish content" loading="lazy"><figcaption>wish content: Freud / Bloch</figcaption></figure>
-      <figure><img src="img/map-3.jpg" alt="map: abstract and concrete utopia" loading="lazy"><figcaption>abstract / concrete utopia, warm and cool streams</figcaption></figure>
+    <p class="note"><b>maps</b><br>diagrams map the theory as a set of conversations. shuffle them around; click one to read it.</p>
+    <div class="table" id="table">
+      <figure class="sheet" style="--x:2%;--y:6%;--r:-5deg"><img src="img/map-1.jpg" alt="map: Hegel, Marx, Adorno, Bloch, Muñoz" draggable="false"><figcaption>dialectics, from Hegel to Muñoz</figcaption></figure>
+      <figure class="sheet" style="--x:34%;--y:0%;--r:3deg"><img src="img/map-2.jpg" alt="map: Freud and Bloch, wish content" draggable="false"><figcaption>wish content: Freud / Bloch</figcaption></figure>
+      <figure class="sheet" style="--x:64%;--y:9%;--r:-2deg"><img src="img/map-3.jpg" alt="map: abstract and concrete utopia" draggable="false"><figcaption>abstract / concrete utopia</figcaption></figure>
+      <span class="hand">drag them around</span>
     </div>
   </div>
 
@@ -190,7 +204,7 @@
 
     <div class="reader" id="reader" style="--n:7">
       <div class="pin">
-        <div class="count"><b id="cnum">01</b>/ 07 spreads<div class="bar"><i id="cbar"></i></div><a class="cta" id="readall" href="https://lescieur.xyz/" target="_top">read the whole publication →</a></div>
+        <div class="count"><b id="cnum">01</b>/ 07 spreads<div class="bar"><i id="cbar"></i></div><a class="cta" id="readall" href="#read">read the whole publication →</a></div>
         <div class="stack" id="stack">
           <img src="img/spread-1.jpg" alt="" class="on"><img src="img/spread-2.jpg" alt=""><img src="img/spread-3.jpg" alt="">
           <img src="img/spread-4.jpg" alt=""><img src="img/spread-6.jpg" alt=""><img src="img/spread-7.jpg" alt=""><img src="img/spread-8.jpg" alt="">
@@ -217,6 +231,9 @@
   </section>
 </main>
 
+<div id="rd"><div class="rbar"><span class="rt"><i>drought &amp; erosion: desperately seeking utopia</i></span><span class="rn" id="rn"></span><span class="rx" id="rx">close ✕</span></div>
+  <div class="rpages" id="rpages"><img id="rl" alt=""><img id="rr" alt=""></div>
+  <button class="ra prev" id="rprev" aria-label="previous">←</button><button class="ra next" id="rnext" aria-label="next">→</button></div>
 <div id="mz"><span class="x">close ✕</span><img alt=""></div>
 <script>
 /* ---------- the eroding title ----------
@@ -272,14 +289,24 @@ function play(){
 const dark=document.getElementById('dark');
 new IntersectionObserver(es=>document.body.classList.toggle('night',es[0].isIntersecting),{rootMargin:'-45% 0px -45% 0px'}).observe(dark);
 
-/* "read the whole publication": leave a note for the publications page (same site, so it can read it), then go home;
-   the wall sees the note and opens this book straight away */
-document.getElementById('readall').addEventListener('click',()=>{ try{ localStorage.setItem('openPublication','drought-erosion'); }catch(e){} });
-
-/* ---------- maps open big ---------- */
-const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
-document.querySelectorAll('.maps img').forEach(m=>m.addEventListener('click',()=>{ mzi.src=m.src; mz.classList.add('on'); mz.scrollTop=0; }));
-mz.addEventListener('click',()=>mz.classList.remove('on')); addEventListener('keydown',e=>{ if(e.key==='Escape') mz.classList.remove('on') });
+/* ---------- read the whole publication, right here ---------- */
+const PAGES=Array.from({length:86},(_,i)=>`../images/drought-erosion/${String(i+1).padStart(2,'0')}.jpg`);
+const rd=document.getElementById('rd'), rl=document.getElementById('rl'), rr=document.getElementById('rr'), rn=document.getElementById('rn');
+let rp=0; const single=()=>innerWidth<700;
+function rshow(){ // cover alone, then spreads 2–3, 4–5 … like a book
+  if(single()){ rl.src=PAGES[rp]; rl.hidden=false; rr.hidden=true; rn.textContent=`${rp+1} / ${PAGES.length}`; return; }
+  if(rp===0){ rl.src=PAGES[0]; rl.hidden=false; rr.hidden=true; rn.textContent=`1 / ${PAGES.length}`; return; }
+  const a=rp%2?rp:rp-1; rl.src=PAGES[a]; rl.hidden=false;
+  if(PAGES[a+1]){ rr.src=PAGES[a+1]; rr.hidden=false; } else rr.hidden=true;
+  rn.textContent=`${a+1}–${Math.min(a+2,PAGES.length)} / ${PAGES.length}`; }
+function rgo(d){ const step=single()||rp===0&&d>0?1:2; rp=Math.max(0,Math.min(PAGES.length-1, rp===1&&d<0&&!single()?0:rp+d*step)); if(!single()&&rp>0&&rp%2===0) rp--; rshow();
+  [rp+1,rp+2,rp+3].forEach(i=>{ if(PAGES[i]) new Image().src=PAGES[i]; }); }
+document.getElementById('readall').addEventListener('click',e=>{ e.preventDefault(); rp=0; rshow(); rd.classList.add('on'); });
+document.getElementById('rx').onclick=()=>rd.classList.remove('on');
+document.getElementById('rprev').onclick=()=>rgo(-1); document.getElementById('rnext').onclick=()=>rgo(1);
+addEventListener('keydown',e=>{ if(!rd.classList.contains('on')) return; if(e.key==='ArrowRight') rgo(1); if(e.key==='ArrowLeft') rgo(-1); if(e.key==='Escape') rd.classList.remove('on'); });
+let tx0=null; rd.addEventListener('touchstart',e=>tx0=e.touches[0].clientX,{passive:true});
+rd.addEventListener('touchend',e=>{ if(tx0===null) return; const dx=e.changedTouches[0].clientX-tx0; if(Math.abs(dx)>40) rgo(dx<0?1:-1); tx0=null; });
 
 /* ---------- spreads turn as you scroll ---------- */
 const reader=document.getElementById('reader'), imgs=[...document.querySelectorAll('#stack img')], cnum=document.getElementById('cnum'), cbar=document.getElementById('cbar');
