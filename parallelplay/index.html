@@ -51,10 +51,10 @@
   .ttl .b{left:0;font-style:italic;color:var(--c)}
   .thread{height:1px;background:var(--c);transform-origin:left;margin:6px 0 0;width:100%;transform:scaleX(var(--t,0))}
   .hero{width:100%;height:70vh;object-fit:cover;display:block}
-  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;height:min(150vh,1500px);overflow:hidden;position:relative;margin:0 -1.6vw;padding:0 1.6vw}
-  .lane{display:flex;flex-direction:column;gap:1.6vw;will-change:transform}
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:3vw;position:relative;margin-bottom:90px}
+  .lane{display:flex;flex-direction:column;gap:1.6vw}
   .lane img{width:100%;display:block}
-  .lane h3{font-weight:400;font-style:italic;font-size:13px;color:var(--c);padding:4px 0}
+  .lane h3{position:sticky;top:62px;z-index:3;background:#fff;font-weight:400;font-size:15px;padding:10px 0 8px;border-bottom:1px solid var(--c)} .lane h3 small{display:block;font-size:12px;color:var(--grey);font-style:italic}
   .posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;align-items:end}
   .posters img{width:100%;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .posters img:hover{transform:translateY(-8px) rotate(-1deg)}
@@ -100,15 +100,15 @@
   </div>
 
   <div class="page">
-    <p class="note"><b>two lanes</b><br>my woven work on the left, the show on the right — moving at their own pace, next to each other.</p>
+    
     <div class="lanes" id="lanes">
       <div class="lane" id="l1">
-        <h3>woven works</h3>
+        <h3>my work <small>woven pieces by cath lescieur</small></h3>
         <img class="zoom" src="img/643A4938.jpg" alt="" loading="lazy"><img class="zoom" src="img/4.jpg" alt="" loading="lazy"><img class="zoom" src="img/2.jpg" alt="" loading="lazy">
         <img class="zoom" src="img/IMG_8891.jpg" alt="" loading="lazy"><img class="zoom" src="img/5.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9016-3.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_8972.jpg" alt="" loading="lazy">
       </div>
       <div class="lane" id="l2">
-        <h3>the show</h3>
+        <h3>the show <small>works by the other artists in parallel play</small></h3>
         <img class="zoom" src="img/4AC4D763-A62C-4CFF-B152-EDA2D2D2C341.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9208.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9082.jpg" alt="" loading="lazy">
         <img class="zoom" src="img/IMG_7475-3.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9084.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9197.jpg" alt="" loading="lazy"><img class="zoom" src="img/3.jpg" alt="" loading="lazy">
       </div>
@@ -137,7 +137,7 @@ function title(){ const W=innerWidth, gap=ta.offsetWidth+W*.02, p=Math.min(1,scr
   th.style.setProperty('--t',(.15+p*.85).toFixed(3)); }
 // the two lanes travel at different speeds
 const lanes=document.getElementById('lanes'), l1=document.getElementById('l1'), l2=document.getElementById('l2');
-function lanesMove(){ if(innerWidth<700) return; const r=lanes.getBoundingClientRect(), span=r.height+innerHeight, t=Math.max(0,Math.min(1,(innerHeight-r.top)/span));
+function lanesMove(){ return; const r=lanes.getBoundingClientRect(), span=r.height+innerHeight, t=Math.max(0,Math.min(1,(innerHeight-r.top)/span));
   const o1=l1.scrollHeight-r.height, o2=l2.scrollHeight-r.height;
   l1.style.transform=`translateY(${-Math.max(0,o1)*t}px)`; l2.style.transform=`translateY(${-Math.max(0,o2)*(1-t)}px)`; }
 addEventListener('scroll',()=>{title();lanesMove()},{passive:true}); addEventListener('resize',()=>{title();lanesMove()});
