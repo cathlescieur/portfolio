@@ -44,6 +44,7 @@
   .item{position:absolute;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   .item:hover{transform:rotate(0) translateY(-6px) scale(1.06);z-index:3}
   .label{position:absolute;top:100%;left:0;margin-top:10px;width:220px;background:#fff;padding:6px 8px 8px 0;z-index:5;font-size:10px;line-height:1.4;opacity:0;transition:opacity .3s;pointer-events:none}
+  .zine.thesis::after{content:"";position:absolute;top:-30px;right:-34px;width:60px;height:40px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' fill='none' stroke='%23141414' stroke-linecap='round' stroke-linejoin='round'><path d='M3 30 C 16 27, 28 24, 40 21' stroke-width='2.2'/><path d='M45 9 L 48 33' stroke-width='3'/><path d='M36 15 L 57 27' stroke-width='3'/><path d='M37 27 L 56 14' stroke-width='3'/></svg>") no-repeat center/contain;pointer-events:none;z-index:3}
   .label i{display:block}
   .label span{color:var(--grey)}
   .item:hover .label{opacity:1}
@@ -312,6 +313,7 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
   setTimeout(()=>{ready=n},8000);
   const pink=getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()||'#f2a7c3';
   let W,H,dpr,dots=[],G;
+  const INK=['#141414','#00AEEF',pink,'#FFE600'], OFF=[[0,0],[-4,3],[4,-3],[3,4]];   // K, C, M, Y — each plate slightly off, settling as it loads
   function build(){
     dpr=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
     cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0);
@@ -321,7 +323,7 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
     const d=x.getImageData(0,0,W,H).data; G=Math.max(4,Math.round(fs/22)); dots=[];
     for(let y=0;y<H;y+=G) for(let xx=0;xx<W;xx+=G){
       const a=d[(y*W+xx)*4+3]; if(a<60) continue;
-      for(const ink of [0,1]) dots.push({tx:xx+(ink?G*.5:0),ty:y+(ink?G*.5:0),ink,
+      for(const ink of [0,1,2,3]) dots.push({tx:xx+[0,.5,.25,.75][ink]*G,ty:y+[0,.5,.75,.25][ink]*G,ink,
         sx:Math.random()*W, sy:Math.random()*H, delay:Math.random()*.35, r:(a/255)});
     }
   }
@@ -336,10 +338,10 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
     const reg=1-ease(shown*1.1);                            // pink out of register until the end
     for(const p of dots){
       const k=ease((shown-p.delay)/(1-p.delay));
-      const x=p.sx+(p.tx-p.sx)*k + (p.ink? 16*reg+3:0), y=p.sy+(p.ty-p.sy)*k + (p.ink? -9*reg-2:0);
+      const off=OFF[p.ink], x=p.sx+(p.tx-p.sx)*k + off[0]*(reg*4+1), y=p.sy+(p.ty-p.sy)*k + off[1]*(reg*4+1);
       const rad=G*.32 + G*.3*k*p.r;                        // dots swell until they touch
       c.globalCompositeOperation='multiply';
-      c.fillStyle=p.ink?pink:'#141414'; c.globalAlpha=p.ink?.9:1;
+      c.fillStyle=INK[p.ink]; c.globalAlpha=p.ink?.85:1;
       c.beginPath(); c.arc(x,y,rad,0,7); c.fill();
     }
     if(!done && shown>.985){ done=true; setTimeout(()=>intro.classList.add('done'),700); return; }
