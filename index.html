@@ -145,8 +145,13 @@
   #intro .sheet{position:relative;width:min(620px,88vw);aspect-ratio:8.5/11;max-height:78vh;background:#fff;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.08);
          display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;visibility:hidden}
   #intro.fontsok .sheet{visibility:visible}
-  #intro .doc{display:flex;flex-direction:column;align-items:center;gap:16px;clip-path:inset(0 0 var(--hide,100%) 0)}
-  #intro .nm{font-size:clamp(34px,6vw,62px);letter-spacing:-.01em;color:#141414;filter:url(#toner)}
+  #intro .doc{display:flex;flex-direction:column;align-items:center;gap:16px;clip-path:inset(-40px -40px var(--hide,100%) -40px)}
+  #intro .nm{position:relative;font-size:clamp(34px,6vw,62px);letter-spacing:-.01em}
+  #intro .nm span{display:block;filter:url(#toner)}
+  #intro .nm .k{color:#141414}
+  /* riso registration: the pink drum is off at first and slides into register as the covers load */
+  #intro .nm .pk{position:absolute;inset:0;color:var(--pink);mix-blend-mode:multiply;opacity:.92;
+    transform:translate(calc(var(--r,1)*14px),calc(var(--r,1)*-7px)) rotate(calc(var(--r,1)*-1.2deg));transition:transform .35s cubic-bezier(.3,.7,.3,1)}
   #intro .sub{font-size:10px;letter-spacing:.45em;color:#555;text-transform:uppercase;filter:url(#toner)}
   #intro .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='turbulence' baseFrequency='1.4' numOctaves='1'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 0 0 1'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:var(--speck,.06);mix-blend-mode:multiply}
   #intro .edge{position:absolute;left:0;right:0;top:0;height:6%;background:linear-gradient(rgba(0,0,0,.05),transparent);opacity:.7}
@@ -224,7 +229,7 @@
 </nav>
 
 <svg width="0" height="0" style="position:absolute"><filter id="toner"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter></svg>
-<div id="intro"><div class="sheet"><div class="edge"></div><div class="doc"><div class="nm">cath lescieur</div><div class="sub">publications, editions &amp; theses</div></div><div class="scan"><i></i></div></div><div class="ct" id="ict">copy 000 / 013</div></div>
+<div id="intro"><div class="sheet"><div class="edge"></div><div class="doc"><div class="nm"><span class="k">cath lescieur</span><span class="pk" aria-hidden="true">cath lescieur</span></div></div><div class="scan"><i></i></div></div><div class="ct" id="ict">copy 000 / 013</div></div>
 <div id="stage"><div id="plane"></div></div>
 <div class="fade"></div>
 <div class="hero"><h1>artist and writer working across artistic research,<br><em>editorial projects</em>, and exhibitions.</h1></div>
@@ -324,8 +329,9 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
     sheet.querySelector('.doc').style.setProperty('--hide',Math.max(0,100-k*112)+'%');
     sheet.style.setProperty('--speck',(.04+((passes*37)%7)/100).toFixed(2));
     const p=Math.floor((t-t0)/PASS); if(p!==passes){ passes=p; }
+    sheet.style.setProperty('--r',(1-Math.min(ready,n)/n).toFixed(3));
     ict.textContent=`copy ${String(Math.min(ready,n)).padStart(3,'0')} / ${String(n).padStart(3,'0')}`;
-    if(!finishing && ready>=n && passes>=1){ finishing=true; scan.style.opacity=0; sheet.querySelector('.doc').style.setProperty('--hide','0%'); setTimeout(()=>intro.classList.add('done'),650); return; }
+    if(!finishing && ready>=n && passes>=1){ finishing=true; scan.style.opacity=0; sheet.style.setProperty('--r',0); sheet.querySelector('.doc').style.setProperty('--hide','0%'); setTimeout(()=>intro.classList.add('done'),1100); return; }
     requestAnimationFrame(frame);
   }
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{intro.classList.add('fontsok');requestAnimationFrame(frame)});
