@@ -67,14 +67,21 @@
     .photos,.photos .trio{grid-template-columns:1fr}
   }
 
-  #drift{position:relative;height:calc(100vh - 110px);min-height:560px;margin:0 -1.6vw 70px;overflow:hidden}
-  #drift .center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;z-index:3;font-size:13px;line-height:1.5;pointer-events:auto}
+  #drift{position:relative;z-index:1;height:calc(100vh - 110px);min-height:560px;margin:0 -1.6vw 70px;overflow:hidden}
+  #drift .center{position:absolute;left:50%;top:44%;background:#fff;padding:10px 14px;transform:translate(-50%,-50%);text-align:center;z-index:999;font-size:13px;line-height:1.5;pointer-events:auto}
   #drift .dk{font-style:italic}
   #drift .dl{color:var(--grey)}
   #drift .dr{display:inline-block;margin-top:8px;color:var(--c)}
-  #drift .fl{position:absolute;left:0;top:0;cursor:zoom-in;will-change:transform;transition:box-shadow .3s;z-index:2}
-  #drift .fl img{display:block;width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  #drift .fl:hover{z-index:4} #drift .fl:hover img{transform:scale(1.35)}
+  #drift .pop{position:absolute;background:#fff;border:1px solid #111;box-shadow:4px 4px 0 rgba(0,0,0,.85);cursor:zoom-in;
+    animation:pop .34s cubic-bezier(.3,1.6,.5,1) both;transform-origin:20% 20%}
+  #drift .pop .bar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 5px 2px 6px;background:var(--c);border-bottom:1px solid #111;
+    font-size:10px;line-height:1.4;white-space:nowrap;overflow:hidden}
+  #drift .pop .bar span{overflow:hidden;text-overflow:ellipsis}
+  #drift .pop .cl{font-weight:400;cursor:pointer;padding:0 2px}
+  #drift .pop img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  #drift .pop.out{animation:popout .25s ease-in both}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes popout{to{transform:scale(.6);opacity:0}}
   #drift .strip{position:absolute;left:0;right:0;bottom:18px;height:110px;overflow:hidden;z-index:2}
   #drift .belt{display:flex;gap:2px;height:100%;width:max-content;animation:belt 60s linear infinite}
   #drift .strip:hover .belt{animation-play-state:paused}
@@ -103,7 +110,7 @@
 <body>
 <nav>
   <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
-  <a class="l on" href="https://lescieur.xyz/work/" target="_top">projects</a>
+  <a class="l on" href="https://lescieur.xyz/projects/" target="_top">projects</a>
   <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
   <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
 </nav>
@@ -149,7 +156,7 @@
   </div>
   <p class="cap">tijuana's late party assistant, 2020 · video, 4:10</p>
 
-  <a class="back" href="https://lescieur.xyz/work/" target="_top">← projects</a>
+  <a class="back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
 </main>
 
 <div id="lb"><span class="x">close ✕</span><div class="side"></div><div class="big"><img alt=""></div></div>
@@ -158,31 +165,30 @@ const PICS=["19", "12", "22", "03", "09", "04", "08", "18", "15", "01", "13", "1
 const stage=document.getElementById('drift'), belt=stage.querySelector('.belt');
 // the strip: every photo twice, so it can loop forever
 belt.innerHTML=[...PICS,...PICS].map((u,i)=>`<img src="${u}" data-i="${i%PICS.length}" alt="" loading="lazy">`).join('');
-// the drifting pictures: a handful at a time, small, scattered, each slowly wandering
-const floats=[]; const N=Math.min(9,PICS.length);
-function place(f){ const W=stage.clientWidth, H=stage.clientHeight-140;
-  let x,y,tries=0; do{ x=Math.random()*(W-f.w); y=20+Math.random()*(H-f.w*1.3-20); tries++; }
-  while(tries<60 && ((Math.abs(x+f.w/2-W/2)<200 && Math.abs(y+f.w*.6-H*.5)<140) || floats.some(g=>g!==f && Math.abs(g.x-x)<(g.w+f.w)/2+30 && Math.abs(g.y-y)<(g.w+f.w)*.7+30)));
-  f.x=x; f.y=y; }
-for(let k=0;k<N;k++){
-  const i=(k*2)%PICS.length, el=document.createElement('div'); el.className='fl';
-  const w=(innerWidth<700?46:64)+Math.random()*(innerWidth<700?30:56);
-  el.style.width=w+'px'; el.innerHTML=`<img src="${PICS[i]}" alt="">`; el.dataset.i=i; stage.appendChild(el);
-  const f={el,w,ph:Math.random()*6.28,sp:.25+Math.random()*.35,ax:10+Math.random()*24,ay:8+Math.random()*18,i};
-  place(f); floats.push(f);
+// pop-ups: little windows open one after another around the text, like tabs you can't stop opening;
+// the oldest closes when there are too many. hover pauses them; click opens the photo big.
+const wins=[]; let next=0, paused=false, MAX=innerWidth<700?5:8;
+stage.addEventListener('mouseenter',()=>paused=true); stage.addEventListener('mouseleave',()=>paused=false);
+function spot(w,h){ const W=stage.clientWidth, H=stage.clientHeight-(innerWidth<700?100:140);
+  for(let k=0;k<40;k++){ const x=10+Math.random()*(W-w-20), y=60+Math.random()*(H-h-70);
+    const nearText=Math.abs(x+w/2-W/2)<w/2+150 && Math.abs(y+h/2-H*.5)<h/2+70;
+    if(!nearText) return [x,y]; }
+  return [10,10]; }
+function popup(){
+  const i=next%PICS.length; next++;
+  const w=(innerWidth<700?110:150)+Math.random()*(innerWidth<700?40:90);
+  const el=document.createElement('div'); el.className='pop'; el.dataset.i=i; el.style.width=w+'px';
+  el.innerHTML=`<div class="bar"><span>tijuana_${String(i+1).padStart(3,'0')}.jpg</span><b class="cl">×</b></div><img src="${PICS[i]}" alt="">`;
+  stage.appendChild(el);
+  const [x,y]=spot(w,w*1.15); el.style.left=x+'px'; el.style.top=y+'px';
+  el.style.zIndex=10+next;
+  el.querySelector('.cl').addEventListener('click',e=>{e.stopPropagation(); close(el)});
+  wins.push(el); if(wins.length>MAX) close(wins[0]);
 }
-let mx=0,my=0; stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5});
-let t0=performance.now(), swap=0;
-(function tick(t){
-  const s=(t-t0)/1000;
-  floats.forEach((f,k)=>{ const d=(k%3+1)*10;
-    f.el.style.transform=`translate(${f.x+Math.sin(s*f.sp+f.ph)*f.ax - mx*d}px,${f.y+Math.cos(s*f.sp*.8+f.ph)*f.ay - my*d}px)`; });
-  // every few seconds one picture fades out and another appears elsewhere
-  if(s-swap>2.6){ swap=s; const f=floats[Math.floor(Math.random()*floats.length)];
-    f.el.style.transition='opacity .6s'; f.el.style.opacity=0;
-    setTimeout(()=>{ f.i=(f.i+N)%PICS.length; f.el.dataset.i=f.i; f.el.querySelector('img').src=PICS[f.i]; place(f); f.el.style.opacity=1; },650); }
-  requestAnimationFrame(tick);
-})(t0);
+function close(el){ const k=wins.indexOf(el); if(k>-1) wins.splice(k,1); el.classList.add('out'); setTimeout(()=>el.remove(),260); }
+for(let k=0;k<3;k++) setTimeout(popup,300+k*350);
+setInterval(()=>{ if(!paused && !document.hidden) popup(); },1100);
+
 // full view
 const lb=document.getElementById('lb'), big=lb.querySelector('.big img'), side=lb.querySelector('.side');
 side.innerHTML=PICS.map((u,i)=>`<img src="${u}" data-i="${i}" alt="" loading="lazy">`).join('');
