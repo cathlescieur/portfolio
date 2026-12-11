@@ -141,10 +141,10 @@
   .paperlabel{color:var(--grey)}
   /* ======= intro screen while covers load ======= */
   /* ======= intro: a photocopier — a light bar scans down and your name comes out in toner ======= */
-  #intro{position:fixed;inset:0;z-index:60;background:#f3f3f1;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  #intro{position:fixed;inset:0;z-index:60;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;
          transition:transform .9s cubic-bezier(.6,.05,.3,1),opacity .6s ease .35s}
   #intro.done{transform:translateY(-105%);opacity:0;pointer-events:none}          /* the copy slides out of the machine */
-  #intro .sheet{position:relative;width:min(620px,88vw);aspect-ratio:8.5/11;max-height:78vh;background:#fff;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.08);
+  #intro .sheet{position:relative;width:min(620px,88vw);aspect-ratio:8.5/11;max-height:78vh;background:#fff;overflow:hidden;box-shadow:none;
          display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;visibility:hidden}
   #intro.fontsok .sheet{visibility:visible}
   #intro .doc{display:flex;flex-direction:column;align-items:center;gap:16px;clip-path:inset(-40px -40px var(--hide,100%) -40px)}
