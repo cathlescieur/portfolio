@@ -78,10 +78,10 @@
   #peek svg{display:none!important}
   /* the hand-drawn mark, in the row's colour, appears beside the title on hover */
   .tt{position:relative}
-  .tt .mark{position:absolute;right:-64px;top:50%;width:54px;height:58px;background:var(--c);
+  .tt .mark{display:inline-block;vertical-align:middle;margin:-20px 0 -20px 10px;width:46px;height:50px;background:var(--c);
     -webkit-mask:url(img/doodle.png) center/contain no-repeat;mask:url(img/doodle.png) center/contain no-repeat;
-    opacity:0;transform:translateY(-55%) rotate(-25deg) scale(.4);transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
-  .row:hover .mark{opacity:1;transform:translateY(-55%) rotate(0) scale(1)}
+    opacity:0;transform:rotate(-25deg) scale(.4);transition:opacity .25s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .row:hover .mark{opacity:1;transform:rotate(0) scale(1)}
   .row .t span.tt{display:inline}
   @media (max-width:699px){ section{margin:0 0 60px} #peek{display:none} .tt .mark{display:none} }
 </style>
@@ -109,7 +109,7 @@ const SECTIONS=[
   {id:"exhibitions", name:"exhibitions", rows:[
     {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"img/parallel-play.jpg", c:"#FF0099"},
     {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
-    {t:"tijuana's last party", m:"assistant", y:"", href:"", img:"", c:"#FFD400"},
+    {t:"tijuana's late party", m:"assistant", y:"", href:"", img:"", c:"#FFD400"},
   ]},
   {id:"editions", name:"editions", rows:[
     {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"img/drought.gif", c:"#141414"},
