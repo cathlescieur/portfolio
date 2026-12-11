@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — tijuana's late party assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#000;--grey:#9e9e9e;--c:#F2C200}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+
+  /* menu: identical to the other pages */
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:10;font-size:17px;
+      background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+  main{display:grid;grid-template-columns:30vw 1fr;padding:120px 1.2vw 120px calc(1.2vw + 4px)}
+  .side{position:sticky;top:120px;align-self:start;color:var(--grey);font-size:13px;line-height:1.7;padding-right:2vw}
+  .side .back{display:inline-block;margin-bottom:28px;color:var(--ink)}
+  .side .back:hover{color:var(--c)}
+  .side dt{color:var(--ink);font-style:italic;margin-top:14px}
+  .side dd{margin:0}
+
+  .body{max-width:900px}
+  h1{font-weight:400;font-style:italic;font-size:clamp(34px,4.4vw,64px);line-height:1.08;letter-spacing:-.01em;position:relative;display:inline-block}
+  h1 .dot{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--c);vertical-align:.18em;margin-right:.35em}
+  h1 .mark{position:absolute;right:-1.3em;top:-.35em;width:1.1em;height:1.2em;background:var(--c);
+    -webkit-mask:url(../projects/img/doodle.png) center/contain no-repeat;mask:url(../projects/img/doodle.png) center/contain no-repeat;
+    transform:rotate(-12deg)}
+  .sub{color:var(--grey);margin:14px 0 46px;font-size:15px}
+  .sub i{color:var(--ink)}
+
+  /* the video, framed in black like the four-screen piece itself */
+  .video{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cap{color:var(--grey);font-size:12px;margin-top:10px}
+
+  .text{margin-top:56px;max-width:620px;font-size:17px;line-height:1.6}
+  .text p+p{margin-top:1em}
+  .still{margin-top:56px;width:100%;display:block}
+
+  @media (max-width:699px){
+    nav{font-size:12px;height:44px}
+    nav a{top:15px}
+    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    main{grid-template-columns:1fr;padding:90px 14px 70px}
+    .side{position:static;order:2;margin-top:40px}
+    h1 .mark{display:none}
+    .text{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l on" href="https://lescieur.xyz/work/" target="_top">projects</a>
+  <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav>
+
+<main>
+  <aside class="side">
+    <a class="back" href="https://lescieur.xyz/work/" target="_top">← projects</a>
+    <dl>
+      <dt>year</dt><dd>2020</dd>
+      <dt>format</dt><dd>video performance</dd>
+      <dt>context</dt><dd>thesis presentation for <i>affective frontiers</i>, ba honors thesis, udlap</dd>
+    </dl>
+  </aside>
+
+  <div class="body">
+    <h1><span class="dot"></span>tijuana's late party assistant<i class="mark"></i></h1>
+    <p class="sub">video performance · thesis presentation for <i>affective frontiers</i> · 2020</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/1PD8ZNo7kSc?rel=0&modestbranding=1&color=white"
+        title="tijuana's late party assistant" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="cap">tijuana's late party assistant, 2020 · video, 4:10</p>
+
+    <!-- ===== your text about the piece goes here: one or two short paragraphs ===== -->
+    <div class="text" id="text"></div>
+  </div>
+</main>
+</body>
+</html>

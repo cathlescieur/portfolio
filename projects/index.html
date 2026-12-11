@@ -95,7 +95,7 @@
 </nav>
 
 <main>
-  <div class="jump"><a href="#exhibitions">exhibitions</a><a href="#editions">editions</a><a href="#graphic">graphic work</a></div>
+  <div class="jump"><a href="#editions">editions</a><a href="#exhibitions">exhibitions</a><a href="#graphic">graphic work</a></div>
   <div id="list"></div>
 </main>
 <div id="peek"></div>
@@ -106,15 +106,15 @@
    img = the photo that floats beside the cursor (and shows under the title on phones) */
 const SITE="https://lescieur.xyz";
 const SECTIONS=[
-  {id:"exhibitions", name:"exhibitions", rows:[
-    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"img/parallel-play.jpg", c:"#FF0099"},
-    {t:"This Is Where We Are", m:"palais de tokyo, paris · museography", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
-    {t:"tijuana's late party assistant", m:"video performance · thesis presentation for <i>affective frontiers</i>", y:"2020", href:"", img:"img/tijuana.gif", c:"#F2C200"},
-  ]},
   {id:"editions", name:"editions", rows:[
     {t:"drought & erosion: desperately seeking utopia", m:"thesis publication, saic", y:"2026", href:"/utopia/", img:"img/drought.gif", c:"#141414"},
-    {t:"This Is Where We Are", m:"artist's book, with joseph grigely", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
+    {t:"This Is Where We Are", m:"artist's book, co-designed with joseph grigely", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
     {t:"the tick, the tell, the […]", m:"riso publication, saic mavcs", y:"2025", href:"/thetick/", img:"img/the-tick.gif", c:"#FF0099"},
+  ]},
+  {id:"exhibitions", name:"exhibitions", rows:[
+    {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"img/parallel-play.jpg", c:"#FF0099"},
+    {t:"This Is Where We Are", m:"joseph grigely, palais de tokyo, paris · research assistant", y:"2026", href:"/thisiswhere/", img:"img/this-is-where-we-are.gif", c:"#00AEEF"},
+    {t:"tijuana's late party assistant", m:"video performance · thesis presentation for <i>affective frontiers</i>", y:"2020", href:"/tijuana/", img:"img/tijuana.gif", c:"#F2C200"},
   ]},
   {id:"graphic", name:"graphic work", soon:["posters", "records", "email templates"]},
 ];
