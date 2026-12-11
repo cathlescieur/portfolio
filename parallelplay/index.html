@@ -64,7 +64,7 @@
   /* the thread: one pink line that weaves down the page, passing each piece */
   .weave{position:relative;margin-top:40px}
   .weave svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-  .weave path{fill:none;stroke:var(--c);stroke-width:1;opacity:.45}
+  .weave path{fill:none;stroke:url(#fade);stroke-width:1;opacity:.45}
   .pc{position:relative;width:46%;margin:0 0 140px;z-index:1}
   .pc img{position:relative;z-index:1;background:#fff}
   .pc.l{margin-left:4%} .pc.r{margin-left:50%}
@@ -124,7 +124,7 @@
   <div class="pair"><p class="sec" style="margin:0">yarn — cath lescieur</p>
   <div class="lede" style="margin:0"><p>My weavings come from <i>yarn</i>, an ongoing project about my grandmother: her life, her humor, her resilience, and how she made sense of everything that happened to her. Using the TC2 digital loom, I translate her photographs and words into pink, rose, and violet cloth, hung from wooden dowels with lace, ribbon, and pearls trailing below: the materials she worked with as a seamstress, and the things that still remind me of her.</p><p style="margin-top:1em">The project follows what Cristina Rivera Garza calls <i>necroescritura</i> (necrowriting): writing alongside the dead rather than about them. Through disappropriation, the story stays hers. The violence she endured is one thread among many, not the whole cloth. I’m not speaking for her. I’m rethreading her story with her, one thread at a time.</p></div>
   </div>
-  <div class="weave" id="weave"><svg id="sv"><path id="th"/></svg>
+  <div class="weave" id="weave"><svg id="sv"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF0099"/><stop offset="1" stop-color="#FF0099" stop-opacity="0"/></linearGradient><linearGradient id="solid"><stop stop-color="#FF0099"/></linearGradient></defs><path id="th"/></svg>
     <figure class="pc l"><img class="zoom" src="img/6.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>HERSELF AND THE STARS!</i></span><br>2025. Jacquard weaving (TC2 loom), wool, 66 × 27 in.</figcaption></figure>
     <figure class="pc r"><img class="zoom" src="img/4.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>i miss you so, so much</i></span><br>2025. Jacquard weaving (TC2 loom), wool. 18 × 27.5 in.</figcaption></figure>
     <figure class="pc l"><img class="zoom" src="img/3.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>Wedding portrait of my grandmother</i></span><br>2025. Pink risograph. 17 × 11 in.</figcaption></figure>
@@ -159,9 +159,9 @@ function path(){
     d+=` C ${x0} ${py+(y-py)*.6}, ${xin} ${y-60}, ${xin} ${y+h*.2} S ${xout} ${mid}, ${xout} ${y+h*.85}`;
     x0=xout; py=y+h*.85;
   });
-  // finish like a thread: drift to the left margin and tie off in a small knot
-  const H=wv.clientHeight, kx=phone?W*.06:W*.04, ky=H-20;
-  d+=` S ${kx+60} ${ky-30}, ${kx} ${ky} c -14 -16, 10 -26, 12 -8 s -18 14, -6 18`;
+  // finish: the thread simply hangs down a little from the last piece and fades out, like a loose end
+  const H=wv.clientHeight; d+=` C ${x0} ${py+40}, ${x0-10} ${py+90}, ${x0-4} ${Math.min(H,py+160)}`;
+  const g=document.getElementById('fade'); g.setAttribute('y1',py-60); g.setAttribute('y2',py+160);
   th.setAttribute('d',d); L=th.getTotalLength(); th.style.strokeDasharray=L; draw();
 }
 function draw(){ const r=wv.getBoundingClientRect(), t=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height)); th.style.strokeDashoffset=L*(1-t); }
