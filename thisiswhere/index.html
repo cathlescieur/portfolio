@@ -128,9 +128,12 @@ function bloom(){ const r=bl.getBoundingClientRect(), t=Math.max(0,Math.min(1,-r
   pn.textContent=shown; }
 // phones (and frames that don't scroll themselves): print the layers on a timer once the rosette is in view
 const timed=true; // Readymag scrolls the page around the frame, so time the print instead of tying it to scroll
-if(timed){ let k=0; const show=()=>{ k++; plates.forEach((g,i)=>{ const s=i<k?1:0; g.style.opacity=s; g.style.transform=s?'none':`rotate(-40deg) scale(.6)`; }); pn.textContent=Math.min(k,6); if(k<6) setTimeout(show,650); };
-  plates.forEach((g,i)=>{ if(i){g.style.opacity=0;} });
-  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); show(); } },{threshold:.3}).observe(bl);
+if(timed){ // Readymag scrolls the page around this frame, so we can't tell when you reach it: the print just keeps running, like a press
+  const set=k=>{ plates.forEach((g,i)=>{ const on=i<k; g.style.opacity=on?1:0; g.style.transform=on?'none':'rotate(-40deg) scale(.6)'; }); pn.textContent=Math.max(1,Math.min(k,6)); };
+  let k=1; set(1);
+  const step=()=>{ if(k<6){ k++; set(k); setTimeout(step,700); } else { setTimeout(()=>{ k=1; set(1); setTimeout(step,900); },3500); } };
+  setTimeout(step,900);
+  bl.addEventListener('click',()=>{ k=1; set(1); });
 } else { addEventListener('scroll',bloom,{passive:true}); bloom(); }
 // the loupe: 3× the spread, under your cursor
 document.querySelectorAll('.lz').forEach(z=>{ const im=z.querySelector('img'), L=z.querySelector('.lens'), Z=3;
