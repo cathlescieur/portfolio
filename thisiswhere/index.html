@@ -138,9 +138,6 @@ if(timed){ // Readymag scrolls the page around this frame, so the frame never sc
   let ly=null; addEventListener('touchmove',e=>{ const y=e.touches[0].clientY; if(ly!==null) nudge((ly-y)/700); ly=y; },{passive:true}); addEventListener('touchend',()=>ly=null);
   let lx=null; bl.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; if(lx!==null) nudge(Math.abs(e.clientX-lx)/2500); lx=e.clientX; });
   draw();
-} else { setTimeout(()=>{ k=1; set(1); setTimeout(step,900); },3500); } };
-  setTimeout(step,900);
-  bl.addEventListener('click',()=>{ k=1; set(1); });
 } else { addEventListener('scroll',bloom,{passive:true}); bloom(); }
 // the loupe: 3× the spread, under your cursor
 document.querySelectorAll('.lz').forEach(z=>{ const im=z.querySelector('img'), L=z.querySelector('.lens'), Z=3;
