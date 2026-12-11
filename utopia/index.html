@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — drought & erosion: desperately seeking utopia</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* drought & erosion: desperately seeking utopia.
+     the title erodes like dry ground in the wind as you scroll; white pages hold the argument,
+     black pages hold the poems and confessions — the page itself turns black when the book does. */
+  :root{--ink:#000;--grey:#9e9e9e;--c:#141414;--accent:#FF0099}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5;transition:background .8s ease,color .8s ease}
+  body.night{background:#0b0b0b;color:#eee}
+  a{color:inherit;text-decoration:none}
+
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;font-size:17px;
+      background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .8s,color .8s}
+  body.night nav{background:rgba(11,11,11,.72);color:#eee}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+  main{padding:110px 1.6vw 90px}
+  .top-back{display:inline-block;font-size:13px;margin-top:6px;color:var(--grey)}
+  .top-back:hover{color:var(--accent)}
+
+  /* ---------- the eroding title ---------- */
+  .title{position:relative;height:min(25vw,350px);margin:18px 0 0}
+  .title canvas{position:absolute;left:-1.6vw;top:0;width:calc(100% + 3.2vw);height:calc(100% + 220px);pointer-events:none;z-index:2}
+  .title h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:10px 0 70px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--grey)}
+
+  /* ---------- unsent ---------- */
+  .unsent{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:560px;margin:0 0 90px auto;padding-right:4vw;min-height:150px}
+  .unsent .sys{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--grey);align-self:center;opacity:0;transition:opacity .6s}
+  .bubble{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:19px;padding:9px 16px;border-radius:20px;background:#8e8e93;color:#fff;
+    opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.3,1.4,.5,1),filter .9s}
+  .bubble.on{opacity:1;transform:none}
+  .bubble.gone{opacity:0;filter:blur(6px);transform:scale(.9)}
+  .unsent .del{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:11px;color:var(--grey);opacity:0;transition:opacity .4s}
+
+  /* ---------- argument (white) ---------- */
+  .page{display:grid;grid-template-columns:24vw 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
+  .note{font-size:12px;line-height:1.5;color:var(--grey);position:sticky;top:90px}
+  .note b{font-weight:400;font-style:italic;color:var(--ink)}
+  body.night .note b{color:#eee}
+  .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw;font-size:17px;line-height:1.62;max-width:1150px}
+  .body p+p{margin-top:1em}
+  .body em{font-style:italic}
+  .strike{text-decoration:line-through;text-decoration-thickness:1px;color:var(--grey)}
+
+  /* ---------- contents (black) ---------- */
+  .toc{list-style:none;border-top:1px solid currentColor}
+  .toc li{display:grid;grid-template-columns:70px 1fr 1.25fr;gap:20px;padding:18px 0 20px;border-bottom:1px solid rgba(255,255,255,.18);align-items:baseline}
+  .toc .n{color:var(--grey);font-size:13px}
+  .toc .h{font-size:clamp(24px,2.6vw,40px);line-height:1.1;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .toc .h s{color:var(--grey);text-decoration-thickness:2px}
+  .toc .d{font-size:14px;color:#aaa;line-height:1.5}
+  .toc li:hover .h{transform:translateX(10px)}
+  .toc li.mid{grid-template-columns:70px 1fr 1.25fr}
+  .toc li.mid .h{font-style:italic;font-size:clamp(18px,1.8vw,26px);color:#bbb}
+
+  /* ---------- the spreads: pinned, turning as you scroll ---------- */
+  .reader{position:relative;height:calc(var(--n) * 70vh)}
+  .reader .pin{position:sticky;top:70px;height:calc(100vh - 90px);display:grid;grid-template-columns:24vw 1fr;gap:2.4vw;align-items:center}
+  .reader .count{font-size:12px;color:var(--grey);line-height:1.6}
+  .reader .count b{display:block;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;color:inherit;font-variant-numeric:tabular-nums}
+  .reader .stack{position:relative;height:100%}
+  .reader .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.985);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reader .stack img.on{opacity:1;transform:none}
+  .reader .bar{height:2px;background:rgba(255,255,255,.15);margin-top:16px;width:70%}
+  .reader .bar i{display:block;height:100%;width:0;background:currentColor;transition:width .3s}
+
+  .frame{background:#000;padding:3vw}
+  .frame img{display:block;width:100%}
+
+  .elsewhere{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+  .elsewhere img{width:100%;display:block}
+  .elsewhere p{font-size:17px;line-height:1.6;max-width:460px}
+  .elsewhere p em{font-style:italic}
+
+  .cta{display:inline-block;margin-top:16px;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px}
+  .cta:hover{color:var(--accent)}
+
+  .end{display:flex;justify-content:space-between;align-items:baseline;margin-top:90px;font-size:13px;color:var(--grey)}
+  .end a:hover{color:var(--accent)}
+
+  @media (max-width:699px){
+    nav{font-size:12px;height:44px}
+    nav a{top:15px}
+    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    main{padding:76px 14px 60px}
+    .title{height:40vw}
+    .title canvas{left:-14px;width:calc(100% + 28px)}
+    .facts{grid-template-columns:1fr 1fr;gap:14px;margin-bottom:50px}
+    .unsent{margin-bottom:60px;padding-right:0}
+    .bubble{font-size:16px}
+    .page{grid-template-columns:1fr;margin-bottom:56px}
+    .note{position:static;margin-bottom:12px}
+    .body{grid-template-columns:1fr;font-size:15px}
+    .toc li,.toc li.mid{grid-template-columns:40px 1fr;gap:6px 12px}
+    .toc .d{grid-column:2}
+    .reader .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;top:56px;height:calc(100vh - 70px)}
+    .elsewhere{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l on" href="https://lescieur.xyz/projects/" target="_top">projects</a>
+  <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav>
+
+<main>
+  <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
+
+  <div class="title" id="title"><h1>drought &amp; erosion: desperately seeking utopia</h1><canvas id="dust"></canvas></div>
+
+  <div class="facts">
+    <div><i>Publication</i>Digital publication, 2026<br>88 pp.</div>
+    <div><i>Context</i>MA Thesis, Visual &amp; Critical Studies<br>School of the Art Institute of Chicago</div>
+    <div><i>Role</i>Writer and designer</div>
+    <div><i>Thesis committee</i>Joseph Grigely, Terri Kapsalis, José Luis Moctezuma</div>
+  </div>
+
+  <div class="unsent" id="unsent">
+    <span class="sys">You unsent a message</span>
+    <span class="bubble">utopia</span>
+    <span class="bubble">til exhaustion</span>
+    <span class="del">Delivered</span>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>argument</b><br>white pages hold the argument.</p>
+    <div class="body">
+      <div>
+        <p><em>drought &amp; erosion: desperately seeking utopia</em> is my thesis for my second master’s degree, in Visual and Critical Studies at the School of the Art Institute of Chicago, written and designed as a digital publication. It asks what remains of utopia once the word has been exhausted: worn down by institutional overuse, colonial violence, and the fatigue of wanting something that keeps being deferred. Instead of settling on one definition, it follows utopia through its historical registers (political program, theological category, literary genre, queer futurity) and through Thomas More, Charles Fourier, Friedrich Engels, Ernst Bloch, and José Esteban Muñoz.</p>
+        <p>The title borrows from <em>Desperately Seeking Susan</em>: the seeking itself, restless and unresolved, is the method. Written between irony and belief, the text doesn’t promise an answer, only an honest way of still looking for one.</p>
+      </div>
+      <div>
+        <p>Critical prose runs alongside a second voice of diary fragments, lyrics, poems and diagrams, so theory never comes apart from lived experience. The design follows the same split: white pages hold the argument, black pages hold the poems and confessions, and diagrams map the theory as a set of conversations.</p>
+        <p>My argument is that utopia is not a place to arrive at or to blueprint, but a direction to keep moving in. It begins, and persists, in the drive.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- from here the page turns black, like the book's confession pages -->
+  <section id="dark">
+    <div class="page">
+      <p class="note"><b>contents</b><br>four sections, bridged by an intermezzo.</p>
+      <ol class="toc">
+        <li><span class="n">01</span><span class="h">Utopia: <s>til exhaustion</s></span><span class="d">maps the concept’s genealogy.</span></li>
+        <li><span class="n">02</span><span class="h">La Isla Bonita?</span><span class="d">reads More’s <em>Utopia</em> against pop references.</span></li>
+        <li class="mid"><span class="n">—</span><span class="h">Intermezzo</span><span class="d">treats utopian socialism’s nostalgia as grief rather than naivety.</span></li>
+        <li><span class="n">03</span><span class="h">Cheers, Fizz, Pop</span><span class="d">returns to Owen, Fourier and Saint-Simon through the Britpop of my early years.</span></li>
+        <li><span class="n">04</span><span class="h">Weight Loss/Losing Weight</span><span class="d">turns to the body as a place where utopia is practiced rather than theorized.</span></li>
+      </ol>
+    </div>
+
+    <div class="reader" id="reader" style="--n:7">
+      <div class="pin">
+        <div class="count"><b id="cnum">01</b>/ 07 spreads<div class="bar"><i id="cbar"></i></div><a class="cta" href="https://lescieur.xyz/" target="_top">read the whole publication →</a></div>
+        <div class="stack" id="stack">
+          <img src="img/spread-1.jpg" alt="" class="on"><img src="img/spread-2.jpg" alt=""><img src="img/spread-3.jpg" alt="">
+          <img src="img/spread-4.jpg" alt=""><img src="img/spread-6.jpg" alt=""><img src="img/spread-7.jpg" alt=""><img src="img/spread-8.jpg" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="page" style="margin-top:40px">
+      <p class="note"><b>the book, moving</b></p>
+      <div class="frame"><img src="img/drought.gif" alt="drought & erosion, pages turning" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="light">
+    <div class="page">
+      <p class="note"><b>elsewhere</b></p>
+      <div class="elsewhere">
+        <img src="img/shot.jpg" alt="in case you come back, as a web page" loading="lazy">
+        <p>A poem from the thesis, <em>in case you come back</em>, was shown in <em>Scrolling Life</em>, a project by Iván Barajas Hurtado at Galería Santa Fe, Bogotá, 2026.</p>
+      </div>
+    </div>
+
+    <div class="end"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>drought &amp; erosion: desperately seeking utopia · 2026</span></div>
+  </section>
+</main>
+
+<script>
+/* ---------- the eroding title ----------
+   the words are drawn once, broken into grains, and the grains blow off to the right as you scroll,
+   the right-hand letters first, like a dry bank giving way to wind. scroll back and they settle. */
+const cv=document.getElementById('dust'), ctx=cv.getContext('2d'), box=document.getElementById('title');
+let grains=[], W=0,H=0,dpr=1, word=null, wordW=null;
+function build(){
+  dpr=Math.min(2,devicePixelRatio||1); W=Math.round(cv.clientWidth); H=Math.round(cv.clientHeight);
+  cv.width=W*dpr; cv.height=H*dpr;
+  const pad=innerWidth<700?14:innerWidth*.016, big=Math.min(W*.105,150), small=big*.52;
+  // crisp copies of the words: one black, one white (for the dark part of the page)
+  const make=col=>{ const o=document.createElement('canvas'); o.width=W*dpr; o.height=H*dpr; const x=o.getContext('2d'); x.scale(dpr,dpr); x.fillStyle=col;
+    x.font=`600 ${big}px "Noto Serif", serif`; x.fillText('drought & erosion:',pad,big);
+    x.font=`italic 400 ${small}px "Noto Serif", serif`; const l2='desperately seeking utopia'; let y2=big+small*1.35;
+    if(x.measureText(l2).width>W-pad*2){ x.fillText('desperately seeking',pad,y2); x.fillText('utopia',pad,y2+small*1.2);} else x.fillText(l2,pad,y2); return o; };
+  word=make('#000');
+  const d=word.getContext('2d').getImageData(0,0,W*dpr,H*dpr).data, st=innerWidth<700?3:3; grains=[];
+  for(let yy=0;yy<H;yy+=st) for(let xx=0;xx<W;xx+=st){ const a=d[((yy*dpr|0)*W*dpr+(xx*dpr|0))*4+3]; if(a>90)
+    grains.push({x:xx,y:yy,r:Math.random(),dx:80+Math.random()*520,dy:-60+Math.random()*200,s:st}); }
+}
+let p=0, shown=0, t0=performance.now();
+function draw(t){
+  const idle=.05+.03*Math.sin((t-t0)/1400);          // a little wind is always blowing
+  shown+=(Math.max(p,idle)-shown)*.1;
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  ctx.globalCompositeOperation='source-over'; ctx.drawImage(word,0,0,W,H);
+  // knock out the grains that have blown away…
+  ctx.globalCompositeOperation='destination-out';
+  const k=g=>Math.max(0,Math.min(1,(shown*2.3 - (1-g.x/W)*1.15 - g.r*.45)));
+  for(const g of grains){ if(k(g)>0) ctx.fillRect(g.x-.5,g.y-.5,g.s+1,g.s+1); }
+  // …and draw them where the wind has carried them
+  ctx.globalCompositeOperation='source-over'; ctx.fillStyle='#000';
+  for(const g of grains){ const e=k(g); if(e<=0||e>=1) continue; const q=e*e;
+    ctx.globalAlpha=1-q; ctx.fillRect(g.x+g.dx*q, g.y+g.dy*q+Math.sin(g.r*20+shown*6)*q*14, g.s*.8, g.s*.8); }
+  ctx.globalAlpha=1; requestAnimationFrame(draw);
+}
+function onScroll(){ p=Math.max(0,Math.min(1,scrollY/(box.clientHeight*1.4))); }
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{build();requestAnimationFrame(draw);});
+addEventListener('resize',build); addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- unsent: the two bubbles arrive, then get unsent ---------- */
+const un=document.getElementById('unsent'), bs=un.querySelectorAll('.bubble'), sys=un.querySelector('.sys'), del=un.querySelector('.del');
+let played=false;
+new IntersectionObserver(es=>{ if(es[0].isIntersecting && !played){ played=true; play(); } },{threshold:.6}).observe(un);
+function play(){
+  setTimeout(()=>bs[0].classList.add('on'),200); setTimeout(()=>bs[1].classList.add('on'),900); setTimeout(()=>del.style.opacity=1,1300);
+  setTimeout(()=>{ bs[0].classList.add('gone'); sys.style.opacity=1; },3200);
+  setTimeout(()=>{ bs.forEach(b=>b.classList.remove('on','gone')); del.style.opacity=0; sys.style.opacity=0; played=false; },7600);
+}
+
+/* ---------- the page turns black for the poems and confessions ---------- */
+const dark=document.getElementById('dark');
+new IntersectionObserver(es=>document.body.classList.toggle('night',es[0].isIntersecting),{rootMargin:'-45% 0px -45% 0px'}).observe(dark);
+
+/* ---------- spreads turn as you scroll ---------- */
+const reader=document.getElementById('reader'), imgs=[...document.querySelectorAll('#stack img')], cnum=document.getElementById('cnum'), cbar=document.getElementById('cbar');
+addEventListener('scroll',()=>{ const r=reader.getBoundingClientRect(), span=r.height-innerHeight;
+  const t=Math.max(0,Math.min(.999,-r.top/Math.max(1,span))), i=Math.floor(t*imgs.length);
+  imgs.forEach((m,k)=>m.classList.toggle('on',k===i)); cnum.textContent=String(i+1).padStart(2,'0'); cbar.style.width=((i+1)/imgs.length*100)+'%'; },{passive:true});
+</script>
+</body>
+</html>
