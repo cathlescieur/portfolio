@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — the tick, the tell, the […]</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* the tick, the tell, the […] — a riso publication about marginalia.
+     two inks (blue + pink) that never quite line up; notes live in the margin. */
+  :root{--ink:#000;--grey:#9e9e9e;--blue:#2E3BD9;--pink:#FF0099;--c:#FF0099;--margin:24vw}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;font-size:17px;
+      background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--pink)}
+
+  main{padding:110px 1.6vw 90px}
+
+  /* ---------- the title, printed twice ---------- */
+  .head{position:relative;margin:30px 0 10px}
+  h1{font-weight:600;font-size:clamp(46px,8.4vw,150px);line-height:.98;letter-spacing:-.03em;position:relative;color:transparent}
+  h1 .k,h1 .p{position:absolute;inset:0;white-space:nowrap}
+  h1 .k{color:var(--blue);mix-blend-mode:multiply}
+  h1 .p{color:var(--pink);mix-blend-mode:multiply;transform:translate(var(--rx,6px),var(--ry,-4px));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  h1 .sz{visibility:hidden;white-space:nowrap}
+  .head:hover h1 .p{--rx:1px;--ry:0px}
+  .bracket{font-weight:400}
+  .cycle{font-style:italic}
+  .caret{display:inline-block;width:.06em;height:.8em;background:currentColor;vertical-align:-.05em;margin-left:.04em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:44px 0 50px;max-width:1100px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--blue)}
+
+  /* ---------- a page with a margin: notes sit beside what they annotate ---------- */
+  .page{display:grid;grid-template-columns:var(--margin) 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
+  .note{font-size:12px;line-height:1.5;color:var(--grey);position:sticky;top:90px;padding-right:1vw}
+  .note b{font-weight:400;color:var(--pink);font-style:italic}
+  .note .ref{color:var(--blue)}
+
+  .riso{display:block;width:100%;transition:filter .5s}
+  .riso.hero{height:78vh;object-fit:cover;object-position:50% 40%}
+  .riso:hover{filter:drop-shadow(5px -3px 0 rgba(255,0,153,.55)) drop-shadow(-4px 3px 0 rgba(46,59,217,.45))}
+
+  .lead{font-size:clamp(26px,3.1vw,46px);line-height:1.18;letter-spacing:-.01em;max-width:24ch}
+  .lead em{color:var(--pink)}
+  .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw;margin-top:40px;font-size:17px;line-height:1.6;max-width:1100px}
+  .body p+p{margin-top:1em}
+  .tell{font-style:italic;color:var(--blue)}
+
+  /* the list from the editor's note, in the margin of itself */
+  .list{font-size:clamp(18px,1.6vw,24px);line-height:1.55;max-width:1000px}
+  .list span{transition:color .2s}
+  .list span:hover{color:var(--pink)}
+
+  /* ---------- the spreads: a strip you drag, like turning through the issue ---------- */
+  .spreads{margin:0 -1.6vw 16px;overflow-x:auto;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .spreads::-webkit-scrollbar{display:none}
+  .spreads.down{cursor:grabbing}
+  .spreads .row{display:flex;gap:1.2vw;padding:0 1.6vw;width:max-content}
+  .spreads img{height:min(62vh,620px);width:auto;display:block;user-select:none;-webkit-user-drag:none}
+  .hint{font-size:12px;color:var(--grey);margin-bottom:90px}
+
+  /* ---------- process and launch ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
+  .grid figure{margin:0}
+  .grid figcaption{font-size:12px;color:var(--grey);margin-top:6px}
+  .grid .w2{grid-column:span 2}
+
+  .end{display:flex;justify-content:space-between;align-items:baseline;margin-top:90px;font-size:13px}
+  .end a{color:var(--pink)}
+  .end a:hover{text-decoration:underline}
+
+  @media (max-width:699px){
+    nav{font-size:12px;height:44px}
+    nav a{top:15px}
+    nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
+    main{padding:76px 14px 60px}
+    h1{font-size:12.6vw}
+    .facts{grid-template-columns:1fr;gap:12px;margin:26px 0 34px}
+    .page{grid-template-columns:1fr;margin-bottom:56px}
+    .note{position:static;margin-bottom:10px}
+    .lead{font-size:24px}
+    .body{grid-template-columns:1fr;font-size:15px}
+    .list{font-size:16px}
+    .spreads img{height:42vh}
+    .grid{grid-template-columns:1fr 1fr}
+    .grid .w2{grid-column:span 2}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l on" href="https://lescieur.xyz/projects/" target="_top">projects</a>
+  <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav>
+
+<main>
+  <div class="head" title="hover to bring the two inks into register">
+    <h1>
+      <span class="sz">the tick, the tell, <span class="bracket">[</span>the traitor<span class="bracket">]</span></span>
+      <span class="k">the tick, the tell, <span class="bracket">[</span><span class="cycle"></span><span class="caret"></span><span class="bracket">]</span></span>
+      <span class="p">the tick, the tell, <span class="bracket">[</span><span class="cycle"></span><span class="bracket">]</span></span>
+    </h1>
+  </div>
+
+  <div class="facts">
+    <div><i>Publication</i>Canon, 2025<br>Risograph, 48 pp.</div>
+    <div><i>Context</i>MA Visual &amp; Critical Studies<br>School of the Art Institute of Chicago</div>
+    <div><i>Role</i>Editorial head designer, art director (with Rebekah Villacorta), and writer</div>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>fig. 1</b><br>the issue, hung on pegboard: every copy a little different.</p>
+    <img class="riso hero" src="img/IMG_4510.jpg" alt="copies of the tick, the tell, the […] hanging on a pegboard">
+  </div>
+
+  <div class="page">
+    <p class="note"><b>note</b><br>the annual publication of the <span class="ref">MAVCS</span> program at SAIC; this is its 2025 issue.</p>
+    <div>
+      <p class="lead">A margin is where <em>a reader talks back.</em></p>
+      <div class="body">
+        <div>
+          <p><em>the tick, the tell, the […]</em> is the 2025 issue of Canon, the annual publication made by graduate students in Visual and Critical Studies (MAVCS) at the School of the Art Institute of Chicago.</p>
+          <p>It collects marginalia: the frame around the picture, the director’s commentary, the incorrect caption, the pregnant pause, the dead pixel, too many tabs open. It’s about what goes unsaid and what goes without saying, and what remains and gets carried over.</p>
+        </div>
+        <div>
+          <p>A margin is where a reader talks back. Rebekah Villacorta and I co-edited the issue as that kind of space, a collection of notes on what usually gets left out. I also art-directed and wrote for it. Risograph suited the idea: no two copies print quite the same, and the errors of misregistration, bleed, and drift do what the texts do.</p>
+          <p class="tell">They are the tell.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spreads" id="spreads"><div class="row">
+    <img src="img/spread-4.jpg" alt="contents"><img src="img/spread-1.jpg" alt="editor's note"><img src="img/spread-2.jpg" alt="notes on guy debord's the society of the spectacle">
+    <img src="img/spread-3.jpg" alt="on the importance of memorializing friendships"><img src="img/spread-5.jpg" alt=""><img src="img/spread-6.jpg" alt="">
+    <img src="img/spread-7.jpg" alt="upkeep"><img src="img/spread-8.jpg" alt="architecting borderlands">
+  </div></div>
+  <p class="hint">drag to turn through the issue →</p>
+
+  <div class="page">
+    <p class="note"><b>from the editor's note</b><br>by Elise Schierbeek (Ian Gordon): a list of everything a margin can hold.</p>
+    <p class="list" id="list"></p>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>process</b><br>from the whiteboard to the light table to the drying rack.</p>
+    <div class="grid">
+      <figure class="w2"><img class="riso" src="img/IMG_3834.jpg" alt="whiteboard planning" loading="lazy"><figcaption>verbs, mishapes, marginalia: planning the issue</figcaption></figure>
+      <figure><img class="riso" src="img/IMG_4372.jpg" alt="cover on the light table" loading="lazy"><figcaption>the cover on the light table</figcaption></figure>
+      <figure><img class="riso" src="img/IMG_4374.jpg" alt="covers drying" loading="lazy"><figcaption>covers drying</figcaption></figure>
+      <figure><img class="riso" src="img/IMG_4344.jpg" alt="stack of printed copies" loading="lazy"><figcaption>first stack</figcaption></figure>
+      <figure><img class="riso" src="img/IMG_4379-3.jpg" alt="bound copies" loading="lazy"><figcaption>bound, clipped, ready</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="page">
+    <p class="note"><b>launch</b><br>the issue out in the world.</p>
+    <div class="grid">
+      <figure><img class="riso" src="img/IMG_4517.jpg" alt="" loading="lazy"></figure>
+      <figure><img class="riso" src="img/IMG_4525.jpg" alt="" loading="lazy"></figure>
+      <figure><img class="riso" src="img/vsco.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="end"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span style="color:var(--grey)">the tick, the tell, the […] · 2025</span></div>
+</main>
+
+<script>
+// the bracket keeps rewriting itself with the words from the cover
+const words=["the trace","the total","the towel","the terror","the tender","the traitor","[…]"];
+const cyc=[...document.querySelectorAll('.cycle')]; let wi=0, ci=0, del=false;
+function step(){
+  const w=words[wi]; ci+= del?-1:1; cyc.forEach(c=>c.textContent=w.slice(0,ci));
+  if(!del && ci===w.length){ del=true; return setTimeout(step, w==="[…]"?2600:1300); }
+  if(del && ci===0){ del=false; wi=(wi+1)%words.length; return setTimeout(step,250); }
+  setTimeout(step, del?35:85);
+}
+step();
+// the two inks drift a little as you scroll, and settle when you stop
+const P=document.querySelector('h1 .p'); let t;
+addEventListener('scroll',()=>{ const v=Math.min(14,scrollY/40); P.style.setProperty('--rx',(6+v)+'px'); P.style.setProperty('--ry',(-4-v/2)+'px');
+  clearTimeout(t); t=setTimeout(()=>{P.style.setProperty('--rx','6px');P.style.setProperty('--ry','-4px')},500); },{passive:true});
+// the editor's note list, item by item
+const L="the frame around the picture · the signature on the back of the canvas · the bonus features · the director’s commentary · the squeaky wheel · the editor’s note · a pictograph legend · a pregnant pause · déjà vu · a scribe’s doodle · a bad tattoo · a comment section · a sidebar conversation · incorrect captions · chatter marks and website cookies · easter eggs · dead pixels · too many tabs open · what goes unsaid and what goes without saying · an involuntary tick · a tossed in towel · the carried remainder";
+document.getElementById('list').innerHTML=L.split(' · ').map(s=>`<span>${s}</span>`).join(', ')+'.';
+// drag the spreads
+const sp=document.getElementById('spreads'); let d=false,sx,sl;
+sp.addEventListener('pointerdown',e=>{d=true;sx=e.clientX;sl=sp.scrollLeft;sp.classList.add('down');sp.setPointerCapture(e.pointerId)});
+sp.addEventListener('pointermove',e=>{if(d) sp.scrollLeft=sl-(e.clientX-sx)});
+sp.addEventListener('pointerup',()=>{d=false;sp.classList.remove('down')});
+</script>
+</body>
+</html>
