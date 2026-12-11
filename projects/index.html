@@ -34,7 +34,6 @@
   .row .t{font-style:italic;font-size:22px;line-height:1.25;display:flex;align-items:baseline;gap:14px}
   .row .m,.row .y{color:var(--grey)}
   .row .y{text-align:right}
-  a.row:hover{color:var(--pink)} a.row:hover .m,a.row:hover .y{color:var(--pink)}
   .row .go{opacity:0;transition:opacity .2s} a.row:hover .go{opacity:1}
   .soon{color:var(--grey);padding:7px 0;display:flex;align-items:baseline;gap:14px}
   .soon i{font-size:22px}
@@ -64,7 +63,7 @@
 
   .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);transform:translateY(-2px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
   .row:hover .dot{transform:translateY(-2px) scale(1.6)}
-  .row:hover{color:var(--c)} .row:hover .m,.row:hover .y{color:var(--c)}
+  .row:hover,a.row:hover{color:var(--c)} .row:hover .m,.row:hover .y,a.row:hover .m,a.row:hover .y,.row:hover .go{color:var(--c)}
   #peek{width:200px;box-shadow:none}
   #peek img{box-shadow:0 10px 30px rgba(0,0,0,.18)}
   #peek svg{display:none;width:120px;height:80px}
