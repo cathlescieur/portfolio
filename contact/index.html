@@ -98,6 +98,15 @@
   /* sit near the top whatever height Readymag gives the frame */
   .stage{align-items:flex-start!important;min-height:0!important;padding-top:100px!important}
   .phone{height:min(760px,calc(100vh - 130px))}
+  /* on a real phone, the phone is the frame: show just the conversation */
+  @media (max-width:699px){
+    .stage{padding:62px 0 0!important}
+    .phone{width:100%;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;height:calc(100vh - 62px)!important}
+    .screen{border-radius:0;outline:0}
+    .island,.status,.btn,.home{display:none!important}
+    .top{border-top:1px solid #eee!important}
+    .thread{font-size:16px}
+  }
 </style></head><body>
 <nav>
   <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
