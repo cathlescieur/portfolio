@@ -57,8 +57,6 @@
   .zine:hover .cover{transform:perspective(700px) rotateY(-32deg);box-shadow:8px 6px 16px rgba(0,0,0,.18)}
 
   /* theses: bigger + pink tab */
-  .zine.thesis .cover{outline:1px solid var(--pink);outline-offset:5px}
-  .zine.thesis::after{content:"thesis";position:absolute;top:-22px;left:0;font-size:10px;font-style:italic;color:var(--pink)}
   .label b{font-weight:400;color:var(--pink)}
 
   /* ---- POSTCARDS (exhibitions): landscape, white border, stamp ---- */
@@ -281,7 +279,7 @@ editorial.forEach((work,idx)=>{
   const el=document.createElement('div');
   el.className=`item zine p-${work.paper||'bond'}${work.thesis?' thesis':''}${work.binding==='top'?' top':''}`; el.style.setProperty('--tilt','0deg');
   el.dataset.type='zine'; el.dataset.i=idx;
-  const lab=`<div class="label"><i>${work.title}</i><span>${work.thesis?'<b>thesis</b> · ':''}${work.meta||'publication'}<br><span class="paperlabel">printed on ${PAPER[work.paper]||'paper'}</span></span></div>`;
+  const lab=`<div class="label"><i>${work.title}</i><span>${work.meta||'publication'}<br><span class="paperlabel">printed on ${PAPER[work.paper]||'paper'}</span></span></div>`;
   if(work.format==="accordion"){
     el.innerHTML=work.pages.slice(0,5).map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2};background-image:url(${u})"></div>`).join('')+lab;
     el.classList.add('accordion');
@@ -298,7 +296,7 @@ function layout(){
   TOP=mobile?104:90;
   const cols=mobile?3:Math.max(3,Math.min(8,Math.round((vw-40)/CELLW)));   // desktop: as many columns as fill the width
   const s=mobile?(vw*.5)/CELLW:Math.min(1.25,(vw-40)/(cols*CELLW));          // shrink cells to fit the window
-  const cw=mobile?CELLW*s:(vw-40)/cols, PX=17*Math.min(s,1.1), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+40:maxH+150*s;
+  const cw=mobile?CELLW*s:(vw-40)/cols, PX=17*Math.min(s,1.1), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+30:maxH+60*s;
   GW=cols*cw; GH=Math.ceil(items.length/cols)*ch + (mobile?150:120); // room for the headline at the bottom
   items.forEach((it,idx)=>{
     const [iw,ih]=it.work.size||[5.5,8.5]; const W=iw*PX, H=ih*PX; let CW=W;
