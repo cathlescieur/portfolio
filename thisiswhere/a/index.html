@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — This Is Where We Are</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#000;--grey:#9e9e9e;--c:#1D6E8C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;font-size:17px;background:#fff}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--c)}
+  main{padding:110px 1.6vw 90px}
+  .top-back{display:inline-block;font-size:13px;margin-top:6px;color:var(--c)}
+  .top-back:hover{text-decoration:underline}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px;max-width:1100px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--c)}
+  .page{display:grid;grid-template-columns:24vw 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
+  .note{font-size:12px;line-height:1.5;color:var(--grey);position:sticky;top:90px}
+  .note b{font-weight:400;font-style:italic;color:var(--c)}
+  .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw;font-size:17px;line-height:1.62;max-width:1150px}
+  .body p+p{margin-top:1em}
+  .end{display:flex;justify-content:space-between;align-items:baseline;margin-top:90px;font-size:13px;color:var(--grey)}
+  .end a{color:var(--c)} .end a:hover{text-decoration:underline}
+  #mz{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;cursor:zoom-out;align-items:center;justify-content:center}
+  #mz.on{display:flex}
+  #mz img{max-width:92vw;max-height:88vh;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  .zoom{cursor:zoom-in}
+  @media (max-width:699px){
+    nav{display:flex;align-items:center;gap:18px;padding:14px 14px 0;height:62px!important;font-size:12px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
+    main{padding:80px 14px 60px}
+    .facts{grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 36px}
+    .page{grid-template-columns:1fr;margin-bottom:56px}
+    .note{position:static;margin-bottom:12px}
+    .body{grid-template-columns:1fr;font-size:15px}
+  }
+
+  
+  h1{font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.02em;margin-top:14px}
+  h1 .fr{display:block;font-weight:400;font-style:italic;color:var(--c);font-size:.5em;margin-top:6px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 0;max-width:1100px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--c)}
+  figure{margin:0} img{display:block}
+  .txt{font-size:16px;line-height:1.62} .txt p+p{margin-top:1em}
+  .buy{display:inline-block;margin-top:22px;font-size:14px;color:var(--c);border-bottom:1px solid currentColor}
+  .sec{font-style:italic;color:var(--c);font-size:13px;margin:140px 0 18px}
+  .cap{font-size:12px;color:var(--grey);margin-top:7px}
+  #mz{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:80;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  #mz.on{display:flex} #mz img{max-width:92vw;max-height:90vh}
+  @media (max-width:699px){ h1{font-size:34px} .facts{grid-template-columns:1fr} .sec{margin-top:80px} }
+
+  .lv{position:relative;margin:120px -1.2vw 0}
+  .lv .sp{position:sticky;top:58px;height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;background:#ecebe7}
+  .lv .sp img{max-width:92%;max-height:86%;transition:opacity .8s}
+  .lv .col{position:relative;z-index:2;width:min(34vw,460px);margin:-55vh 0 0 58vw;background:#d8b88f;color:#2a2116;padding:34px 30px 40px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  .lv .pad{height:70vh}
+  @media (max-width:699px){ .lv .col{width:auto;margin:-30vh 14px 0} }
+</style></head><body><nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l on" href="https://lescieur.xyz/projects/" target="_top">projects</a>
+  <a class="l" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav><main>
+  <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
+  <h1>This Is Where We Are<span class="fr">Nous en sommes là</span></h1>
+  <div class="facts">
+    <div><i>Publication</i>Artist’s book, Palais de Tokyo, 2026<br>32 pp., 170 × 270 mm</div>
+    <div><i>Role</i>Editorial designer, with Joseph Grigely</div>
+    <div><i>Printing</i>Risograph in six colors; centerfold screen printed by Lézard Graphique</div>
+    <div><i>Exhibition</i>Palais de Tokyo, Paris<br>April 3–September 13, 2026<br>Curated by Horya Makhlouf</div>
+  </div>
+  <div class="lv"><div class="sp"><img id="spimg" src="../img/tiwwa-spread-01-pp2-3.jpg" alt=""></div>
+    <div class="col txt">
+      
+      <p><em>This Is Where We Are</em> is the artist’s book Joseph Grigely made for his exhibition <em>This Is Where We Are / Nous en sommes là</em> at the Palais de Tokyo. Invited to work in one of the building’s least accessible spaces for people with reduced mobility, he set out to design what he calls an “architectural prosthesis”: a stair and a ramp meeting at the entrance, one path that disabled and non-disabled visitors could share instead of taking separate routes.</p>
+      <p>The book follows that project from research to proposal, pairing his essay on why a ramp is so hard to make with models, drawings, press clippings and archival documents. It carries forward the question behind three decades of his work: access as a medium.</p>
+      <p>As Joseph’s research assistant, I designed the book with him, and its structure carries the argument. The essay is printed on narrower kraft leaves bound between full-width image pages, so every spread holds two levels at once and reading becomes a crossing from one to the other. The text is set in Luciole, a typeface made for readers with low vision.</p>
+      <a class="buy" href="https://antennebooks.com/products/this-is-where-we-are" target="_blank" rel="noopener">get the book at antenne books ↗</a></div><div class="pad"></div></div><div class="end" style="margin-top:120px"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>This Is Where We Are · 2026</span></div>
+</main><div id="mz"><img alt=""></div>
+<script>
+const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
+document.querySelectorAll('.zoom').forEach(i=>i.addEventListener('click',()=>{mzi.src=i.src;mz.classList.add('on')}));
+mz.onclick=()=>mz.classList.remove('on'); addEventListener('keydown',e=>{if(e.key==='Escape')mz.classList.remove('on')});
+const SP=['tiwwa-spread-01-pp2-3.jpg', 'tiwwa-spread-02-pp4-5.jpg', 'tiwwa-spread-04-centerfold-pp8-9.jpg', 'tiwwa-spread-05-pp14-15.jpg']; const im=document.getElementById('spimg'), lv=document.querySelector('.lv');
+addEventListener('scroll',()=>{const r=lv.getBoundingClientRect(),t=Math.max(0,Math.min(.999,-r.top/(r.height-innerHeight)));const n='img/'+SP[Math.floor(t*SP.length)];if(!im.src.endsWith(n))im.src=n;},{passive:true});
+</script></body></html>
