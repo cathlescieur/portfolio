@@ -54,11 +54,11 @@
   .cap{font-size:12px;color:var(--grey);margin-top:8px}
   .sec{font-style:italic;color:var(--c);font-size:13px;margin:90px 0 16px}
   /* the rosette: printed one riso plate at a time as you scroll */
-  .bloom{height:150vh;position:relative;margin-top:40px}
-  .bloom .pin{position:sticky;top:62px;height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center}
-  .bloom svg{width:min(70vh,82vw);height:auto;overflow:visible}
-  .bloom g.plate{mix-blend-mode:multiply;transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
-  .bloom .lbl{position:absolute;left:0;bottom:30px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+  .bloom{height:150vh;position:relative;margin-top:10px}
+  .bloom .pin{position:sticky;top:62px;height:calc(100vh - 62px);display:flex;align-items:flex-start;justify-content:center;padding-top:50px}
+  .bloom svg{width:min(56vh,82vw);height:auto;overflow:visible}
+  .bloom g.plate{transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .bloom .lbl{position:absolute;left:0;top:24px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
   .bloom .lbl b{font-weight:400;color:var(--ink)}
   .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4vw;max-width:1100px;font-size:15px;line-height:1.62}
   .txt p{margin-bottom:1em}
@@ -93,7 +93,7 @@
     <div><i>Exhibition</i>Palais de Tokyo, Paris<br>April 3–September 13, 2026<br>Curated by Horya Makhlouf</div>
   </div>
   <div class="bloom" id="bloom"><div class="pin"><svg id="ros" viewBox="-200 -200 400 400"></svg>
-    <p class="lbl" id="lbl">risograph in six colors · plate <b id="pn">0</b> / 6</p></div></div>
+    <p class="lbl" id="lbl">screen print · layer <b id="pn">0</b> / 6</p></div></div>
   <div class="txt">
       
       <p><em>This Is Where We Are</em> is the artist’s book Joseph Grigely made for his exhibition <em>This Is Where We Are / Nous en sommes là</em> at the Palais de Tokyo. Invited to work in one of the building’s least accessible spaces for people with reduced mobility, he set out to design what he calls an “architectural prosthesis”: a stair and a ramp meeting at the entrance, one path that disabled and non-disabled visitors could share instead of taking separate routes.</p>
@@ -109,18 +109,20 @@
 </main>
 <div id="mz"><img alt=""></div>
 <script>
-// six riso plates, printed one after another; each sits slightly out of register, then settles
-const INKS=['#F2C200','#FF6B35','#E4002B','#B57EDC','#00838F','#1D3557'];
+// six screen-printed layers, matched to the centerfold: lavender disc, then ochre, orange, red and maroon petals, then the dark centre
+const INKS=['#b99bbd','#d9a441','#d0642a','#a8341a','#6a1c18','#3d0f0e'];
 const ros=document.getElementById('ros'), NS='http://www.w3.org/2000/svg', plates=[];
-INKS.forEach((c,k)=>{ const g=document.createElementNS(NS,'g'); g.setAttribute('class','plate'); const n=18, r1=[150,140,120,100,70,36][k];
-  for(let i=0;i<n;i++){ const e=document.createElementNS(NS,'ellipse'); const a=(i/n)*360+k*5;
-    e.setAttribute('cx',0); e.setAttribute('cy',-r1*.55); e.setAttribute('rx',r1*.16); e.setAttribute('ry',r1*.5); e.setAttribute('fill',c); e.setAttribute('opacity',k<3?.75:.6);
-    e.setAttribute('transform',`rotate(${a})`); g.appendChild(e); }
-  if(k===5){ const ci=document.createElementNS(NS,'circle'); ci.setAttribute('r',18); ci.setAttribute('fill',c); g.appendChild(ci); }
+INKS.forEach((c,k)=>{ const g=document.createElementNS(NS,'g'); g.setAttribute('class','plate');
+  if(k===0){ const ci=document.createElementNS(NS,'circle'); ci.setAttribute('r',190); ci.setAttribute('fill',c); ci.setAttribute('stroke','#d98a9a'); ci.setAttribute('stroke-width',8); g.appendChild(ci); }
+  else if(k===5){ [46,26].forEach((r,j)=>{ const ci=document.createElementNS(NS,'circle'); ci.setAttribute('r',r); ci.setAttribute('fill',c); ci.setAttribute('opacity',j?.9:.55); g.appendChild(ci); }); }
+  else { const n=20, len=[0,178,165,140,105][k], w=[0,30,30,26,22][k];
+    for(let i=0;i<n;i++){ const e=document.createElementNS(NS,'ellipse');
+      e.setAttribute('cx',0); e.setAttribute('cy',-len*.5); e.setAttribute('rx',w); e.setAttribute('ry',len*.5); e.setAttribute('fill',c); e.setAttribute('opacity',[0,.85,.7,.5,.4][k]);
+      e.setAttribute('transform',`rotate(${(i/n)*360+k*4.5})`); g.appendChild(e); } }
   g.style.opacity=0; ros.appendChild(g); plates.push(g); });
 const bl=document.getElementById('bloom'), pn=document.getElementById('pn');
 function bloom(){ const r=bl.getBoundingClientRect(), t=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
-  let shown=0; plates.forEach((g,k)=>{ const s=Math.max(0,Math.min(1,t*6.5-k)); if(s>0)shown++;
+  let shown=0; plates.forEach((g,k)=>{ const s=k===0?1:Math.max(0,Math.min(1,t*6-(k-1))); if(s>0)shown++;
     const off=(1-s)*30*(k%2?1:-1); g.style.opacity=s; g.style.transform=`translate(${off}px,${-off*.6}px) rotate(${(1-s)*-40}deg) scale(${.6+.4*s})`; });
   pn.textContent=shown; }
 addEventListener('scroll',bloom,{passive:true}); bloom();
