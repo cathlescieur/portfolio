@@ -115,6 +115,17 @@
   .txt,.lede,.body,.text,.kraft .leaf,.lv .col{font-size:14px!important}
   .top-back{font-size:12px!important}
 }
+
+/* phone: same compact details everywhere */
+@media (max-width:699px){
+  html,body{overflow-x:hidden}
+  .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;line-height:1.45!important;margin:22px 0 32px!important;max-width:none}
+  .facts>div{display:block;position:relative;padding-left:96px}
+  .facts>div>i{position:absolute;left:0;top:0}
+  h1:not(.title h1){font-size:28px!important}
+  .top-back{font-size:12px!important}
+  main{padding-left:14px!important;padding-right:14px!important}
+}
 </style>
 </head>
 <body>

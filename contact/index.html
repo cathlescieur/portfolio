@@ -69,7 +69,7 @@
   .bar button:disabled{background:#d1d1d6;cursor:default}
   .toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;font:12px -apple-system,sans-serif;padding:6px 12px;border-radius:12px;opacity:0;transition:opacity .3s}
   .toast.on{opacity:1}
-  @media (max-width:699px){ .phone{border-width:7px;border-radius:34px;box-shadow:7px 7px 0 #FF0099} }
+  @media (max-width:699px){ .stage{padding:70px 10px 14px;align-items:stretch} .phone{border-width:5px;border-radius:26px;box-shadow:5px 5px 0 #FF0099;height:calc(100vh - 90px);min-height:0} .thread{font-size:15px} }
 </style></head><body>
 <nav>
   <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
@@ -92,6 +92,7 @@ const MSGS=[
   `<a href="mailto:${EMAIL}" id="em">${EMAIL}</a>`,
   'based in usa & mexico',
   '<a href="https://www.linkedin.com/in/clscr/" target="_blank" rel="noopener">linkedin ↗</a>',
+  '<a href="https://drive.google.com/file/d/1l3CxRRIfpBLHNY_ZH9hNugoUJud9aAv6/view?usp=sharing" target="_blank" rel="noopener">my cv ↗</a>',
   'or write me right here ↓'
 ];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
