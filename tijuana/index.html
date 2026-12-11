@@ -7,12 +7,13 @@
 <title>cath lescieur — tijuana's late party assistant</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+  /* laid out like the other project pages (the tick, the tell, the […]):
+     big title · three small columns of facts · a wide image · text in two columns · images */
   :root{--ink:#000;--grey:#9e9e9e;--c:#F2C200}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5}
   a{color:inherit;text-decoration:none}
 
-  /* menu: identical to the other pages */
   nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:10;font-size:17px;
       background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   nav a{position:absolute;top:20px}
@@ -20,39 +21,46 @@
   nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
   nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
-  main{display:grid;grid-template-columns:30vw 1fr;padding:120px 1.2vw 120px calc(1.2vw + 4px)}
-  .side{position:sticky;top:120px;align-self:start;color:var(--grey);font-size:13px;line-height:1.7;padding-right:2vw}
-  .side .back{display:inline-block;margin-bottom:28px;color:var(--ink)}
-  .side .back:hover{color:var(--c)}
-  .side dt{color:var(--ink);font-style:italic;margin-top:14px}
-  .side dd{margin:0}
+  main{padding:110px 1.6vw 90px}
+  h1{font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.02em;position:relative;display:inline-block;max-width:16ch}
+  h1 .mark{position:absolute;right:-.85em;top:-.15em;width:.75em;height:.8em;background:var(--c);
+    -webkit-mask:url(../projects/img/doodle.png) center/contain no-repeat;mask:url(../projects/img/doodle.png) center/contain no-repeat;transform:rotate(-12deg)}
 
-  .body{max-width:900px}
-  h1{font-weight:400;font-style:italic;font-size:clamp(34px,4.4vw,64px);line-height:1.08;letter-spacing:-.01em;position:relative;display:inline-block}
-  h1 .dot{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--c);vertical-align:.18em;margin-right:.35em}
-  h1 .mark{position:absolute;right:-1.3em;top:-.35em;width:1.1em;height:1.2em;background:var(--c);
-    -webkit-mask:url(../projects/img/doodle.png) center/contain no-repeat;mask:url(../projects/img/doodle.png) center/contain no-repeat;
-    transform:rotate(-12deg)}
-  .sub{color:var(--grey);margin:14px 0 46px;font-size:15px}
-  .sub i{color:var(--ink)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:44px 0 46px;max-width:1100px;font-size:13px;line-height:1.45}
+  .facts i{display:block}
 
-  /* the video, framed in black like the four-screen piece itself */
-  .video{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .wide{width:100%;display:block;background:#000}
+  .frame{background:#000;padding:4.5vw}
+  .frame img{display:block;width:100%}
+
+  .text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 3vw;margin:64px 0 80px;max-width:1240px;font-size:17px;line-height:1.55}
+  .text p{margin:0}
+  .text p+p{margin-top:0}
+  .text .col p+p{margin-top:1em}
+  .text em{font-style:italic}
+
+  .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;margin-bottom:10px}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .cap{color:var(--grey);font-size:12px;margin-top:10px}
+  .cap{color:var(--grey);font-size:12px;margin-bottom:80px}
 
-  .text{margin-top:56px;max-width:620px;font-size:17px;line-height:1.6}
-  .text p+p{margin-top:1em}
-  .still{margin-top:56px;width:100%;display:block}
+  /* photos of the party: a loose two-column wall, some full width */
+  .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vw;align-items:start}
+  .photos img{width:100%;display:block}
+  .photos .full{grid-column:1/-1}
+  .photos .trio{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
+
+  .back{display:inline-block;margin-top:70px;font-size:13px}
+  .back:hover{color:var(--c)}
 
   @media (max-width:699px){
     nav{font-size:12px;height:44px}
     nav a{top:15px}
     nav .name{left:12px} nav .l:nth-of-type(2){left:44vw} nav .l:nth-of-type(3){left:62vw} nav .l:nth-of-type(4){left:80vw}
-    main{grid-template-columns:1fr;padding:90px 14px 70px}
-    .side{position:static;order:2;margin-top:40px}
+    main{padding:80px 14px 60px}
     h1 .mark{display:none}
-    .text{font-size:16px}
+    .facts{grid-template-columns:1fr;gap:12px;margin:26px 0 30px}
+    .text{grid-template-columns:1fr;font-size:16px;margin:40px 0 50px}
+    .photos,.photos .trio{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -65,28 +73,53 @@
 </nav>
 
 <main>
-  <aside class="side">
-    <a class="back" href="https://lescieur.xyz/work/" target="_top">← projects</a>
-    <dl>
-      <dt>year</dt><dd>2020</dd>
-      <dt>format</dt><dd>video performance</dd>
-      <dt>context</dt><dd>thesis presentation for <i>affective frontiers</i>, ba honors thesis, udlap</dd>
-    </dl>
-  </aside>
+  <h1>tijuana's late party assistant<i class="mark"></i></h1>
 
-  <div class="body">
-    <h1><span class="dot"></span>tijuana's late party assistant<i class="mark"></i></h1>
-    <p class="sub">video performance · thesis presentation for <i>affective frontiers</i> · 2020</p>
-
-    <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/1PD8ZNo7kSc?rel=0&modestbranding=1&color=white"
-        title="tijuana's late party assistant" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
-    </div>
-    <p class="cap">tijuana's late party assistant, 2020 · video, 4:10</p>
-
-    <!-- ===== your text about the piece goes here: one or two short paragraphs ===== -->
-    <div class="text" id="text"></div>
+  <div class="facts">
+    <div><i>Video performance</i>2020<br>4:10</div>
+    <div><i>Context</i>Thesis presentation for <em>affective frontiers</em><br>BA Honors Thesis, UDLAP</div>
+    <div><i>With</i>the curatorial team of Reforma 917:<br>Queen-Tangerine, Professor Silence, and Capitán Trueno</div>
   </div>
+
+  <div class="frame"><img src="img/tijuana.gif" alt="four video windows from the performance"></div>
+
+  <div class="text">
+    <div class="col">
+      <p>I propose the term <em>afectography</em>: a form of resistance to suggested algorithms, one that lets you build your own. In an afectography, images try to be effective by being affective. The screen is a saturation of modulated speech, but it is also the last territorial frontier: it connects thousands of windows and works as a mirror, a kind of media narcissism, through which a being, a new identity, takes shape. Even across the distance between bodies, people who recognize shared conditions tend to respond in similar ways, and empathy gathers around a common starting point.</p>
+      <p>Tijuana, in the upper-left corner of Latinx America, is my own afectography. Activated by an aesthetic sensibility, it is the consumption of a city I have never visited. Through Debord's dérive and the internet, I got lost in Google Maps and recovered images of the city, reinterpreting and expropriating them until they formed an archive charged with new meaning.</p>
+      <p>Infection is the first symptom of an afectography. It opens room for care and tenderness inside an affective network that usually takes the form of avatars, social profiles, and memes.</p>
+    </div>
+    <div class="col">
+      <p>An afectography is a self-made aesthetic that grows from a fracture. It lets each of us read images through memories, real or invented, and as they unravel we write our history together. Friends who listen to K-pop and remake it far from where it was produced, spilling it into their own work across every format they can find, are building afectographies too.</p>
+      <p>A remix works the same way: a recognizable arrangement, operating on a meta-level, that invites everyone to mix again and make new meaning. In <em>Remix Theory</em> (2012), Eduardo Navas describes the artist as curator-remixer, someone whose way of making resembles a curator's act of selection and sets up new relationships between viewer and author. For Navas, the borders between disciplines have mostly served to legitimize cultural authority; in the digital age, every activity belongs to one connected process of creation.</p>
+      <p>For this presentation, I asked the curatorial team of Reforma 917 to dance with me through their Zoom accounts and come to my party. Together we invented identities and scenarios that blurred the frontiers between disciplines and made new meanings through reappropriation.</p>
+    </div>
+  </div>
+
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/1PD8ZNo7kSc?rel=0&modestbranding=1&color=white"
+      title="tijuana's late party assistant" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="cap">tijuana's late party assistant, 2020 · video, 4:10</p>
+
+  <div class="photos">
+    <img class="full" src="img/19.jpg" alt="" loading="lazy">
+    <img src="img/12.jpg" alt="" loading="lazy">
+    <img src="img/22.jpg" alt="" loading="lazy">
+    <div class="trio"><img src="img/03.jpg" alt="" loading="lazy"><img src="img/09.jpg" alt="" loading="lazy"><img src="img/04.jpg" alt="" loading="lazy"></div>
+    <img class="full" src="img/08.jpg" alt="" loading="lazy">
+    <img src="img/18.jpg" alt="" loading="lazy">
+    <img src="img/15.jpg" alt="" loading="lazy">
+    <img class="full" src="img/01.jpg" alt="" loading="lazy">
+    <div class="trio"><img src="img/13.jpg" alt="" loading="lazy"><img src="img/10.jpg" alt="" loading="lazy"><img src="img/14.jpg" alt="" loading="lazy"></div>
+    <img src="img/11.jpg" alt="" loading="lazy">
+    <img src="img/16.jpg" alt="" loading="lazy">
+    <img class="full" src="img/20.jpg" alt="" loading="lazy">
+    <div class="trio"><img src="img/06.jpg" alt="" loading="lazy"><img src="img/07.jpg" alt="" loading="lazy"><img src="img/17.jpg" alt="" loading="lazy"></div>
+    <img class="full" src="img/21.jpg" alt="" loading="lazy">
+  </div>
+
+  <a class="back" href="https://lescieur.xyz/work/" target="_top">← projects</a>
 </main>
 </body>
 </html>
