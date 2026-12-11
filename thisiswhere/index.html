@@ -20,7 +20,7 @@
   main{padding:110px 1.6vw 90px}
   .top-back{display:inline-block;font-size:13px;margin-top:6px;color:var(--c)}
   .top-back:hover{text-decoration:underline}
-  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px;font-size:13px;line-height:1.45}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px;max-width:1100px;font-size:13px;line-height:1.45}
   .facts i{display:block;color:var(--c)}
   .page{display:grid;grid-template-columns:24vw 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
   .note{font-size:12px;line-height:1.5;color:var(--grey);position:sticky;top:90px}
@@ -46,7 +46,7 @@
 
   /* This Is Where We Are / Nous en sommes là — two editions, two levels:
      the title switches language as you hover; kraft leaves sit inside full-width image pages */
-  .ttl{font-weight:600;font-size:clamp(44px,8vw,140px);line-height:1;letter-spacing:-.02em;margin-top:14px;position:relative;cursor:default;min-height:1em}
+  .ttl{font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.02em;margin-top:14px;position:relative;cursor:default;min-height:1em}
   .ttl span{display:block;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
   .ttl .fr{position:absolute;inset:0;opacity:0;transform:translateY(12px);color:var(--c)}
   .ttl:hover .en,.ttl.fr-on .en{opacity:0;transform:translateY(-12px)}
@@ -58,7 +58,7 @@
   /* the book's structure on the page: a narrow kraft column of text riding over a full-width image */
   .kraft{position:relative;margin:0 -1.6vw 90px;min-height:110vh}
   .kraft .bg{position:sticky;top:58px;height:calc(100vh - 58px);width:100%;object-fit:cover;display:block}
-  .kraft .leaf{position:relative;margin:-60vh 0 0 50vw;width:min(36vw,520px);background:#d8b88f;color:#2a2116;padding:42px 36px 46px;font-size:16px;line-height:1.6;
+  .kraft .leaf{position:relative;margin:-60vh 0 0 50vw;width:min(36vw,520px);background:#d8b88f;color:#2a2116;padding:36px 32px 40px;font-size:15px;line-height:1.6;
     box-shadow:0 20px 60px rgba(0,0,0,.25)}
   .kraft .leaf p+p{margin-top:1em}
   .kraft .leaf h3{font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}

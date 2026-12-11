@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>cath lescieur — about</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#000;--grey:#9e9e9e;--c:#FF0099}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:"Noto Serif",serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;font-size:17px;background:#fff}
+  nav a{position:absolute;top:20px}
+  nav .name{left:1.2vw;font-weight:600;text-decoration:underline}
+  nav .l:nth-of-type(2){left:30vw} nav .l:nth-of-type(3){left:58.6vw} nav .l:nth-of-type(4){left:87.3vw}
+  nav .l.on,nav .l:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--c)}
+  main{padding:110px 1.6vw 90px}
+  .top-back{display:inline-block;font-size:13px;margin-top:6px;color:var(--c)}
+  .top-back:hover{text-decoration:underline}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--c)}
+  .page{display:grid;grid-template-columns:24vw 1fr;gap:0 2.4vw;margin-bottom:90px;align-items:start}
+  .note{font-size:12px;line-height:1.5;color:var(--grey);position:sticky;top:90px}
+  .note b{font-weight:400;font-style:italic;color:var(--c)}
+  .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw;font-size:17px;line-height:1.62;max-width:1150px}
+  .body p+p{margin-top:1em}
+  .end{display:flex;justify-content:space-between;align-items:baseline;margin-top:90px;font-size:13px;color:var(--grey)}
+  .end a{color:var(--c)} .end a:hover{text-decoration:underline}
+  #mz{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;cursor:zoom-out;align-items:center;justify-content:center}
+  #mz.on{display:flex}
+  #mz img{max-width:92vw;max-height:88vh;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  .zoom{cursor:zoom-in}
+  @media (max-width:699px){
+    nav{display:flex;align-items:center;gap:18px;padding:14px 14px 0;height:62px!important;font-size:12px}
+    nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
+    nav .name{margin-right:auto}
+    main{padding:80px 14px 60px}
+    .facts{grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 36px}
+    .page{grid-template-columns:1fr;margin-bottom:56px}
+    .note{position:static;margin-bottom:12px}
+    .body{grid-template-columns:1fr;font-size:15px}
+  }
+
+  .bio{font-size:clamp(22px,2.4vw,32px);line-height:1.35;max-width:24em;margin:18px 0 60px;font-weight:400}
+  .bio em{color:var(--c)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1100px;font-size:13px;line-height:1.55;margin-bottom:60px}
+  .facts i{display:block;color:var(--c)}
+  .facts a{display:flex;align-items:center;gap:7px} .facts a:hover{color:var(--c)}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .line{font-size:13px;border-top:1px solid #eee;padding-top:16px;max-width:1100px;display:flex;gap:28px;flex-wrap:wrap}
+  .line a:hover{color:var(--c)}
+  @media (max-width:699px){ .facts{grid-template-columns:1fr 1fr;font-size:12px} .bio{font-size:20px} }
+</style></head><body>
+<nav>
+  <a class="name" href="https://lescieur.xyz/" target="_top">cath lescieur</a>
+  <a class="l" href="https://lescieur.xyz/projects/" target="_top">projects</a>
+  <a class="l on" href="https://lescieur.xyz/about/" target="_top">about</a>
+  <a class="l" href="https://lescieur.xyz/contact/" target="_top">contact</a>
+</nav>
+<main>
+  <p class="bio">cath lescieur is an <em>artist and writer</em> whose practice takes the form of publications: hybrid essays where theory, research and poetry share the page. She writes about pop culture, Mexico, glitch and the violence folded into everyday images.</p>
+  <div class="facts">
+    <div><i>Education</i>MA Visual &amp; Critical Studies, School of the Art Institute of Chicago, 2026<br>MA Artistic Research and Visual Practices, Universidad de Castilla-La Mancha, 2022<br>BA Visual Communication Design, Universidad de las Américas Puebla, 2020</div>
+    <div><i>Experience</i>Research assistant to Joseph Grigely, 2025–2026<br>Teaching assistant, SAIC, 2024–2026<br>Editorial head, <em>Canon</em>, 2025</div>
+    <div><i>Projects</i>
+      <a href="https://lescieur.xyz/utopia/" target="_top"><span class="dot" style="background:#141414"></span>drought &amp; erosion, 2026</a>
+      <a href="https://lescieur.xyz/thisiswhere/" target="_top"><span class="dot" style="background:#00AEEF"></span>This Is Where We Are, 2026</a>
+      <a href="https://lescieur.xyz/parallelplay/" target="_top"><span class="dot" style="background:#FF0099"></span>parallel play, 2026</a>
+      <a href="https://lescieur.xyz/thetick/" target="_top"><span class="dot" style="background:#B57EDC"></span>the tick, the tell, the […], 2025</a>
+      <a href="https://lescieur.xyz/tijuana/" target="_top"><span class="dot" style="background:#F2C200"></span>tijuana’s late party assistant, 2020</a></div>
+    <div><i>Elsewhere</i><em>in case you come back</em>, in <em>Scrolling Life</em>, a project by Iván Barajas Hurtado, Galería Santa Fe, Bogotá, 2026</div>
+    <div><i>Languages</i>Spanish, English; reading French</div>
+  </div>
+  <div class="line"><a href="https://lescieur.xyz/contact/" target="_top">contact →</a></div>
+</main></body></html>
