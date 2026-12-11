@@ -276,6 +276,10 @@ function draw(t){
 }
 function onScroll(){ p=Math.max(0,Math.min(1,scrollY/(box.clientHeight*1.4))); }
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{build();requestAnimationFrame(draw);});
+// redraw the title once the real font arrives, and whenever the frame changes size (Readymag resizes it while loading)
+document.fonts.load('600 40px "Noto Serif"').then(()=>build()); document.fonts.ready.then(()=>build());
+let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(build,120)});
+new ResizeObserver(()=>{clearTimeout(rz); rz=setTimeout(build,120)}).observe(cv);
 addEventListener('resize',build); addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- unsent: the two bubbles arrive, then get unsent ---------- */

@@ -154,7 +154,7 @@ function lanesMove(){ return; const r=lanes.getBoundingClientRect(), span=r.heig
   const o1=l1.scrollHeight-r.height, o2=l2.scrollHeight-r.height;
   l1.style.transform=`translateY(${-Math.max(0,o1)*t}px)`; l2.style.transform=`translateY(${-Math.max(0,o2)*(1-t)}px)`; }
 addEventListener('scroll',()=>{title();lanesMove()},{passive:true}); addEventListener('resize',()=>{title();lanesMove()});
-document.fonts.ready.then(()=>{title();lanesMove()}); setTimeout(()=>{title();lanesMove()},300);
+document.fonts.ready.then(()=>{title();lanesMove()}); setTimeout(()=>{title();lanesMove()},300); setTimeout(title,1200); document.fonts.load('600 40px "Noto Serif"').then(title);
 // click any picture to see it big
 const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
 document.querySelectorAll('.zoom').forEach(i=>i.addEventListener('click',()=>{mzi.src=i.src;mz.classList.add('on')}));
