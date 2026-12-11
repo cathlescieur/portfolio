@@ -255,16 +255,16 @@ const editorial = [   // newest → oldest · thesis:true = highlighted
   {paper:"cotton", thesis:true, title:"drought & erosion: desperately seeking utopia", meta:"digital thesis publication, mavcs, saic, 2026", spec:"digital, not printed · 86 pages · letter (216 × 279 mm)", size:[8.5,11], pages:seq("drought-erosion",86)},
   {paper:"natural", format:"spreads", title:"This Is Where We Are", meta:"artist's book, co-designed with joseph grigely, palais de tokyo, paris, 2026", spec:"32 pages · 170 × 270 mm · softcover", size:[6.69,10.63], pages:seq("this-is-where-we-are",7)},
   {paper:"riso", title:"the tick, the tell, the […]", meta:"riso publication, (saic mavs) 2025", size:[7.75,9], pages:seq("the-tick-the-tell",48)},
+  {paper:"linen", binding:"top", title:"threads", meta:"essay, saic, 2024", size:[11,8.5], pages:seq("threads",28)},
   {paper:"satin", title:"learning together: art education & community", meta:"mediation guide, gallery 400, chicago, 2024", size:[8.5,11], pages:seq("learning-together",16)},
   {paper:"gloss", title:"camp mix", meta:"essay, 2023", size:[8.5,11], pages:seq("camp-mix",22)},
   {paper:"xerox", thesis:true, title:"to be a bruise", meta:"ma thesis, artistic research & visual practices, uclm, 2022", size:[8.27,11.69], pages:seq("to-be-a-bruise",39)},
   {paper:"plastic", title:"the internet is like eating plastic", meta:"research practices, ma artistic research & visual practices, uclm, 2022", size:[8.27,11.69], pages:seq("internet-is-like-eating-plastic",18)},
   {paper:"bond", thesis:true, title:"affective frontiers", meta:"ba honors thesis, udlap, 2020", size:[8.5,11], pages:seq("affective-borders",115)},
   {paper:"newsprint", title:"guía rosi de una deriva: fronteras afectivas", meta:"guide, december 2020", size:[8.5,11], pages:seq("guia-rosi",16)},
+  {paper:"cardstock", format:"accordion", title:"memoria: reconstrucción del retrato de mi gemelo cholulteca…", meta:"accordion book, design proposal, museo amparo, 2018", spec:"not printed · 60 pages · 140 × 215 mm", size:[5.51,8.46], pages:seq("memoria-de-mi-hermano-cholulteca",60)},
   {paper:"passport", title:"pasaporte jazzatlán", meta:"festival passport, festival internacional jazzatlán, puebla, 2019", size:[8.5,11], pages:seq("pasaporte-jazzatlan",34)},
   {paper:"silk", title:"jazzatlán", meta:"festival dossier, festival internacional jazzatlán, puebla, 2019", size:[8.5,11], pages:seq("jazzatlan",9)},
-  {paper:"cardstock", format:"accordion", title:"memoria: reconstrucción del retrato de mi gemelo cholulteca…", meta:"accordion book, design proposal, museo amparo, 2018", spec:"design proposal, not printed · 60 pages · 140 × 215 mm", size:[5.51,8.46], pages:seq("memoria-de-mi-hermano-cholulteca",60)},
-  {paper:"linen", binding:"top", title:"threads", meta:"essay, saic, 2024", size:[11,8.5], pages:seq("threads",28)},
 ];
 
 
@@ -296,7 +296,7 @@ function layout(){
   const cols=mobile?3:4;   // desktop: 4 per row, big   // desktop: as many columns as fill the width
   const s=mobile?(vw*.5)/CELLW:Math.min(2,(vw-40)/(cols*CELLW));          // shrink cells to fit the window
   const cw=mobile?CELLW*s:(vw-40)/cols, PX=17*Math.min(s,1.7), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+30:maxH+60*s;
-  GW=cols*cw; GH=Math.ceil(items.length/cols)*ch + (mobile?150:120); // room for the headline at the bottom
+  GW=cols*cw; GH=Math.ceil(items.length/cols)*ch + (mobile?220:300); // room so the last row can be dragged clear of the headline
   items.forEach((it,idx)=>{
     const [iw,ih]=it.work.size||[5.5,8.5]; const W=iw*PX, H=ih*PX; let CW=W;
     if(it.work.format==="accordion"){ it.el.style.setProperty('--p',(W*.8)+'px'); CW=W*.8*5*Math.cos(50*Math.PI/180); }
