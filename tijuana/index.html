@@ -66,6 +66,38 @@
     .text{grid-template-columns:1fr;font-size:14px;line-height:1.55;margin:36px 0 44px;gap:14px}
     .photos,.photos .trio{grid-template-columns:1fr}
   }
+
+  #drift{position:relative;height:calc(100vh - 110px);min-height:560px;margin:0 -1.6vw 70px;overflow:hidden}
+  #drift .center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;z-index:3;font-size:13px;line-height:1.5;pointer-events:auto}
+  #drift .dk{font-style:italic}
+  #drift .dl{color:var(--grey)}
+  #drift .dr{display:inline-block;margin-top:8px;color:var(--c)}
+  #drift .fl{position:absolute;left:0;top:0;cursor:zoom-in;will-change:transform;transition:box-shadow .3s;z-index:2}
+  #drift .fl img{display:block;width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  #drift .fl:hover{z-index:4} #drift .fl:hover img{transform:scale(1.35)}
+  #drift .strip{position:absolute;left:0;right:0;bottom:18px;height:110px;overflow:hidden;z-index:2}
+  #drift .belt{display:flex;gap:2px;height:100%;width:max-content;animation:belt 60s linear infinite}
+  #drift .strip:hover .belt{animation-play-state:paused}
+  #drift .belt img{height:100%;width:auto;display:block;cursor:zoom-in;transition:transform .3s;transform-origin:bottom}
+  #drift .belt img:hover{transform:scale(1.18)}
+  @keyframes belt{to{transform:translateX(-50%)}}
+
+  /* full view: big picture, thumbnails down the left */
+  #lb{position:fixed;inset:0;z-index:50;background:rgba(120,120,120,.96);display:none}
+  #lb.on{display:block}
+  #lb .big{position:absolute;left:12vw;right:3vw;top:4vh;bottom:4vh;display:flex;align-items:center;justify-content:center}
+  #lb .big img{max-width:100%;max-height:100%;display:block;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  #lb .side{position:absolute;left:1.2vw;top:4vh;bottom:4vh;width:9vw;overflow:auto;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+  #lb .side img{width:100%;display:block;opacity:.55;cursor:pointer;transition:opacity .2s}
+  #lb .side img.on,#lb .side img:hover{opacity:1}
+  #lb .x{position:absolute;right:1.6vw;top:2vh;color:#fff;font-size:13px;cursor:pointer;z-index:2}
+  @media (max-width:699px){
+    #drift{height:78vh;min-height:480px;margin:0 -14px 44px}
+    #drift .strip{height:76px}
+    #lb .big{left:4vw;right:4vw;top:8vh;bottom:18vh}
+    #lb .side{left:4vw;right:4vw;top:auto;bottom:3vh;width:auto;height:12vh;flex-direction:row}
+    #lb .side img{width:auto;height:100%}
+  }
 </style>
 </head>
 <body>
@@ -85,9 +117,20 @@
     <div><i>With</i>the curatorial team of Reforma 917:<br>Daniela Arroyo, Gabriela Cortes, and Rodrigo “Roco” Cabral</div>
   </div>
 
+
+  <!-- photos of the party: small pictures drift around the text; a strip runs along the bottom; click any to open -->
+  <section id="drift">
+    <div class="center">
+      <p class="dk">tijuana's late party assistant</p>
+      <p class="dl">a party for a city i have never visited · 2020</p>
+      <a class="dr" href="#read">read ↓</a>
+    </div>
+    <div class="strip"><div class="belt"></div></div>
+  </section>
+
   <div class="frame"><img src="img/tijuana.gif" alt="four video windows from the performance"></div>
 
-  <div class="text">
+  <div class="text" id="read">
     <div class="col">
       <p>I propose the term <em>afectography</em>: a form of resistance to suggested algorithms, one that lets you build your own. In an afectography, images try to be effective by being affective. The screen is a saturation of modulated speech, but it is also the last territorial frontier: it connects thousands of windows and works as a mirror, a kind of media narcissism, through which a being, a new identity, takes shape. Even across the distance between bodies, people who recognize shared conditions tend to respond in similar ways, and empathy gathers around a common starting point.</p>
       <p>Tijuana, in the upper-left corner of Latinx America, is my own afectography. Activated by an aesthetic sensibility, it is the consumption of a city I have never visited. Through Debord's dérive and the internet, I got lost in Google Maps and recovered images of the city, reinterpreting and expropriating them until they formed an archive charged with new meaning.</p>
@@ -106,24 +149,53 @@
   </div>
   <p class="cap">tijuana's late party assistant, 2020 · video, 4:10</p>
 
-  <div class="photos">
-    <img class="full" src="img/19.jpg" alt="" loading="lazy">
-    <img src="img/12.jpg" alt="" loading="lazy">
-    <img src="img/22.jpg" alt="" loading="lazy">
-    <div class="trio"><img src="img/03.jpg" alt="" loading="lazy"><img src="img/09.jpg" alt="" loading="lazy"><img src="img/04.jpg" alt="" loading="lazy"></div>
-    <img class="full" src="img/08.jpg" alt="" loading="lazy">
-    <img src="img/18.jpg" alt="" loading="lazy">
-    <img src="img/15.jpg" alt="" loading="lazy">
-    <img class="full" src="img/01.jpg" alt="" loading="lazy">
-    <div class="trio"><img src="img/13.jpg" alt="" loading="lazy"><img src="img/10.jpg" alt="" loading="lazy"><img src="img/14.jpg" alt="" loading="lazy"></div>
-    <img src="img/11.jpg" alt="" loading="lazy">
-    <img src="img/16.jpg" alt="" loading="lazy">
-    <img class="full" src="img/20.jpg" alt="" loading="lazy">
-    <div class="trio"><img src="img/06.jpg" alt="" loading="lazy"><img src="img/07.jpg" alt="" loading="lazy"><img src="img/17.jpg" alt="" loading="lazy"></div>
-    <img class="full" src="img/21.jpg" alt="" loading="lazy">
-  </div>
-
   <a class="back" href="https://lescieur.xyz/work/" target="_top">← projects</a>
 </main>
+
+<div id="lb"><span class="x">close ✕</span><div class="side"></div><div class="big"><img alt=""></div></div>
+<script>
+const PICS=["19", "12", "22", "03", "09", "04", "08", "18", "15", "01", "13", "10", "14", "11", "16", "20", "06", "07", "17", "21"].map(n=>"img/"+n+".jpg");
+const stage=document.getElementById('drift'), belt=stage.querySelector('.belt');
+// the strip: every photo twice, so it can loop forever
+belt.innerHTML=[...PICS,...PICS].map((u,i)=>`<img src="${u}" data-i="${i%PICS.length}" alt="" loading="lazy">`).join('');
+// the drifting pictures: a handful at a time, small, scattered, each slowly wandering
+const floats=[]; const N=Math.min(9,PICS.length);
+function place(f){ const W=stage.clientWidth, H=stage.clientHeight-140;
+  let x,y,tries=0; do{ x=Math.random()*(W-f.w); y=20+Math.random()*(H-f.w*1.3-20); tries++; }
+  while(tries<60 && ((Math.abs(x+f.w/2-W/2)<200 && Math.abs(y+f.w*.6-H*.5)<140) || floats.some(g=>g!==f && Math.abs(g.x-x)<(g.w+f.w)/2+30 && Math.abs(g.y-y)<(g.w+f.w)*.7+30)));
+  f.x=x; f.y=y; }
+for(let k=0;k<N;k++){
+  const i=(k*2)%PICS.length, el=document.createElement('div'); el.className='fl';
+  const w=(innerWidth<700?46:64)+Math.random()*(innerWidth<700?30:56);
+  el.style.width=w+'px'; el.innerHTML=`<img src="${PICS[i]}" alt="">`; el.dataset.i=i; stage.appendChild(el);
+  const f={el,w,ph:Math.random()*6.28,sp:.25+Math.random()*.35,ax:10+Math.random()*24,ay:8+Math.random()*18,i};
+  place(f); floats.push(f);
+}
+let mx=0,my=0; stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5});
+let t0=performance.now(), swap=0;
+(function tick(t){
+  const s=(t-t0)/1000;
+  floats.forEach((f,k)=>{ const d=(k%3+1)*10;
+    f.el.style.transform=`translate(${f.x+Math.sin(s*f.sp+f.ph)*f.ax - mx*d}px,${f.y+Math.cos(s*f.sp*.8+f.ph)*f.ay - my*d}px)`; });
+  // every few seconds one picture fades out and another appears elsewhere
+  if(s-swap>2.6){ swap=s; const f=floats[Math.floor(Math.random()*floats.length)];
+    f.el.style.transition='opacity .6s'; f.el.style.opacity=0;
+    setTimeout(()=>{ f.i=(f.i+N)%PICS.length; f.el.dataset.i=f.i; f.el.querySelector('img').src=PICS[f.i]; place(f); f.el.style.opacity=1; },650); }
+  requestAnimationFrame(tick);
+})(t0);
+// full view
+const lb=document.getElementById('lb'), big=lb.querySelector('.big img'), side=lb.querySelector('.side');
+side.innerHTML=PICS.map((u,i)=>`<img src="${u}" data-i="${i}" alt="" loading="lazy">`).join('');
+function openAt(i){ i=(+i+PICS.length)%PICS.length; lb.dataset.i=i; big.src=PICS[i];
+  side.querySelectorAll('img').forEach(m=>m.classList.toggle('on',+m.dataset.i===i));
+  side.querySelector(`img[data-i="${i}"]`).scrollIntoView({block:'nearest',inline:'nearest'}); lb.classList.add('on'); }
+stage.addEventListener('click',e=>{const h=e.target.closest('[data-i]'); if(h) openAt(h.dataset.i)});
+side.addEventListener('click',e=>{const h=e.target.closest('[data-i]'); if(h) openAt(h.dataset.i)});
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('big')) lb.classList.remove('on') });
+big.addEventListener('click',()=>openAt(+lb.dataset.i+1));
+addEventListener('keydown',e=>{ if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')lb.classList.remove('on'); if(e.key==='ArrowRight')openAt(+lb.dataset.i+1); if(e.key==='ArrowLeft')openAt(+lb.dataset.i-1); });
+</script>
 </body>
 </html>
