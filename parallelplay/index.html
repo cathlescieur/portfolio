@@ -44,33 +44,40 @@
     .body{grid-template-columns:1fr;font-size:15px}
   }
 
-  /* side by side: the title's two words drift apart as you scroll; two lanes of pictures move at different speeds */
-  .ttl{position:relative;height:clamp(52px,6.6vw,96px);margin-top:14px;white-space:nowrap}
-  .ttl span{position:absolute;top:0;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em;will-change:transform}
-  .ttl .a{left:0;font-weight:600}
-  .ttl .b{left:0;font-style:italic;color:var(--c)}
-  .thread{height:1px;background:var(--c);transform-origin:left;margin:6px 0 0;width:100%;transform:scaleX(var(--t,0))}
-  .hero{width:100%;height:70vh;object-fit:cover;display:block}
-  .lanes{display:block;margin-bottom:90px}
-  .lane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 1.6vw;align-items:start;margin-bottom:80px} .lane h3{grid-column:1/-1}
-  .lane figure{margin:0} .lane img{width:100%;display:block} .lane figcaption{font-size:12px;line-height:1.45;color:var(--grey);margin-top:7px}
-  .lane h3{font-weight:400;font-size:15px;padding:10px 0 8px;border-bottom:1px solid var(--c)} .lane h3 small{display:block;font-size:12px;color:var(--grey);font-style:italic}
+  
+  h1{font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:1.02;letter-spacing:-.02em;margin-top:14px}
+  h1 em{font-weight:400;color:var(--c)}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 0;max-width:1100px;font-size:13px;line-height:1.45}
+  .facts i{display:block;color:var(--c)}
+  .lede{max-width:640px;font-size:17px;line-height:1.62;margin:120px 0 0 auto;margin-right:8vw}
+  .lede p+p{margin-top:1em}
+  .sec{font-style:italic;color:var(--c);font-size:13px;margin:150px 0 18px}
+  /* the thread: one pink line that weaves down the page, passing each piece */
+  .weave{position:relative;margin-top:40px}
+  .weave svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+  .weave path{fill:none;stroke:var(--c);stroke-width:1.5}
+  .pc{position:relative;width:46%;margin:0 0 140px;z-index:1}
+  .pc.l{margin-left:4%} .pc.r{margin-left:50%}
+  .pc img{width:100%;display:block}
+  .pc figcaption{position:absolute;top:30%;width:min(34vw,320px);font-size:13px;line-height:1.5;color:var(--grey)}
+  .pc figcaption .pt{color:var(--ink);font-size:16px}
+  .pc.l figcaption{left:calc(100% + 6vw)} .pc.r figcaption{right:calc(100% + 6vw);text-align:right}
+  .pc img{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .pc.in img{opacity:1;transform:none}
+  .show{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 1.6vw;align-items:start}
+  .show img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block} .show figcaption{font-size:12px;color:var(--grey);margin-top:7px}
   .posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;align-items:end}
-  .posters img{width:100%;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-  .posters img:hover{transform:translateY(-8px) rotate(-1deg)}
-  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw;align-items:start}
-  .grid3 img{width:100%;display:block}
+  .posters img{width:100%;display:block}
+  figure{margin:0}
+  #mz{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:80;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+  #mz.on{display:flex} #mz img{max-width:92vw;max-height:90vh}
   @media (max-width:699px){
-    .ttl{height:40px} .ttl span{font-size:30px}
-    .hero{height:52vh}
-    .lane{grid-template-columns:1fr 1fr}
-    .lane{transform:none!important}
-    .posters{grid-template-columns:1fr 1fr}
-    .grid3{grid-template-columns:1fr 1fr}
+    h1{font-size:34px} .facts{grid-template-columns:1fr} .lede{margin:60px 0 0;font-size:15px}
+    .sec{margin-top:80px}
+    .pc,.pc.l,.pc.r{width:86%;margin:0 0 70px 14%}
+    .pc figcaption,.pc.l figcaption,.pc.r figcaption{position:static;width:auto;text-align:left;margin-top:8px}
+    .show,.posters{grid-template-columns:1fr 1fr}
   }
-@media (min-width:700px){main{padding-left:1.2vw!important;padding-right:1.2vw!important}}
-
-@media (max-width:699px){ .facts{grid-template-columns:1fr!important;gap:8px!important;font-size:12px!important;line-height:1.45!important;margin:22px 0 32px!important;max-width:none} .facts>div{display:block;position:relative;padding-left:96px} .facts>div>i{position:absolute;left:0;top:0} }
 </style>
 </head>
 <body>
@@ -82,82 +89,63 @@
 </nav>
 <main>
   <a class="top-back" href="https://lescieur.xyz/projects/" target="_top">← projects</a>
-  <h1 class="ttl" aria-label="parallel play"><span class="a" id="ta">parallel</span><span class="b" id="tb">play</span></h1>
-  <div class="thread" id="thread"></div>
-
+  <h1>parallel <em>play</em></h1>
   <div class="facts">
     <div><i>Venue</i>SAIC Galleries<br>School of the Art Institute of Chicago</div>
     <div><i>Exhibition</i>MAVCS graduate show<br>January 23–30, 2026</div>
     <div><i>Role</i>Artist and co-curator<br>(with Rebekah Villacorta)</div>
     <div><i>Organizers</i>Corbly Brockman and Callie Elms</div>
   </div>
-
-  <img class="hero zoom" src="img/6.jpg" alt="woven work in the gallery">
-
-  <div class="page" style="margin-top:70px">
-    <p class="note"><b>side by side</b></p>
-    <div class="body">
+  <div class="lede">
       <p><em>parallel play</em> is what kids do before they learn to play together: side by side, absorbed in their own game, aware of each other. Our 2026 graduate show at the School of the Art Institute of Chicago took that as its structure. Rebekah Villacorta, Ian Gordon, and I worked alongside each other, and the archive became our playground: memory to be handled, turned over and rethreaded until it spoke again.</p>
       <p>With Rebekah Villacorta, I co-curated the show and co-wrote its exhibition text.</p>
     </div>
+
+  <p class="sec">yarn — cath lescieur</p>
+  <div class="lede" style="margin-top:0"><p>My weavings come from <i>yarn</i>, an ongoing project about my grandmother: her life, her humor, her resilience, and how she made sense of everything that happened to her. Using the TC2 digital loom, I translate her photographs and words into pink, rose, and violet cloth, hung from wooden dowels with lace, ribbon, and pearls trailing below: the materials she worked with as a seamstress, and the things that still remind me of her.</p><p style="margin-top:1em">The project follows what Cristina Rivera Garza calls <i>necroescritura</i> (necrowriting): writing alongside the dead rather than about them. Through disappropriation, the story stays hers. The violence she endured is one thread among many, not the whole cloth. I’m not speaking for her. I’m rethreading her story with her, one thread at a time.</p></div>
+  <div class="weave" id="weave"><svg id="sv"><path id="th"/></svg>
+    <figure class="pc l"><img class="zoom" src="img/6.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>HERSELF AND THE STARS!</i></span><br>2025. Jacquard weaving (TC2 loom), wool, 66 × 27 in.</figcaption></figure>
+    <figure class="pc r"><img class="zoom" src="img/4.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>i miss you so, so much</i></span><br>2025. Jacquard weaving (TC2 loom), wool. 18 × 27.5 in.</figcaption></figure>
+    <figure class="pc l"><img class="zoom" src="img/3.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>Wedding portrait of my grandmother</i></span><br>2025. Pink risograph. 17 × 11 in.</figcaption></figure>
+    <figure class="pc r"><img class="zoom" src="img/2.jpg" alt="" loading="lazy"><figcaption><span class="pt"><i>Untitled</i></span><br>2025. Jacquard weaving (TC2 loom), wool. 10 × 24 in.</figcaption></figure>
+    <figure class="pc l"><img class="zoom" src="img/IMG_9016-3.jpg" alt="" loading="lazy"><figcaption><span class="pt">Detail, <i>i miss you so, so much</i></span></figcaption></figure>
+    <figure class="pc r"><img class="zoom" src="img/IMG_8891.jpg" alt="" loading="lazy"><figcaption><span class="pt">Detail, <i>HERSELF AND THE STARS!</i></span></figcaption></figure>
   </div>
 
-  <div class="page">
-    
-    <div class="yarntext" style="max-width:720px;font-size:16px;line-height:1.6;margin:0 0 50px"><p><i style="color:var(--c)">yarn</i></p><p>My weavings come from <i>yarn</i>, an ongoing project about my grandmother: her life, her humor, her resilience, and how she made sense of everything that happened to her. Using the TC2 digital loom, I translate her photographs and words into pink, rose, and violet cloth, hung from wooden dowels with lace, ribbon, and pearls trailing below: the materials she worked with as a seamstress, and the things that still remind me of her.</p><p style="margin-top:1em">The project follows what Cristina Rivera Garza calls <i>necroescritura</i> (necrowriting): writing alongside the dead rather than about them. Through disappropriation, the story stays hers. The violence she endured is one thread among many, not the whole cloth. I’m not speaking for her. I’m rethreading her story with her, one thread at a time.</p></div>
-    <div class="lanes" id="lanes">
-      <div class="lane" id="l1">
-        <h3>yarn <small>cath lescieur</small></h3>
-        <figure><img class="zoom" src="img/6.jpg" alt="<i>HERSELF AND THE STARS!</i>, 2025. Jacquard weaving (TC2 loom), wool, 66 × 27 in." loading="lazy"><figcaption><i>HERSELF AND THE STARS!</i>, 2025. Jacquard weaving (TC2 loom), wool, 66 × 27 in.</figcaption></figure>
-        <figure><img class="zoom" src="img/3.jpg" alt="<i>Wedding portrait of my grandmother</i>, 2025. Pink risograph. 17 × 11 in." loading="lazy"><figcaption><i>Wedding portrait of my grandmother</i>, 2025. Pink risograph. 17 × 11 in.</figcaption></figure>
-        <figure><img class="zoom" src="img/4.jpg" alt="<i>i miss you so, so much</i>, 2025. Jacquard weaving (TC2 loom), wool. 18 × 27.5 in." loading="lazy"><figcaption><i>i miss you so, so much</i>, 2025. Jacquard weaving (TC2 loom), wool. 18 × 27.5 in.</figcaption></figure>
-        <figure><img class="zoom" src="img/2.jpg" alt="<i>Untitled</i>, 2025. Jacquard weaving (TC2 loom), wool. 10 × 24 in." loading="lazy"><figcaption><i>Untitled</i>, 2025. Jacquard weaving (TC2 loom), wool. 10 × 24 in.</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_9016-3.jpg" alt="Detail, <i>i miss you so, so much</i>" loading="lazy"><figcaption>Detail, <i>i miss you so, so much</i></figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_8891.jpg" alt="Detail, <i>HERSELF AND THE STARS!</i>" loading="lazy"><figcaption>Detail, <i>HERSELF AND THE STARS!</i></figcaption></figure>
-      </div>
-      <div class="lane" id="l2">
-        <h3>the show <small>SAIC Galleries, Chicago, January 23–30, 2026</small></h3>
-        <figure><img class="zoom" src="img/IMG_9197.jpg" alt="Ian Gordon, detail" loading="lazy"><figcaption>Ian Gordon, detail</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_9084.jpg" alt="Exhibition zines" loading="lazy"><figcaption>Exhibition zines</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_9208.jpg" alt="Ian Gordon" loading="lazy"><figcaption>Ian Gordon</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_7372.jpg" alt="Rebekah Villacorta, installing" loading="lazy"><figcaption>Rebekah Villacorta, installing</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_8994.jpg" alt="Rebekah Villacorta, detail" loading="lazy"><figcaption>Rebekah Villacorta, detail</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_9090.jpg" alt="Rebekah Villacorta, detail" loading="lazy"><figcaption>Rebekah Villacorta, detail</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_9186.jpg" alt="Stickers, close up" loading="lazy"><figcaption>Stickers, close up</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_7475-3.jpg" alt="Archive boxes" loading="lazy"><figcaption>Archive boxes</figcaption></figure>
-        <figure><img class="zoom" src="img/IMG_9211.jpg" alt="Fiona and cath, opening night" loading="lazy"><figcaption>Fiona and cath, opening night</figcaption></figure>
-      </div>
-    </div>
-  </div>
+  <p class="sec">the show — SAIC Galleries, Chicago, January 23–30, 2026</p>
+  <div class="show"><figure><img class="zoom" src="img/IMG_9208.jpg" alt="" loading="lazy"><figcaption>Ian Gordon</figcaption></figure><figure><img class="zoom" src="img/IMG_9197.jpg" alt="" loading="lazy"><figcaption>Ian Gordon, detail</figcaption></figure><figure><img class="zoom" src="img/IMG_7372.jpg" alt="" loading="lazy"><figcaption>Rebekah Villacorta, installing</figcaption></figure><figure><img class="zoom" src="img/IMG_9090.jpg" alt="" loading="lazy"><figcaption>Rebekah Villacorta, detail</figcaption></figure><figure><img class="zoom" src="img/IMG_9084.jpg" alt="" loading="lazy"><figcaption>Exhibition zines</figcaption></figure><figure><img class="zoom" src="img/IMG_7475-3.jpg" alt="" loading="lazy"><figcaption>Archive boxes</figcaption></figure><figure><img class="zoom" src="img/IMG_9186.jpg" alt="" loading="lazy"><figcaption>Stickers, close up</figcaption></figure><figure><img class="zoom" src="img/IMG_9211.jpg" alt="" loading="lazy"><figcaption>Fiona and cath, opening night</figcaption></figure></div>
 
-  <div class="page">
-    <p class="note"><b>the poster</b><br>drafts.</p>
-    <div class="posters"><img class="zoom" src="img/drafts-01.jpg" alt="" loading="lazy"><img class="zoom" src="img/drafts-03.jpg" alt="" loading="lazy"><img class="zoom" src="img/drafts-04.jpg" alt="" loading="lazy"><img class="zoom" src="img/posters.gif" alt="" loading="lazy"></div>
-  </div>
+  <p class="sec">the poster, drafts</p>
+  <div class="posters"><img class="zoom" src="img/drafts-01.jpg" alt="" loading="lazy"><img class="zoom" src="img/drafts-03.jpg" alt="" loading="lazy"><img class="zoom" src="img/drafts-04.jpg" alt="" loading="lazy"><img class="zoom" src="img/posters.gif" alt="" loading="lazy"></div>
 
-  <div class="page">
-    <p class="note"><b>the room</b></p>
-    <div class="grid3"><img class="zoom" src="img/gradshow.jpg" alt="" loading="lazy"><img class="zoom" src="img/8C7EC035-966E-4256-AEE3-F0BAD1C42DEE.jpg" alt="" loading="lazy"><img class="zoom" src="img/IMG_9082.jpg" alt="" loading="lazy"></div>
-  </div>
-
-  <div class="end"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>parallel play · 2026</span></div>
+  <div class="end" style="margin-top:120px"><a href="https://lescieur.xyz/projects/" target="_top">← projects</a><span>parallel play · 2026</span></div>
 </main>
 <div id="mz"><img alt=""></div>
 <script>
-// the two words of the title start side by side and drift apart as you scroll; a pink thread stretches between them
-const ta=document.getElementById('ta'), tb=document.getElementById('tb'), th=document.getElementById('thread');
-function title(){ const W=innerWidth, gap=ta.offsetWidth+W*.02, p=Math.min(1,scrollY/(innerHeight*.9));
-  ta.style.transform=`translateX(${-p*W*.08}px)`;
-  tb.style.transform=`translateX(${gap + p*(W*.96-gap-tb.offsetWidth)}px)`;
-  th.style.setProperty('--t',(.15+p*.85).toFixed(3)); }
-// the two lanes travel at different speeds
-const lanes=document.getElementById('lanes'), l1=document.getElementById('l1'), l2=document.getElementById('l2');
-function lanesMove(){ return; const r=lanes.getBoundingClientRect(), span=r.height+innerHeight, t=Math.max(0,Math.min(1,(innerHeight-r.top)/span));
-  const o1=l1.scrollHeight-r.height, o2=l2.scrollHeight-r.height;
-  l1.style.transform=`translateY(${-Math.max(0,o1)*t}px)`; l2.style.transform=`translateY(${-Math.max(0,o2)*(1-t)}px)`; }
-addEventListener('scroll',()=>{title();lanesMove()},{passive:true}); addEventListener('resize',()=>{title();lanesMove()});
-document.fonts.ready.then(()=>{title();lanesMove()}); setTimeout(()=>{title();lanesMove()},300); setTimeout(title,1200); document.fonts.load('600 40px "Noto Serif"').then(title);
-// click any picture to see it big
+// the thread passes in front of and behind each piece, like a weft, and is drawn as you scroll
+const wv=document.getElementById('weave'), th=document.getElementById('th'), pcs=[...wv.querySelectorAll('.pc')];
+let L=1;
+function path(){
+  const W=wv.clientWidth, top=wv.getBoundingClientRect().top+scrollY, phone=innerWidth<700;
+  let d, x0=phone?W*.06:W*.5; d=`M ${x0} 0`; let py=0;
+  pcs.forEach((p,i)=>{
+    const r=p.getBoundingClientRect(), y=r.top+scrollY-top, h=r.height;
+    if(phone){ const x=W*.06; d+=` C ${x} ${y-40}, ${W*.2} ${y+h*.3}, ${x} ${y+h*.5} S ${x} ${y+h+40}, ${x} ${y+h+60}`; return; }
+    const left=p.classList.contains('l'), a=r.left, b=r.right, mid=y+h*.5;
+    // swing across the piece: in at one side, out at the other
+    const xin=left?b+40:a-40, xout=left?a-30:b+30;
+    d+=` C ${x0} ${py+(y-py)*.6}, ${xin} ${y-60}, ${xin} ${y+h*.2} S ${xout} ${mid}, ${xout} ${y+h*.85}`;
+    x0=xout; py=y+h*.85;
+  });
+  d+=` S ${W*.5} ${wv.clientHeight}, ${W*.5} ${wv.clientHeight}`;
+  th.setAttribute('d',d); L=th.getTotalLength(); th.style.strokeDasharray=L; draw();
+}
+function draw(){ const r=wv.getBoundingClientRect(), t=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height)); th.style.strokeDashoffset=L*(1-t); }
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+pcs.forEach(p=>io.observe(p));
+addEventListener('scroll',draw,{passive:true}); addEventListener('resize',path);
+addEventListener('load',path); document.fonts.ready.then(path); setTimeout(path,600); setTimeout(path,2000);
+wv.querySelectorAll('img').forEach(i=>i.addEventListener('load',path));
 const mz=document.getElementById('mz'), mzi=mz.querySelector('img');
 document.querySelectorAll('.zoom').forEach(i=>i.addEventListener('click',()=>{mzi.src=i.src;mz.classList.add('on')}));
 mz.onclick=()=>mz.classList.remove('on'); addEventListener('keydown',e=>{if(e.key==='Escape')mz.classList.remove('on')});
