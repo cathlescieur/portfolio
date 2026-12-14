@@ -139,15 +139,17 @@ const SECTIONS=[
     {t:"parallel play", m:"saic galleries, chicago · co-curator, exhibitor", y:"2026", href:"/parallelplay/", img:"img/parallel-play.jpg", c:"#FF0099"},
     {t:"tijuana's late party assistant", m:"video performance · thesis presentation for <i>affective frontiers</i>", y:"2020", href:"/tijuana/", img:"img/tijuana.gif", c:"#F2C200"},
   ]},
-  {id:"graphic", name:"graphic work", soon:["posters", "records", "email templates"]},
+  {id:"graphic", name:"graphic work", rows:[
+    {t:"Museo Remedios Varo", m:"email template system, concept · identity, email design and copy", y:"2026", href:"/remedios/", img:"img/remedios-varo.jpg", c:"#D9A441"},
+  ], soon:["posters", "records"]},
 ];
 
 const list=document.getElementById('list');
 for(const s of SECTIONS){
-  const rows = s.rows ? s.rows.map(r=>{
+  const rows = (s.rows||[]).map(r=>{
       const tag=r.href?'a':'div', link=r.href?` href="${SITE}${r.href}" target="_top"`:'';
       return `<${tag} class="row"${link} data-img="${r.img}" style="--c:${r.c}"><span class="t"><span class="dot"></span><span class="tt">${r.t}<i class="mark"></i></span></span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
-    : s.soon.map(x=>`<div class="soon"><span class="dot" style="--c:#ddd"></span><i>${x}</i> · coming soon</div>`).join('');
+    + (s.soon||[]).map(x=>`<div class="soon"><span class="dot" style="--c:#ddd"></span><i>${x}</i> · coming soon</div>`).join('');
   list.insertAdjacentHTML('beforeend',`<section id="${s.id}"><h2>${s.name}</h2><div class="rows">${rows}</div></section>`);
 }
 
