@@ -12,6 +12,7 @@
 <a class="back" href="https://lescieur.xyz/projects/" target="_top">← projects</a><h1>Museo Remedios Varo</h1><p>Plantillas de correo</p></header><div class="rvx"><style>
 .rvx{--ink:#1E1B18;--parch:#F4EEE3;--cream:#CFC4B6;--gold:#D9A441;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--parch);width:100%;overflow:hidden}
 .rvx *{box-sizing:border-box}
+.rvx section{display:flow-root}
 .rvx .wrap{max-width:1360px;margin:0 auto;padding:0 5vw}
 .rvx section{padding:9vw 0}
 .rvx .dark{background:var(--ink);color:var(--cream)}
@@ -235,18 +236,18 @@
 <div class="logo-parts"><div><b>The arch</b><p>Varo's towers, rooms and doorways, and the museum as a place you step into.</p></div><div><b>The spiral</b><p>Alchemy, orbits, and her women embroidering the world into being.</p></div><div><b>The thread</b><p>One line unwinding out of the arch, the mark's signature detail. The star sits on top as a keystone.</p></div></div>
 </div></section><section style="padding-bottom:0"><div class="wrap"><p class="eb">Typography</p><h2>Cormorant <em>&amp;</em> Inter</h2><p>A high-contrast serif for headlines and signatures, a quiet sans for everything people need to read quickly. Georgia and Arial are the email fallbacks.</p></div>
 <div class="full"><style>
-.rvt{position:relative;width:100%;aspect-ratio:16/9;background:#F4EEE3;display:flex;gap:2.2%;padding:4.2%;box-sizing:border-box;overflow:hidden;font-family:Inter,Arial,sans-serif}
+.rvt{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#F4EEE3;display:flex;gap:2.2%;padding:4.2%;box-sizing:border-box;overflow:hidden;font-family:Inter,Arial,sans-serif}
 .rvt-sq{position:relative;flex:0 0 40%;height:100%}
-.rvt-l{position:absolute;inset:0;padding:6%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;opacity:0;animation:rvtf 12s infinite}
-.rvt-l span{font-size:clamp(12px,2.1vw,42px)}
-.rvt-l small{font-size:clamp(9px,1vw,18px);opacity:.8;margin-top:4px;display:block;font-family:Inter,Arial,sans-serif;font-style:normal;letter-spacing:.04em}
-.rvt-l b{font-weight:500;font-size:clamp(40px,11vw,230px);line-height:.9}
+.rvt-l{position:absolute;inset:0;overflow:hidden;padding:5.5%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;opacity:0;animation:rvtf 12s infinite}
+.rvt-l span{display:block;font-size:1.9cqw;line-height:1.15}
+.rvt-l small{font-size:.95cqw;opacity:.8;margin-top:4px;display:block;font-family:Inter,Arial,sans-serif;font-style:normal;letter-spacing:.04em}
+.rvt-l b{font-weight:500;font-size:10.5cqw;line-height:.85;white-space:nowrap}
 .rvt-1{background:#D9A441;color:#1E1B18;font-family:"Cormorant Garamond",Georgia,serif}
 .rvt-2{background:#1F5A5A;color:#F4EEE3;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;animation-delay:4s}
 .rvt-3{background:#A4472E;color:#F4EEE3;animation-delay:8s}
-.rvt-3 b{font-weight:400;font-size:clamp(34px,9.5vw,190px)}
+.rvt-3 b{font-weight:400;font-size:8.6cqw}
 @keyframes rvtf{0%,33.3%{opacity:1}33.4%,100%{opacity:0}}
-.rvt-v{position:relative;flex:1;height:100%}
+.rvt-v{position:relative;flex:1;height:100%;overflow:hidden}
 .rvt-v svg{position:absolute;inset:0;width:100%;height:97%}
 .rvt-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#C9BFB2}.rvt-bar i{position:absolute;left:0;top:0;bottom:0;background:#1E1B18}
 </style>
