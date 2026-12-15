@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Museo Remedios Varo · email template system</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>body{margin:0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
-.clh{background:#1E1B18;font-family:"Noto Serif",Georgia,serif;color:#F4EEE3;padding:0 1.6vw 48px}
-.clh nav{display:flex;justify-content:space-between;padding:20px 0;font-size:clamp(15px,1.25vw,19px)}
+.clh{background:#1E1B18;font-family:"Noto Serif",Georgia,serif;color:#F4EEE3;padding:0 var(--gx) 48px}
+:root{--gx:clamp(20px,5vw,72px)}
+.clh nav{display:flex;justify-content:space-between;gap:12px;padding:20px 0;font-size:clamp(15px,1.25vw,19px)}
 .clh nav a{color:#F4EEE3;text-decoration:none}
 .clh nav a.me{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .clh nav a.on{text-decoration:underline;text-decoration-color:#D9A441;text-decoration-thickness:1.5px;text-underline-offset:5px}
@@ -13,7 +14,7 @@
 .rvx{--ink:#1E1B18;--parch:#F4EEE3;--cream:#CFC4B6;--gold:#D9A441;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--parch);width:100%;overflow:hidden}
 .rvx *{box-sizing:border-box}
 .rvx section{display:flow-root}
-.rvx .wrap{max-width:1360px;margin:0 auto;padding:0 5vw}
+.rvx .wrap{max-width:none;margin:0;padding:0 var(--gx)}
 .rvx section{padding:9vw 0}
 .rvx .dark{background:var(--ink);color:var(--cream)}
 .rvx .eb{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#A4472E;margin:0 0 18px}
@@ -49,7 +50,7 @@
 .rvx .logo-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:3vw}
 .rvx .logo-parts div{border-top:1px solid #46403A;padding-top:18px}
 .rvx .logo-parts b{display:block;color:var(--parch);font:500 24px "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
-.rvx .full{max-width:1360px;margin:4vw auto 0;padding:0 5vw}
+.rvx .full{max-width:none;margin:4vw 0 0;padding:0 var(--gx)}
 /* modes grid */
 .rvx .modes{display:grid;grid-template-columns:110px repeat(3,1fr);gap:2vw 2vw;align-items:start;margin-top:4vw}
 .rvx .modes .h{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6B5F52;align-self:end}
@@ -1023,4 +1024,50 @@ function fit(){document.querySelectorAll(".rvx .rv-m").forEach(function(m){var w
 fit();window.addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);
 var S=document.querySelectorAll(".rvx .rv-m.scroll"),t0=performance.now();
 function loop(n){S.forEach(function(m,i){var mi=m.firstElementChild,k=+m.dataset.k||1,max=Math.max(mi.scrollHeight*k-m.clientHeight,0),T=12000,t=((n-t0+i*1500)%T)/T,u=t<.1?0:t<.75?(t-.1)/.65:t<.85?1:1-(t-.85)/.15;u=u*u*(3-2*u);mi.style.transform="translateY("+(-max*u)+"px) scale("+k+")"});requestAnimationFrame(loop)}
-requestAnimationFrame(loop)})();</script></div></body></html>
+requestAnimationFrame(loop)})();</script></div><style>
+@media(max-width:760px){
+.clh nav{font-size:14px}
+.clh .back{margin-top:44px}
+.rvx section{padding:14vw 0}
+.rvx .hero{padding:10vw 0 14vw}
+.rvx .hero-e{grid-template-columns:repeat(3,1fr);gap:3vw}
+.rvt{aspect-ratio:auto;flex-direction:column;gap:4vw;padding:5vw}
+.rvt-sq{flex:none;height:72vw}
+.rvt-v{flex:none;height:62vw}
+.rvt-l span{font-size:4.6cqw}.rvt-l small{font-size:2.6cqw}.rvt-l b{font-size:24cqw}.rvt-3 b{font-size:20cqw}
+.rvp2{aspect-ratio:auto;padding:6vw 5vw;gap:5vw}
+.rvp2 .top{flex-direction:column;align-items:flex-start;gap:3vw}
+.rvp2 h3{font-size:10cqw}.rvp2 .modes{font-size:2.4cqw}.rvp2 .modes span{padding:1.4cqw 2.6cqw}
+.rvp2 .cols{grid-template-columns:1fr;gap:5vw}
+.rvp2 .pn{font-size:5cqw}.rvp2 .pn i{font-size:2.4cqw}
+.rvp2 .ps{flex-direction:row;height:30vw;gap:1.6cqw}
+.rvp2 .sw{border-radius:3cqw;padding:2.4cqw}
+.rvp2 .r{font-size:2cqw}.rvp2 .nm{font-size:3.6cqw}.rvp2 .hx{font-size:2.3cqw;grid-column:1;grid-row:auto}
+.rvp2 .nts{grid-template-columns:1fr;gap:2vw}.rvp2 .nt{font-size:3cqw;padding:2.6cqw 3.4cqw}
+.rvp2 .toast{font-size:3cqw;padding:1.6cqw 3cqw}
+.rvg{aspect-ratio:auto;flex-direction:column;gap:6vw;padding:8vw 5vw}
+.rvg .rvg-txt{flex:none;width:100%}
+.rvg .rvg-txt h3{font-size:9vw}.rvg .rvg-txt span{font-size:14px}.rvg .rvg-txt b{font-size:12px}
+.rvg .g-w{height:auto;width:100%}.rvg svg{width:100%;height:auto}
+.rvg p{font-size:12px}
+.rvi{aspect-ratio:auto;flex-direction:column;gap:8vw;padding:8vw 5vw}
+.rvi-ph{height:auto;width:72%;border-radius:11cqw;padding:2cqw}
+.rvi-scr{border-radius:9cqw}
+.rvi-hd b{font-size:5cqw}.rvi-hd span{font-size:2.4cqw}
+.rvi-scr li{gap:2cqw;padding:2.6cqw 3cqw}.rvi-scr li i{flex:0 0 6cqw;height:6cqw}
+.rvi-scr li p,.rvi-scr li small{font-size:2.3cqw}.rvi-scr li h4{font-size:2.6cqw}
+.rvi-top{font-size:2.6cqw}
+.rvi .dv-sb{font-size:3cqw}
+.rvi-tx{gap:4cqw}.rvi-tx b{font-size:2.6cqw}.rvi-tx h3{font-size:9cqw}
+.rvi-tx ol li{font-size:3.8cqw;gap:3cqw}.rvi-tx ol li em{font-size:4.4cqw}.rvi-tx p{font-size:3.6cqw;max-width:none}
+.rvx .modes{gap:3vw}
+.rvx .facts{grid-template-columns:1fr 1fr}
+.rvx table{font-size:13px}
+}
+@media(min-width:761px) and (max-width:1100px){
+.rvx .hero .wrap{flex-direction:column;align-items:flex-start}
+.rvx .hero-e{width:100%}
+.rvi{gap:5%}
+}
+
+</style></body></html>
