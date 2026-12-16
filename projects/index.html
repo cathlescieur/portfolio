@@ -147,7 +147,7 @@ const SECTIONS=[
     {t:"Maré", m:"brand identity & email system, concept · identity, packaging, email design and copy", y:"2026", href:"/mare/", img:"img/mare.gif", c:"#F26B3A"},
     {t:"Museo Remedios Varo", m:"email template system, concept · identity, email design and copy", y:"2026", href:"/remedios/", img:"img/remedios-varo.gif", c:"#D9A441"},
     {sub:"print"},
-    {t:"records", m:"vinyl series, concept · sleeve, picture disc and label design", y:"2026", href:"/records/", img:"img/records.gif", c:"#D8393B"},
+    {t:"records", m:"vinyl series, concept · sleeve, picture disc and label design", y:"2026", href:"https://cathlescieur.github.io/portfolio/records/", img:"img/records.gif", c:"#D8393B"},
   ], soon:["posters"]},
 ];
 
@@ -155,7 +155,7 @@ const list=document.getElementById('list');
 for(const s of SECTIONS){
   const rows = (s.rows||[]).map(r=>{
       if(r.sub) return `<div class="sub">${r.sub}</div>`;
-      const tag=r.href?'a':'div', link=r.href?` href="${SITE}${r.href}" target="_top"`:'';
+      const tag=r.href?'a':'div', link=r.href?` href="${r.href.startsWith('http')?r.href:SITE+r.href}" target="_top"`:'';
       return `<${tag} class="row"${link} data-img="${r.img}" style="--c:${r.c}"><span class="t"><span class="dot"></span><span class="tt">${r.t}<i class="mark"></i></span></span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
     + (s.soon||[]).map(x=>`<div class="soon"><span class="dot" style="--c:#ddd"></span><i>${x}</i> · coming soon</div>`).join('');
   list.insertAdjacentHTML('beforeend',`<section id="${s.id}"><h2>${s.name}</h2><div class="rows">${rows}</div></section>`);
