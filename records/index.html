@@ -1,109 +1,139 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>records · cath lescieur</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--gx:clamp(20px,5vw,72px);--bg:#0c0c0c;--tx:#efe9e1;--mut:#8b847c;--red:#D8393B}
+:root{--gx:clamp(20px,5vw,72px);--bg:#0c0c0c;--tx:#efe9e1;--mut:#8b847c;--acc:#D8393B}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-serif}
-.clh{font-family:"Noto Serif",Georgia,serif;padding:0 var(--gx) 40px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+.clh{font-family:"Noto Serif",Georgia,serif;padding:0 var(--gx) 30px}
 .clh nav{display:flex;justify-content:space-between;gap:12px;padding:20px 0;font-size:clamp(15px,1.25vw,19px)}
 .clh nav a{color:var(--tx);text-decoration:none}
 .clh nav a.me{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.clh nav a.on{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:5px}
-.clh .back{display:inline-block;margin:70px 0 22px;color:var(--red);text-decoration:none;font-size:clamp(14px,1.15vw,17px)}
+.clh nav a.on{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.clh .back{display:inline-block;margin:60px 0 22px;color:var(--acc);text-decoration:none;font-size:clamp(14px,1.15vw,17px)}
 .clh h1{margin:0;font:600 clamp(36px,3.8vw,56px)/1.1 "Noto Serif",Georgia,serif}
-.clh p{margin:4px 0 0;font:italic 400 clamp(18px,1.6vw,24px)/1.3 "Noto Serif",Georgia,serif;color:var(--red)}
-.intro{padding:0 var(--gx) 6vw;max-width:760px;color:#cfc8bf;font-size:clamp(15px,1.15vw,18px);line-height:1.65}
+.clh p{margin:4px 0 0;font:italic 400 clamp(18px,1.6vw,24px)/1.3 "Noto Serif",Georgia,serif;color:var(--acc)}
+.intro{padding:0 var(--gx) 4vw;max-width:720px;color:#cfc8bf;font-size:clamp(15px,1.1vw,17px);line-height:1.65}
 .intro b{color:var(--tx);font-weight:500}
-/* record */
-.rec{padding:5vw var(--gx) 9vw;border-top:1px solid #222}
-.rh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:4vw}
-.rh .n{font:500 12px Inter;letter-spacing:.16em;color:var(--mut)}
-.rh h2{margin:6px 0 0;font:italic 400 clamp(34px,4.4vw,72px)/1 "Noto Serif",Georgia,serif}
-.rh h2 small{display:block;font:500 13px Inter;letter-spacing:.16em;font-style:normal;color:var(--red);margin-bottom:12px}
-.rh .meta{font-size:13px;color:var(--mut);letter-spacing:.06em;text-align:right;line-height:1.7}
-.stage{position:relative;width:min(92vw,980px);aspect-ratio:1.6/1;margin:0 auto}
-.stage .disc{position:absolute;top:4%;left:4%;width:58%;aspect-ratio:1;transition:left 1.6s cubic-bezier(.6,0,.2,1)}
-.stage .disc img{width:100%;display:block;animation:spin 9s linear infinite;animation-play-state:paused;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
-.stage .sleeve{position:absolute;top:0;left:0;width:62.5%;aspect-ratio:1;box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
-.stage .sleeve img{width:100%;height:100%;display:block}
-.stage.out .disc{left:40%}
-.stage.out .disc img{animation-play-state:running}
-.stage.out .sleeve{transform:translateX(-3%) rotate(-1.5deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hint{text-align:center;font-size:12px;letter-spacing:.14em;color:var(--mut);margin-top:22px}
-.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:7vw}
-.det h3{margin:0 0 12px;font:500 12px Inter;letter-spacing:.16em;color:var(--red)}
-.det p,.det li{font-size:15px;line-height:1.65;color:#cfc8bf;margin:0}
-.det ol{margin:0;padding:0;list-style:none;counter-reset:t}
-.det li{counter-increment:t;display:flex;gap:12px;border-bottom:1px solid #1f1f1f;padding:8px 0}
-.det li::before{content:counter(t);color:var(--red);width:14px}
-.close{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:7vw}
-.close figure{margin:0;background:#000;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:4px}
-.close figure img{width:86%;display:block}
-.close figure.sp img{animation:spin 14s linear infinite}
-.close figure.lb div{width:240%;flex:none;aspect-ratio:1;background:url(img/pulp-disc.webp) center/contain no-repeat;animation:spin 30s linear infinite}
-.close figcaption{font-size:12px;letter-spacing:.12em;color:var(--mut);margin-top:10px}
-.next{padding:5vw var(--gx);border-top:1px solid #222;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--mut);font:italic 400 clamp(20px,2vw,30px) "Noto Serif",serif}
-.next span{font:500 12px Inter;letter-spacing:.16em;font-style:normal}
-footer{padding:40px var(--gx);display:flex;justify-content:space-between;font:14px "Noto Serif",serif;color:var(--mut);border-top:1px solid #222}
-footer a{color:var(--red);text-decoration:none}
+.lab{font:500 12px Inter;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.crate{padding:2vw var(--gx) 0}
+.crate .lab{margin-bottom:18px;display:flex;justify-content:space-between}
+.row{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;padding:60px 4px 34px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.sl{flex:0 0 clamp(200px,22vw,320px);scroll-snap-align:start;cursor:pointer;position:relative;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.sl .cv{aspect-ratio:1;position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sl .cv>img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 20px 40px rgba(0,0,0,.6);position:relative;z-index:2}
+.sl .pk{position:absolute;top:4%;left:4%;width:92%;aspect-ratio:1;z-index:1;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sl .pk img{width:100%;display:block}
+.sl:hover .cv,.sl.on .cv{transform:translateY(-10px)}
+.sl:hover .pk,.sl.on .pk{transform:translateY(-24%)}
+.sl .ti{margin-top:16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sl .ti b{font:italic 400 clamp(20px,1.7vw,26px)/1.1 "Noto Serif",serif}
+.sl .ti span{font:500 11px Inter;letter-spacing:.14em;color:var(--mut)}
+.sl .ar{font:500 11px Inter;letter-spacing:.14em;color:var(--mut);margin-top:6px;display:block}
+.sl.on .ar{color:var(--c)}
+.sl .bar{height:2px;background:var(--c);margin-top:12px;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.sl.on .bar{transform:none}
+.sl.soon{cursor:default}
+.sl.soon .cv{border:1px dashed #333;display:grid;place-items:center;color:#555;font:italic 400 22px "Noto Serif",serif}
+.player{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6vw;align-items:center;padding:5vw var(--gx) 6vw;border-top:1px solid #1e1e1e;margin-top:10px}
+.deck{position:relative;aspect-ratio:1.18/1;background:linear-gradient(145deg,#1d1c1b,#111);border-radius:18px;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.plat{position:absolute;left:6%;top:7.5%;width:72%;aspect-ratio:1;border-radius:50%;background:#090909;box-shadow:inset 0 0 0 6px #151515,0 0 0 2px #222}
+.plat img{position:absolute;inset:3%;width:94%;height:94%;border-radius:50%;animation:spin 3.2s linear infinite;transition:opacity .45s,transform .45s}
+.plat img.swap{opacity:0;transform:scale(.9)}
+@keyframes spin{to{rotate:360deg}}
+.arm{position:absolute;right:5%;top:8%;width:24%;height:72%;pointer-events:none}
+.arm svg{width:100%;height:100%;overflow:visible}
+.arm g{transform-box:view-box;transform-origin:78px 26px;transition:transform 1s cubic-bezier(.6,0,.2,1);transform:rotate(-20deg)}
+.deck.play .arm g{transform:rotate(4deg)}
+.knob{position:absolute;right:7%;bottom:8%;display:flex;gap:10px}
+.knob i{width:16px;height:16px;border-radius:50%;background:#2a2928;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.knob i.l{background:var(--c);box-shadow:0 0 12px var(--c)}
+.info{min-width:0}
+.info .np{font:500 12px Inter;letter-spacing:.16em;color:var(--c);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.eq i{width:3px;background:var(--c);animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{from{height:3px}to{height:12px}}
+.info h2{margin:0;font:italic 400 clamp(40px,4.6vw,76px)/1 "Noto Serif",serif}
+.info .by{font:500 13px Inter;letter-spacing:.16em;color:var(--mut);margin:12px 0 30px}
+.info p{font-size:15px;line-height:1.7;color:#cfc8bf;margin:0 0 26px;max-width:520px}
+.info ol{list-style:none;padding:0;margin:0 0 26px;counter-reset:t;max-width:420px}
+.info li{counter-increment:t;display:flex;gap:14px;border-bottom:1px solid #1f1f1f;padding:9px 0;font-size:15px}
+.info li::before{content:counter(t,decimal-leading-zero);color:var(--c);font-size:12px;width:20px;padding-top:2px}
+.info .meta{font-size:12px;letter-spacing:.12em;color:var(--mut);line-height:1.8}
+.fade{transition:opacity .4s}.fade.out{opacity:0}
+.zoom{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 var(--gx) 8vw}
+.zoom figure{margin:0;aspect-ratio:1;overflow:hidden;background:#000;display:grid;place-items:center;border-radius:4px;position:relative}
+.zoom figure img{width:100%;height:100%;object-fit:cover;display:block}
+.zoom .lbz{width:250%;flex:none;aspect-ratio:1;background-size:contain;background-position:center;background-repeat:no-repeat;animation:spin 40s linear infinite}
+.zoom figcaption{position:absolute;left:14px;bottom:12px;font:500 11px Inter;letter-spacing:.14em;color:#ddd;background:rgba(0,0,0,.5);padding:6px 9px;border-radius:4px}
+.wall{padding:7vw var(--gx) 10vw;background:#e9e3d9;color:#141414;position:relative;overflow:hidden}
+.wall::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 2px,transparent 2px 7px);pointer-events:none}
+.wall .lab{color:#6b645c}
+.wall h2{margin:10px 0 8px;font:italic 400 clamp(36px,4vw,64px)/1 "Noto Serif",serif}
+.wall>p{max-width:560px;color:#4a443e;line-height:1.65;margin:0 0 6vw}
+.pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;max-width:1100px;margin:0 auto;position:relative}
+.pin{margin:0;position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pin:nth-child(1){transform:rotate(-2.2deg)}.pin:nth-child(2){transform:rotate(1.8deg) translateY(50px)}
+.pin:hover{transform:rotate(0) scale(1.03);z-index:3}
+.pin img{width:100%;display:block;box-shadow:0 30px 50px rgba(40,30,20,.35)}
+.pin::before,.pin::after{content:"";position:absolute;top:-14px;width:90px;height:30px;background:rgba(240,235,220,.72);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
+.pin::before{left:12%;transform:rotate(-6deg)}.pin::after{right:12%;transform:rotate(5deg)}
+.pin figcaption{margin-top:18px;font:italic 400 18px "Noto Serif",serif}
+.pin figcaption span{display:block;font:500 11px Inter;letter-spacing:.14em;color:#6b645c;font-style:normal;margin-top:4px}
+footer{padding:40px var(--gx);display:flex;justify-content:space-between;font:14px "Noto Serif",serif;color:var(--mut)}
+footer a{color:var(--acc);text-decoration:none}
 @media(max-width:760px){
- .stage{aspect-ratio:1/1.35;width:100%}
- .stage .sleeve{width:100%}
- .stage .disc{width:92%;top:4%;left:4%}
- .stage.out .disc{left:4%;top:34%}
- .stage .disc{transition:top 1.6s cubic-bezier(.6,0,.2,1)}
- .stage.out .sleeve{transform:none}
- .det{grid-template-columns:1fr;gap:34px}
- .close{grid-template-columns:1fr}
- .rh .meta{text-align:left}
+ .sl{flex-basis:62vw}
+ .player{grid-template-columns:1fr;gap:40px}
+ .pins{grid-template-columns:1fr;gap:60px}
+ .pin:nth-child(2){transform:rotate(1.8deg)}
 }
-.pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center;margin-top:8vw}
-.pos figure{margin:0;box-shadow:0 40px 80px rgba(0,0,0,.6);overflow:hidden}
-.pos img{width:100%;display:block;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.pos figure:hover img{transform:scale(1.03)}
-.pos h3{margin:0 0 12px;font:500 12px Inter;letter-spacing:.16em;color:var(--red)}
-.pos .q{font:italic 400 clamp(28px,3.2vw,50px)/1.1 "Noto Serif",serif;margin:0 0 20px}
-.pos p{font-size:15px;line-height:1.65;color:#cfc8bf;margin:0;max-width:440px}
-@media(max-width:760px){.pos{grid-template-columns:1fr}}
 </style></head><body>
 <header class="clh"><nav><a class="me" href="https://lescieur.xyz/" target="_top">cath lescieur</a><a class="on" href="https://lescieur.xyz/projects/" target="_top">projects</a><a href="https://lescieur.xyz/about/" target="_top">about</a><a href="https://lescieur.xyz/contact/" target="_top">contact</a></nav>
 <a class="back" href="https://lescieur.xyz/projects/" target="_top">← projects</a><h1>records</h1><p>Vinyl series</p></header>
-<div class="intro"><b>An ongoing series of vinyl redesigns</b>: concept sleeves and picture discs for records I love, treating each one as a small object to hold. Sleeve, disc and label are designed together, so the record keeps telling the story when it leaves its sleeve.</div>
+<div class="intro">An ongoing series of vinyl redesigns: concept sleeves and 7" picture discs for records I love. One rule runs through the series: <b>a warm sleeve, a cold disc</b>. The record changes mood when it leaves its sleeve.</div>
 
-<section class="rec">
- <div class="rh"><div><div class="n">01</div><h2><small>PULP</small>This Is Hardcore</h2></div><div class="meta">CONCEPT · 7" PICTURE DISC<br>SLEEVE, DISC &amp; LABEL DESIGN<br>2026</div></div>
- <div class="stage" id="st1"><div class="disc"><img src="img/pulp-disc.webp" alt="This Is Hardcore picture disc"></div><div class="sleeve"><img src="img/pulp-sleeve.jpg" alt="This Is Hardcore sleeve with label"></div></div>
- <div class="hint">TAP OR HOVER TO PLAY</div>
- <div class="det">
-  <div><h3>THE IDEA</h3><p>The sleeve takes the album's showgirl glamour and pushes it warm and grainy, like a worn print. The disc turns cold: teal and black feathers, the after-party colours. The die-cut sleeve shows the label before you pull the record out.</p></div>
-  <div><h3>SIDE A</h3><ol><li>The Fear</li><li>Dishes</li><li>Party Hard</li><li>Help the Aged</li><li>This Is Hardcore</li></ol></div>
-  <div><h3>DETAILS</h3><p>7" picture disc in a die-cut sleeve. Black label with the Pulp mark, title in red, track list and catalogue number set small, legal copy running around the edge.</p></div>
- </div>
- <div class="close"><div><figure class="sp"><img src="img/pulp-disc.webp" alt=""></figure><figcaption>PICTURE DISC</figcaption></div><div><figure class="lb"><div></div></figure><figcaption>LABEL DETAIL</figcaption></div></div>
- <div class="pos"><div><h3>POSTER</h3><div class="q">What do you do for an encore?</div><p>A release poster for the record: the glossy red lips cropped into a clean frame, then blown up into halftone beneath it. The question sits on a torn red line, and the Pulp mark closes it at the bottom.</p></div><figure><img src="img/pulp-poster.jpg" alt="What do you do for an encore? poster"></figure></div>
+<section class="crate">
+ <div class="lab"><span>The crate · pick a record</span><span id="cnt"></span></div>
+ <div class="row" id="row"></div>
 </section>
 
-<section class="rec">
- <div class="rh"><div><div class="n">02</div><h2><small>PORTISHEAD</small>Dummy</h2></div><div class="meta">CONCEPT · 7" PICTURE DISC<br>SLEEVE, DISC &amp; LABEL DESIGN<br>2026</div></div>
- <div class="stage" id="st2"><div class="disc"><img src="img/dummy-disc.webp" alt="Dummy picture disc"></div><div class="sleeve"><img src="img/dummy-sleeve.jpg" alt="Dummy sleeve with label"></div></div>
- <div class="hint">TAP OR HOVER TO PLAY</div>
- <div class="det">
-  <div><h3>THE IDEA</h3><p>A torch singer caught mid-song: no face, only the rhinestones, the sequined dress and an old chrome microphone. The sleeve is warm and printed in halftone; the disc turns cold and blue, from the stage to after hours. Same rule as record 01: warm sleeve, cold disc.</p></div>
-  <div><h3>SIDE A</h3><ol><li>Mysterons</li><li>Sour Times</li><li>Strangers</li><li>It Could Be Sweet</li></ol></div>
-  <div><h3>DETAILS</h3><p>7" picture disc in a die-cut sleeve. Black label set in Anton with a dusty-rose title pulled from the sleeve, a target mark, and the label copy running around the edge.</p></div>
- </div>
- <div class="close"><div><figure class="sp"><img src="img/dummy-disc.webp" alt=""></figure><figcaption>PICTURE DISC</figcaption></div><div><figure class="lb"><div style="background-image:url(img/dummy-disc.webp)"></div></figure><figcaption>LABEL DETAIL</figcaption></div></div>
+<section class="player">
+ <div class="deck play" id="deck"><div class="plat"><img id="pd" src="" alt=""></div>
+  <div class="arm"><svg viewBox="0 0 100 260"><g><circle cx="78" cy="26" r="16" fill="#2b2a29" stroke="#3a3938" stroke-width="2"/><circle cx="78" cy="26" r="6" fill="#555"/><path d="M78 26 L70 200 L52 232" fill="none" stroke="#bdb8b2" stroke-width="5" stroke-linecap="round"/><rect x="40" y="226" width="22" height="16" rx="3" fill="#2b2a29" transform="rotate(25 51 234)"/></g></svg></div>
+  <div class="knob"><i></i><i></i><i class="l"></i></div></div>
+ <div class="info fade" id="info"></div>
 </section>
+<div class="zoom"><figure><img id="zs" src="" alt=""><figcaption>SLEEVE</figcaption></figure><figure><div class="lbz" id="zl"></div><figcaption>LABEL DETAIL</figcaption></figure></div>
 
-<div class="next"><span>03</span>more records coming soon</div>
+<section class="wall">
+ <div class="lab">Posters</div><h2>On the wall</h2>
+ <p>Release posters for the Pulp record, printed grainy and cropped close like the sleeves: one line of type each, no faces.</p>
+ <div class="pins">
+  <figure class="pin"><img src="img/pulp-poster.jpg" alt="What do you do for an encore? poster"><figcaption>What do you do for an encore?<span>PULP · POSTER SERIES</span></figcaption></figure>
+  <figure class="pin"><img src="img/pulp-poster-party.jpg" alt="When the party is over poster"><figcaption>When the party is over<span>PULP · POSTER SERIES</span></figcaption></figure>
+ </div>
+</section>
 <footer><span>cath lescieur</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
 <script>
-document.querySelectorAll('.stage').forEach(st=>{
- const tog=()=>st.classList.toggle('out');
- st.addEventListener('click',tog);
- st.addEventListener('mouseenter',()=>st.classList.add('out'));
- new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>st.classList.add('out'),600)}),{threshold:.5}).observe(st);
-});
+const R=[
+ {n:"01",artist:"Pulp",title:"This Is Hardcore",year:"1998",c:"#D8393B",sleeve:"img/pulp-sleeve.jpg",disc:"img/pulp-disc.webp",
+  idea:"The album's showgirl glamour, pushed warm and grainy like a worn print. The disc turns cold: teal and black feathers, the after-party colours. The die-cut sleeve shows the label before you pull the record out.",
+  tracks:["The Fear","Dishes","Party Hard","Help the Aged","This Is Hardcore"],meta:"7\" PICTURE DISC · DIE-CUT SLEEVE<br>BLACK LABEL, RED TITLE, PULP MARK"},
+ {n:"02",artist:"Portishead",title:"Dummy",year:"1994",c:"#C99A92",sleeve:"img/dummy-sleeve.jpg",disc:"img/dummy-disc.webp",
+  idea:"A torch singer caught mid-song: no face, only rhinestones, a sequined dress and an old chrome microphone, printed in halftone. The disc turns cold and blue, from the stage to after hours.",
+  tracks:["Mysterons","Sour Times","Strangers","It Could Be Sweet"],meta:"7\" PICTURE DISC · DIE-CUT SLEEVE<br>ANTON TITLE IN DUSTY ROSE, TARGET MARK"}
+];
+const row=document.getElementById('row');
+row.innerHTML=R.map((r,i)=>`<button class="sl" data-i="${i}" style="--c:${r.c}"><div class="cv"><div class="pk"><img src="${r.disc}" alt=""></div><img src="${r.sleeve}" alt="${r.artist}, ${r.title}"></div><div class="ti"><b>${r.title}</b><span>${r.n}</span></div><span class="ar">${r.artist.toUpperCase()} · ${r.year}</span><div class="bar"></div></button>`).join('')+`<div class="sl soon"><div class="cv">03 · soon</div></div>`;
+document.getElementById('cnt').textContent=String(R.length).padStart(2,'0')+' RECORDS';
+const pd=document.getElementById('pd'),info=document.getElementById('info'),deck=document.getElementById('deck'),zs=document.getElementById('zs'),zl=document.getElementById('zl');
+function play(i,first){const r=R[i];document.documentElement.style.setProperty('--c',r.c);
+ document.querySelectorAll('.sl[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ deck.classList.remove('play');pd.classList.add('swap');info.classList.add('out');
+ setTimeout(()=>{pd.src=r.disc;zs.src=r.sleeve;zl.style.backgroundImage=`url(${r.disc})`;
+  info.innerHTML=`<div class="np"><span class="eq"><i></i><i></i><i></i></span>NOW PLAYING · ${r.n}</div><h2>${r.title}</h2><div class="by">${r.artist.toUpperCase()} · ${r.year} · CONCEPT REDESIGN</div><p>${r.idea}</p><ol>${r.tracks.map(t=>`<li>${t}</li>`).join('')}</ol><div class="meta">${r.meta}</div>`;
+  pd.classList.remove('swap');info.classList.remove('out');setTimeout(()=>deck.classList.add('play'),200)},first?0:420);}
+row.addEventListener('click',e=>{const b=e.target.closest('.sl[data-i]');if(b){play(+b.dataset.i);if(innerWidth<760)deck.scrollIntoView({behavior:'smooth',block:'center'})}});
+play(0,true);
 </script>
 </body></html>
