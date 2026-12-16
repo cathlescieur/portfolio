@@ -110,6 +110,52 @@ footer.ft a{color:var(--cit);text-decoration:none}
  @keyframes lscr{0%,10%{top:0}90%,100%{top:calc(100cqh - 100cqw * 3.416)}}
  .phone{width:70vw}
 }
+
+/* inverted */
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:40px}
+.inv .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inv .scr{aspect-ratio:600/1100}
+.inv .scr.dk img{filter:invert(1) hue-rotate(180deg)}
+.inv .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:12px;color:#bdb3a8}
+.tg{display:inline-flex;background:#2a2a2a;border-radius:99px;padding:4px;margin-bottom:10px}
+.tg b{padding:8px 16px;border-radius:99px;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.tg b.on{background:var(--cit);color:var(--ink)}
+/* phone inbox */
+.ibx{display:flex;gap:5vw;align-items:center;flex-wrap:wrap;margin-top:40px}
+.ibx .phone{flex:none}
+.ibx .in{background:#fff;font-family:-apple-system,"DM Sans",sans-serif;color:#111;padding:54px 14px 0}
+.ibx h4{margin:4px 0 10px;font-size:26px}
+.ibx .sr{background:#eee;border-radius:10px;padding:7px 10px;font-size:12px;color:#888;margin-bottom:10px}
+.ibx .ml{display:grid;grid-template-columns:34px 1fr;gap:9px;padding:9px 0;border-bottom:1px solid #eee;font-size:11px;line-height:1.35;opacity:0;transform:translateY(12px);transition:.5s}
+.ibx.in .ml{opacity:1;transform:none}
+.ibx .ml i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 12px Anton,sans-serif;color:#FFF8EE;font-style:normal}
+.ibx .ml b{display:flex;justify-content:space-between;font-size:12px}
+.ibx .ml b small{font-weight:400;color:#999}
+.ibx .ml span{color:#777}
+.ibx .ml.un b::before{content:"";width:7px;height:7px;border-radius:50%;background:#2f7bf6;position:absolute;margin:4px 0 0 -13px}
+/* mobile crops */
+.mob{display:flex;gap:3vw;overflow-x:auto;margin-top:40px;padding-bottom:10px}
+.mob .card{flex:0 0 min(300px,70vw)}
+.mob .crop{aspect-ratio:375/520;overflow:hidden;border-radius:16px;background:#fff;position:relative}
+.mob .crop img{width:100%;position:absolute;left:0}
+.mob .k{margin-top:12px}
+/* reactivation */
+.rx{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;margin-top:40px}
+.re{background:var(--cre);border-radius:10px;overflow:hidden;font-family:"DM Sans",sans-serif;color:var(--ink);box-shadow:0 20px 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.re .h{padding:10px 12px;display:flex;justify-content:space-between;border-bottom:1.5px solid var(--ink);font:400 18px Anton,sans-serif}
+.re .h small{font:700 8px "DM Sans";letter-spacing:.1em;align-self:center}
+.re .hero{padding:20px 14px;min-height:0;display:block}
+.re .hero div{font:400 clamp(26px,3vw,44px)/.9 Anton,sans-serif;text-transform:uppercase}
+.re .hero p{font-size:11px;line-height:1.45;margin:10px 0 12px}
+.re .bt{display:inline-block;background:var(--ink);color:var(--cre);font-size:9px;font-weight:700;letter-spacing:.06em;padding:8px 14px;border-radius:99px}
+.re .bd{padding:14px;font-size:10px;line-height:1.45;flex:1}
+.re .bd .row{display:flex;gap:6px;margin-top:8px}
+.re .bd .row i{flex:1;aspect-ratio:1;border-radius:8px}
+.re .ft2{background:var(--ink);color:var(--cre);font:400 14px Anton,sans-serif;padding:10px 14px}
+.re svg{display:block;width:100%;height:16px}
+.rxl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;margin-top:14px;font-size:12px;line-height:1.5;color:#bdb3a8}
+.rxl b{display:block;color:var(--cit);letter-spacing:.1em;font-size:11px}
+@media(max-width:760px){.inv,.rx,.rxl{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <header class="clh"><nav><a class="me" href="https://lescieur.xyz/" target="_top">cath lescieur</a><a class="on" href="https://lescieur.xyz/projects/" target="_top">projects</a><a href="https://lescieur.xyz/about/" target="_top">about</a><a href="https://lescieur.xyz/contact/" target="_top">contact</a></nav>
@@ -219,8 +265,57 @@ footer.ft a{color:var(--cit);text-decoration:none}
  </div>
 </section>
 
+
+<section class="dark">
+ <div class="eb">Inbox</div>
+ <h2>How it lands</h2>
+ <div class="ibx" id="ibx">
+  <div class="phone"><div class="in">
+   <div style="font-size:12px;color:#2f7bf6">‹ Mailboxes</div><h4>Inbox</h4><div class="sr">Search</div>
+   <div class="ml un"><i style="background:#F26B3A">M</i><div><b>Maré<small>9:41</small></b>Novidade: Óleo Leve<br><span>The oil that tames 90% humidity.</span></div></div>
+   <div class="ml un" style="transition-delay:.15s"><i style="background:#1F6B4B">M</i><div><b>Maré<small>Yesterday</small></b>Your curls are still waiting<br><span>We saved your bag. Finish checkout.</span></div></div>
+   <div class="ml" style="transition-delay:.3s"><i style="background:#5B1E4F">M</i><div><b>Maré<small>Mon</small></b>Olá! Your 15% is inside<br><span>Welcome to Maré. Your code: OLA15.</span></div></div>
+   <div class="ml" style="transition-delay:.45s"><i style="background:#888">S</i><div><b>Studio<small>Sun</small></b>Friday plans<br><span>See you at 7.</span></div></div>
+   <div class="ml" style="transition-delay:.6s"><i style="background:#bbb">N</i><div><b>Newsletter<small>Sat</small></b>This week<br><span>Five things to read.</span></div></div>
+  </div></div>
+  <div style="flex:1 1 300px"><p>Each email leads with a short, warm subject line and a preheader that finishes the thought, so the message is clear before it's even opened.</p>
+  <div class="spec"><div><b>Subject</b>Under 40 characters</div><div><b>Preheader</b>One line, adds new info</div><div><b>Sender</b>Always "Maré"</div></div></div>
+ </div>
+</section>
+
+<section class="dark" style="padding-top:0">
+ <div class="eb">Dark mode</div>
+ <h2>Light and inverted</h2>
+ <p>When an email app forces dark mode, the colors flip. Each email was checked inverted so the type and buttons stay readable.</p>
+ <div class="inv">
+  <div><div class="pair"><div class="scr"><img src="img/welcome.jpg" alt=""></div><div class="scr dk"><img src="img/welcome.jpg" alt=""></div></div><div class="lab"><span>WELCOME · LIGHT</span><span>INVERTED</span></div></div>
+  <div><div class="pair"><div class="scr"><img src="img/launch.jpg" alt=""></div><div class="scr dk"><img src="img/launch.jpg" alt=""></div></div><div class="lab"><span>LAUNCH · LIGHT</span><span>INVERTED</span></div></div>
+  <div><div class="pair"><div class="scr"><img src="img/cart.jpg" alt=""></div><div class="scr dk"><img src="img/cart.jpg" alt=""></div></div><div class="lab"><span>CART · LIGHT</span><span>INVERTED</span></div></div>
+ </div>
+</section>
+
+<section class="sand">
+ <div class="eb">Mobile</div>
+ <h2>Built for 375 px</h2>
+ <p>On phones the layout stacks to one column, headlines scale down and buttons go full width for thumbs.</p>
+ <div class="mob">
+  <div class="card"><div class="crop"><img src="img/welcome.jpg" style="top:-4%"></div><div class="k">Welcome · hero</div></div>
+  <div class="card"><div class="crop"><img src="img/welcome.jpg" style="top:-40%"></div><div class="k">Welcome · 3 steps</div></div>
+  <div class="card"><div class="crop"><img src="img/launch.jpg" style="top:-4%"></div><div class="k">Launch · hero</div></div>
+  <div class="card"><div class="crop"><img src="img/launch.jpg" style="top:-46%"></div><div class="k">Launch · ingredients</div></div>
+  <div class="card"><div class="crop"><img src="img/cart.jpg" style="top:-26%"></div><div class="k">Cart · saved bag</div></div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="eb">Reactivation series</div>
+ <h2>Four emails to win them back</h2>
+ <p>For customers who haven't opened or ordered in 90 days: a warm hello, a gift, what's new, and a last call.</p>
+ <div class="rx"><div class="re"><div class="h">MARÉ<small>SHOP · QUIZ</small></div><div class="hero" style="background:#5B1E4F;color:#FFF8EE"><small style="font-size:9px;font-weight:700;letter-spacing:.14em">SAUDADE</small><div>WE MISS<br>YOUR<br>CURLS</div><p>It's been a while. Your curls deserve a wash day.</p><span class="bt" style="background:#F6C343;color:#141414">COME BACK</span></div><svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M0 8 Q 5 2 10 8 T 20 8 Q 25 2 30 8 T 40 8 Q 45 2 50 8 T 60 8 Q 65 2 70 8 T 80 8 Q 85 2 90 8 T 100 8 Q 105 2 110 8 T 120 8 Q 125 2 130 8 T 140 8 Q 145 2 150 8 T 160 8 Q 165 2 170 8 T 180 8 Q 185 2 190 8 T 200 8 Q 205 2 210 8 T 220 8 Q 225 2 230 8 T 240 8 Q 245 2 250 8 T 260 8 Q 265 2 270 8 T 280 8 Q 285 2 290 8 T 300 8" fill="none" stroke="#141414" stroke-width="3"/></svg><div class="bd"><b>Your last order</b><div class="row"><i style="background:#F6C343"></i><i style="background:#F26B3A"></i></div></div><div class="ft2">MARÉ</div></div><div class="re"><div class="h">MARÉ<small>SHOP · QUIZ</small></div><div class="hero" style="background:#F6C343;color:#141414"><small style="font-size:9px;font-weight:700;letter-spacing:.14em">A LITTLE GIFT</small><div>15% BACK<br>ON US</div><p>Use code VOLTA15 on anything, this week only.</p><span class="bt" style="background:#141414;color:#FFF8EE">SHOP NOW</span></div><svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M0 8 Q 5 2 10 8 T 20 8 Q 25 2 30 8 T 40 8 Q 45 2 50 8 T 60 8 Q 65 2 70 8 T 80 8 Q 85 2 90 8 T 100 8 Q 105 2 110 8 T 120 8 Q 125 2 130 8 T 140 8 Q 145 2 150 8 T 160 8 Q 165 2 170 8 T 180 8 Q 185 2 190 8 T 200 8 Q 205 2 210 8 T 220 8 Q 225 2 230 8 T 240 8 Q 245 2 250 8 T 260 8 Q 265 2 270 8 T 280 8 Q 285 2 290 8 T 300 8" fill="none" stroke="#141414" stroke-width="3"/></svg><div class="bd"><b>Code</b><div style="font:400 26px Anton,sans-serif;margin-top:4px">VOLTA15</div></div><div class="ft2">MARÉ</div></div><div class="re"><div class="h">MARÉ<small>SHOP · QUIZ</small></div><div class="hero" style="background:#F26B3A;color:#141414"><small style="font-size:9px;font-weight:700;letter-spacing:.14em">WHAT YOU MISSED</small><div>NEW:<br>ÓLEO<br>LEVE</div><p>A featherweight oil for 90% humidity days.</p><span class="bt" style="background:#141414;color:#FFF8EE">SEE WHAT'S NEW</span></div><svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M0 8 Q 5 2 10 8 T 20 8 Q 25 2 30 8 T 40 8 Q 45 2 50 8 T 60 8 Q 65 2 70 8 T 80 8 Q 85 2 90 8 T 100 8 Q 105 2 110 8 T 120 8 Q 125 2 130 8 T 140 8 Q 145 2 150 8 T 160 8 Q 165 2 170 8 T 180 8 Q 185 2 190 8 T 200 8 Q 205 2 210 8 T 220 8 Q 225 2 230 8 T 240 8 Q 245 2 250 8 T 260 8 Q 265 2 270 8 T 280 8 Q 285 2 290 8 T 300 8" fill="none" stroke="#141414" stroke-width="3"/></svg><div class="bd"><b>Also new</b><div class="row"><i style="background:#F3E2CC"></i><i style="background:#EFE3EC"></i><i style="background:#F7A27F"></i></div></div><div class="ft2">MARÉ</div></div><div class="re"><div class="h">MARÉ<small>SHOP · QUIZ</small></div><div class="hero" style="background:#1F6B4B;color:#FFF8EE"><small style="font-size:9px;font-weight:700;letter-spacing:.14em">LAST CALL</small><div>STAY<br>OR<br>GO?</div><p>Still want curl tips and early drops? Tell us.</p><span class="bt" style="background:#F6C343;color:#141414">KEEP ME IN</span></div><svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M0 8 Q 5 2 10 8 T 20 8 Q 25 2 30 8 T 40 8 Q 45 2 50 8 T 60 8 Q 65 2 70 8 T 80 8 Q 85 2 90 8 T 100 8 Q 105 2 110 8 T 120 8 Q 125 2 130 8 T 140 8 Q 145 2 150 8 T 160 8 Q 165 2 170 8 T 180 8 Q 185 2 190 8 T 200 8 Q 205 2 210 8 T 220 8 Q 225 2 230 8 T 240 8 Q 245 2 250 8 T 260 8 Q 265 2 270 8 T 280 8 Q 285 2 290 8 T 300 8" fill="none" stroke="#141414" stroke-width="3"/></svg><div class="bd"><b>Or</b><br>Not for you anymore? <u>Unsubscribe</u> in one click.</div><div class="ft2">MARÉ</div></div></div>
+ <div class="rxl"><div><b>DAY 0</b>We miss your curls</div><div><b>DAY 4</b>15% back on us</div><div><b>DAY 9</b>What you missed</div><div><b>DAY 14</b>Stay or go?</div></div>
+</section>
 </div>
-<footer class="ft"><span>cath lescieur</span><span>los angeles</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
+<footer class="ft"><span>cath lescieur</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
 <script>
 // waves
 function wave(y,a,n){let d=`M0 ${y}`;const w=1200/n;for(let i=0;i<n;i++){const x=i*w;d+=` Q ${x+w/4} ${y-a} ${x+w/2} ${y} T ${x+w} ${y}`}return d}
@@ -235,7 +330,7 @@ setInterval(()=>{sws.forEach(s=>s.classList.remove('hot'));sws[h%6].classList.ad
 sws.forEach(s=>s.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(s.dataset.hex);s.classList.add('cp');setTimeout(()=>s.classList.remove('cp'),1200)});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
-['pal','gr'].forEach(id=>io.observe(document.getElementById(id)));
-setTimeout(()=>{pal.classList.add('in');document.getElementById('gr').classList.add('in')},2500);
+io.observe(document.getElementById('ibx'));['pal','gr'].forEach(id=>io.observe(document.getElementById(id)));
+setTimeout(()=>{pal.classList.add('in');document.getElementById('ibx').classList.add('in');document.getElementById('gr').classList.add('in')},2500);
 </script>
 </body></html>
