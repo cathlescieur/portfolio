@@ -71,9 +71,10 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-
 .wall .lab{color:#6b645c}
 .wall h2{margin:10px 0 8px;font:italic 400 clamp(36px,4vw,64px)/1 "Noto Serif",serif}
 .wall>p{max-width:560px;color:#4a443e;line-height:1.65;margin:0 0 6vw}
-.pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;max-width:1100px;margin:0 auto;position:relative}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;max-width:1300px;margin:0 auto;position:relative}
 .pin{margin:0;position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .pin:nth-child(1){transform:rotate(-2.2deg)}.pin:nth-child(2){transform:rotate(1.8deg) translateY(50px)}
+.pin:nth-child(3){transform:rotate(-1.4deg) translateY(16px)}
 .pin:hover{transform:rotate(0) scale(1.03);z-index:3}
 .pin img{width:100%;display:block;box-shadow:0 30px 50px rgba(40,30,20,.35)}
 .pin::before,.pin::after{content:"";position:absolute;top:-14px;width:90px;height:30px;background:rgba(240,235,220,.72);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
@@ -108,10 +109,11 @@ footer a{color:var(--acc);text-decoration:none}
 
 <section class="wall">
  <div class="lab">Posters</div><h2>On the wall</h2>
- <p>Release posters for the Pulp record, printed grainy and cropped close like the sleeves: one line of type each, no faces.</p>
+ <p>Release posters for the records in the series, printed grainy and cropped close like the sleeves.</p>
  <div class="pins">
   <figure class="pin"><img src="img/pulp-poster.jpg" alt="What do you do for an encore? poster"><figcaption>What do you do for an encore?<span>PULP · POSTER SERIES</span></figcaption></figure>
   <figure class="pin"><img src="img/pulp-poster-party.jpg" alt="When the party is over poster"><figcaption>When the party is over<span>PULP · POSTER SERIES</span></figcaption></figure>
+  <figure class="pin"><img src="img/dummy-poster.jpg" alt="Portishead Dummy poster"><figcaption>Dummy<span>PORTISHEAD · POSTER</span></figcaption></figure>
  </div>
 </section>
 <footer><span>cath lescieur</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
