@@ -117,10 +117,10 @@ footer a{color:var(--acc);text-decoration:none}
 <footer><span>cath lescieur</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
 <script>
 const R=[
- {n:"01",artist:"Pulp",title:"This Is Hardcore",year:"1998",c:"#D8393B",sleeve:"img/pulp-sleeve.jpg",spotify:"",disc:"img/pulp-disc.webp",
+ {n:"01",artist:"Pulp",title:"This Is Hardcore",year:"1998",c:"#D8393B",sleeve:"img/pulp-sleeve.jpg",spotify:"https://open.spotify.com/track/1cpnpMvnvmdy3hzYgd5oo9",disc:"img/pulp-disc.webp",
   idea:"The album's showgirl glamour, pushed warm and grainy like a worn print. The disc turns cold: teal and black feathers, the after-party colours. The die-cut sleeve shows the label before you pull the record out.",
   tracks:["The Fear","Dishes","Party Hard","Help the Aged","This Is Hardcore"],meta:"7\" PICTURE DISC · DIE-CUT SLEEVE<br>BLACK LABEL, RED TITLE, PULP MARK"},
- {n:"02",artist:"Portishead",title:"Dummy",year:"1994",c:"#C99A92",sleeve:"img/dummy-sleeve.jpg",spotify:"",disc:"img/dummy-disc.webp",
+ {n:"02",artist:"Portishead",title:"Dummy",year:"1994",c:"#C99A92",sleeve:"img/dummy-sleeve.jpg",spotify:"https://open.spotify.com/track/1so0qYkfkiZNNcvJN02qdo",disc:"img/dummy-disc.webp",
   idea:"A torch singer caught mid-song: no face, only rhinestones, a sequined dress and an old chrome microphone, printed in halftone. The disc turns cold and blue, from the stage to after hours.",
   tracks:["Mysterons","Sour Times","Strangers","It Could Be Sweet"],meta:"7\" PICTURE DISC · DIE-CUT SLEEVE<br>ANTON TITLE IN DUSTY ROSE, TARGET MARK"}
 ];
@@ -128,7 +128,7 @@ const row=document.getElementById('row');
 row.innerHTML=R.map((r,i)=>`<button class="sl" data-i="${i}" style="--c:${r.c}"><div class="cv"><div class="pk"><img src="${r.disc}" alt=""></div><img src="${r.sleeve}" alt="${r.artist}, ${r.title}"></div><div class="ti"><b>${r.title}</b><span>${r.n}</span></div><span class="ar">${r.artist.toUpperCase()} · ${r.year}</span><div class="bar"></div></button>`).join('')+`<div class="sl soon"><div class="cv">03 · soon</div></div>`;
 document.getElementById('cnt').textContent=String(R.length).padStart(2,'0')+' RECORDS';
 const pd=document.getElementById('pd'),info=document.getElementById('info'),deck=document.getElementById('deck'),zs=document.getElementById('zs'),zl=document.getElementById('zl');
-function sp(u){const m=(u||'').match(/album\/([A-Za-z0-9]+)/);return m?`<iframe class="spf" src="https://open.spotify.com/embed/album/${m[1]}?theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:''}
+function sp(u){const m=(u||'').match(/(album|track)\/([A-Za-z0-9]+)/);return m?`<iframe class="spf" src="https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:''}
 function play(i,first){const r=R[i];document.documentElement.style.setProperty('--c',r.c);
  document.querySelectorAll('.sl[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  deck.classList.remove('play');pd.classList.add('swap');info.classList.add('out');
