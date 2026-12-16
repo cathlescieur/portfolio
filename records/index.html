@@ -58,6 +58,14 @@ footer a{color:var(--red);text-decoration:none}
  .close{grid-template-columns:1fr}
  .rh .meta{text-align:left}
 }
+.pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center;margin-top:8vw}
+.pos figure{margin:0;box-shadow:0 40px 80px rgba(0,0,0,.6);overflow:hidden}
+.pos img{width:100%;display:block;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.pos figure:hover img{transform:scale(1.03)}
+.pos h3{margin:0 0 12px;font:500 12px Inter;letter-spacing:.16em;color:var(--red)}
+.pos .q{font:italic 400 clamp(28px,3.2vw,50px)/1.1 "Noto Serif",serif;margin:0 0 20px}
+.pos p{font-size:15px;line-height:1.65;color:#cfc8bf;margin:0;max-width:440px}
+@media(max-width:760px){.pos{grid-template-columns:1fr}}
 </style></head><body>
 <header class="clh"><nav><a class="me" href="https://lescieur.xyz/" target="_top">cath lescieur</a><a class="on" href="https://lescieur.xyz/projects/" target="_top">projects</a><a href="https://lescieur.xyz/about/" target="_top">about</a><a href="https://lescieur.xyz/contact/" target="_top">contact</a></nav>
 <a class="back" href="https://lescieur.xyz/projects/" target="_top">← projects</a><h1>records</h1><p>Vinyl series</p></header>
@@ -73,6 +81,7 @@ footer a{color:var(--red);text-decoration:none}
   <div><h3>DETAILS</h3><p>7" picture disc in a die-cut sleeve. Black label with the Pulp mark, title in red, track list and catalogue number set small, legal copy running around the edge.</p></div>
  </div>
  <div class="close"><div><figure class="sp"><img src="img/pulp-disc.webp" alt=""></figure><figcaption>PICTURE DISC</figcaption></div><div><figure class="lb"><div></div></figure><figcaption>LABEL DETAIL</figcaption></div></div>
+ <div class="pos"><div><h3>POSTER</h3><div class="q">What do you do for an encore?</div><p>A release poster for the record: the glossy red lips cropped into a clean frame, then blown up into halftone beneath it. The question sits on a torn red line, and the Pulp mark closes it at the bottom.</p></div><figure><img src="img/pulp-poster.jpg" alt="What do you do for an encore? poster"></figure></div>
 </section>
 
 <div class="next"><span>02</span>more records coming soon</div>
