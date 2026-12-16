@@ -196,6 +196,7 @@
   .face{position:absolute;inset:0;backface-visibility:hidden;background:#f7f5f0 center/cover no-repeat}
   .leaf.vis .face{box-shadow:0 3px 14px rgba(0,0,0,.08)}
   .face.back{transform:rotateY(180deg)}
+  .wait::after{content:"loading…"!important;display:flex!important;position:absolute;inset:0!important;width:auto!important;height:auto!important;background:none!important;align-items:center;justify-content:center;font-size:10px;color:var(--grey);opacity:1!important}
 
   /* page turn: the leaf lifts, bends and shades like paper instead of swinging like a board */
   .leaf.turn-f{animation:pageF .9s cubic-bezier(.45,.05,.25,1) both}
@@ -291,6 +292,32 @@ const editorial = [   // newest → oldest · thesis:true = highlighted
 ];
 
 
+/* ============ PAGE LOADER ============
+   a few images at a time, the ones you are looking at first; a failed or stuck one is tried again */
+const loaded=new Set(), busy=new Map(); let queue=[], active=0;
+function paint(el){ if(el.dataset.bg){ el.style.backgroundImage=`url("${el.dataset.bg}")`; el.removeAttribute('data-bg'); el.classList.remove('wait'); } }
+function fetchImg(u,n=0){
+  return new Promise(res=>{
+    const im=new Image(); let over=false;
+    const fin=ok=>{ if(over)return; over=true; clearTimeout(tm);
+      if(ok){ loaded.add(u); res(true); }
+      else if(n<4) setTimeout(()=>fetchImg(u,n+1).then(res),400*2**n);
+      else res(false); };
+    const tm=setTimeout(()=>fin(false),20000);
+    im.onload=()=>fin(true); im.onerror=()=>fin(false); im.src=u;
+  });
+}
+function pump(){
+  while(active<6&&queue.length){
+    const el=queue.shift(), u=el.dataset.bg; if(!u) continue;
+    if(loaded.has(u)){ paint(el); continue; }
+    if(busy.has(u)){ busy.get(u).push(el); continue; }
+    busy.set(u,[el]); active++;
+    fetchImg(u).then(ok=>{ active--; const els=busy.get(u); busy.delete(u); if(ok) els.forEach(paint); pump(); });
+  }
+}
+function load(els,first){ els=els.filter(e=>e&&e.dataset.bg); const set=new Set(els); queue=queue.filter(e=>!set.has(e)&&e.isConnected); queue=first?[...els,...queue]:[...queue,...els]; pump(); }
+
 /* ============ WALL ============ */
 // each publication appears ONCE, laid out newest → oldest, left to right.
 // the grid adapts: 5 columns on a big screen, fewer on laptops, 2 on phones.
@@ -303,12 +330,12 @@ editorial.forEach((work,idx)=>{
   el.dataset.type='zine'; el.dataset.i=idx;
   const lab=`<div class="label"><i>${work.title}</i><span>${work.meta||'publication'}<br><span class="paperlabel">${specOf(work)}</span></span></div>`;
   if(work.format==="accordion"){
-    el.innerHTML=work.pages.slice(0,5).map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2};background-image:url(${u})"></div>`).join('')+lab;
+    el.innerHTML=work.pages.slice(0,5).map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2}" data-bg="${u}"></div>`).join('')+lab;
     el.classList.add('accordion');
   } else {
     const T=Math.max(2,Math.min(10,work.pages.length/9)); el.style.setProperty('--t',T+'px');
-    el.innerHTML=`<div class="edge"></div><div class="edge r"></div><div class="edge b"></div><div class="inside" style="background-image:url(${work.pages[1]})"></div>
-                  <div class="cover" style="background-image:url(${work.pages[0]})"><div class="grain"></div><div class="sheen"></div></div>${lab}`;
+    el.innerHTML=`<div class="edge"></div><div class="edge r"></div><div class="edge b"></div><div class="inside" data-bg="${work.pages[1]}"></div>
+                  <div class="cover" data-bg="${work.pages[0]}"><div class="grain"></div><div class="sheen"></div></div>${lab}`;
   }
   plane.appendChild(el);
   items.push({el, work, jitter:Math.random()*30-15});
@@ -330,6 +357,7 @@ function layout(){
   });
 }
 layout(); addEventListener('resize',layout);
+load([...plane.querySelectorAll('.cover,.pn')],true); load([...plane.querySelectorAll('.inside')]);   // covers first, then the first inside page
 // arriving from a project page's "read the whole publication": open that book
 try{ const want=localStorage.getItem('openPublication'); if(want){ localStorage.removeItem('openPublication');
   const i=editorial.findIndex(w=>w.pages[0].includes('/'+want+'/')); if(i>-1) setTimeout(()=>open("zine",i),2800); } }catch(e){}
@@ -460,12 +488,19 @@ function build(faces){ // faces: array of [frontHTML, backHTML]
     book.appendChild(l); leaves.push(l);
   });
 }
-const bg=u=>u?`style="background-image:url(${u})"`:'';
+const bg=u=>u?`data-bg="${u}"`:'';
+// load what is open now, then the next pages, then a few further ahead
+function loadNear(){
+  const near=[]; for(const d of acc?[0,1,-1,2,-2,3,-3,4,5,6]:slides?[0,1,-1,2,3]:[0,-1,1,-2,2,3]){
+    const t=(acc?panels:leaves)[cur+d]; if(!t) continue;
+    (acc?[t]:[...t.querySelectorAll('.face')]).forEach(f=>{ if(f.dataset.bg){ f.classList.add('wait'); near.push(f); } }); }
+  load(near,true);
+}
 let acc=false, panels=[];
 function openAccordion(w){
   acc=true; viewer.classList.add('acc'); cur=0;
   const [iw,ih]=w.size; let H=innerHeight*.58, PW=H*iw/ih; if(PW>innerWidth*.62){PW=innerWidth*.62;H=PW*ih/iw;} document.getElementById('strip').style.height=H+'px';
-  track.innerHTML=w.pages.map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2};background-image:url(${u})"></div>`).join('');
+  track.innerHTML=w.pages.map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2}" data-bg="${u}"></div>`).join('');
   track.style.setProperty('--p',PW+'px');
   panels=[...track.children];
   panels.forEach((pn,k)=>pn.onclick=()=>{cur=k;update()});
@@ -495,15 +530,16 @@ function open(type,i){
 function show(w){const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||''; if(c)heroEm.style.color=c; vTitle.textContent=w.title;vMeta.textContent=w.meta; if(w.buy){vMeta.insertAdjacentHTML('beforeend',` <span class="pv">· a preview of selected spreads ·</span> <a class="buy" href="${w.buy}" target="_blank" rel="noopener">get the book at antenne books ↗</a>`)}book.classList.toggle('single',single);update();viewer.classList.add('open')}
 function go(d){cur=Math.max(0,Math.min(acc?panels.length-1:slides?leaves.length-1:leaves.length,cur+d));update()}
 function update(){
+  loadNear();
   if(acc){ // one continuous folded strip; slide so the current page sits in the middle
     const PW=parseFloat(track.style.getPropertyValue('--p')), cw=PW*Math.cos(28*Math.PI/180), c=(cur+.5)*cw;
     track.style.transform=`translateX(${-c}px)`; track.style.perspectiveOrigin=`${c}px 50%`;
     count.textContent=`${cur+1} / ${panels.length}`; return;
   }
   leaves.forEach((l,k)=>{
-    if(slides){l.classList.remove('flipped');l.style.visibility='visible';l.style.transition='opacity .5s';l.style.opacity=k===cur?1:0;l.style.pointerEvents=k===cur?'auto':'none';return}
+    if(slides){l.classList.remove('flipped');l.style.visibility=Math.abs(k-cur)<2?'visible':'hidden';l.style.transition='opacity .5s';l.style.opacity=k===cur?1:0;l.style.pointerEvents=k===cur?'auto':'none';return}
     l.style.opacity=1;l.style.pointerEvents='auto';
-    l.style.visibility='visible';
+    l.style.visibility=k>=cur-3&&k<=cur+2?'visible':'hidden';   // only the pages near the open one are drawn
     {const was=l.classList.contains('flipped'), now=k<cur; if(was!==now&&!single){ l.classList.remove('turn-f','turn-b'); void l.offsetWidth; l.classList.add(now?'turn-f':'turn-b'); clearTimeout(l._t); l._t=setTimeout(()=>l.classList.remove('turn-f','turn-b'),950);} l.classList.toggle('flipped',now);}l.classList.toggle('vis',k===cur||k===cur-1);l.style.zIndex=k<cur?k:leaves.length-k});
   book.classList.toggle('closed',cur===0); book.classList.toggle('ended',cur===leaves.length);
   count.textContent=slides?`${cur+1} / ${leaves.length}`:single?(cur===0?'front':'back'):cur===0?'cover':cur===leaves.length?'back':`${cur*2}–${cur*2+1}`;
