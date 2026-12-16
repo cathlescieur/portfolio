@@ -82,9 +82,9 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-
 .pin::before,.pin::after{content:"";position:absolute;top:-14px;width:90px;height:30px;background:rgba(240,235,220,.72);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
 .pin::before{left:12%;transform:rotate(-6deg)}.pin::after{right:12%;transform:rotate(5deg)}
 .pin{cursor:zoom-in}
-.lb2{position:fixed;inset:0;background:rgba(10,10,10,.94);display:flex;align-items:center;justify-content:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .35s;cursor:zoom-out;padding:4vh 4vw}
+.lb2{position:absolute;inset:0;background:rgba(10,10,10,.94);display:flex;align-items:center;justify-content:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .35s;cursor:zoom-out;padding:4vh 4vw}
 .lb2.on{opacity:1;pointer-events:auto}
-.lb2 img{max-width:min(520px,86vw);max-height:78vh;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lb2 img{max-width:min(520px,86%);max-height:88%;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .lb2.on img{transform:none}
 .lb2 span{position:absolute;top:18px;right:24px;color:#ddd;font:500 12px Inter;letter-spacing:.14em}
 .pin figcaption{margin-top:18px;font:italic 400 18px "Noto Serif",serif}
@@ -135,8 +135,8 @@ footer a{color:var(--acc);text-decoration:none}
   <figure class="pin"><img src="img/pulp-poster-party.jpg" alt="When the party is over poster"><figcaption>When the party is over<span>PULP · POSTER SERIES</span></figcaption></figure>
   <figure class="pin"><img src="img/dummy-poster.jpg" alt="Portishead Dummy poster"><figcaption>Dummy<span>PORTISHEAD · POSTER</span></figcaption></figure>
  </div>
+ <div class="lb2" id="lb2"><span>CLOSE ×</span><img alt=""></div>
 </section>
-<div class="lb2" id="lb2"><span>CLOSE ×</span><img alt=""></div>
 <footer><span>cath lescieur</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
 <script>
 const R=[
