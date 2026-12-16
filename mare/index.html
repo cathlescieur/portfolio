@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maré · email templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141414}
+:root{--gx:clamp(20px,5vw,72px);--ink:#141414;--cre:#FFF8EE;--plum:#5B1E4F;--cit:#F6C343;--palm:#1F6B4B;--sun:#F26B3A;--sand:#F3E2CC}
+.clh{background:var(--ink);font-family:"Noto Serif",Georgia,serif;color:var(--cre);padding:0 var(--gx) 48px}
+.clh nav{display:flex;justify-content:space-between;gap:12px;padding:20px 0;font-size:clamp(15px,1.25vw,19px)}
+.clh nav a{color:var(--cre);text-decoration:none}
+.clh nav a.me{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.clh nav a.on{text-decoration:underline;text-decoration-color:var(--cit);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.clh .back{display:inline-block;margin:70px 0 22px;color:var(--cit);text-decoration:none;font-size:clamp(14px,1.15vw,17px)}
+.clh h1{margin:0;font:600 clamp(36px,3.8vw,56px)/1.1 "Noto Serif",Georgia,serif}
+.clh p{margin:4px 0 0;font:italic 400 clamp(18px,1.6vw,24px)/1.3 "Noto Serif",Georgia,serif;color:var(--cit)}
+.mx{font-family:"DM Sans",Arial,sans-serif;color:var(--ink);overflow:hidden}
+.mx *{box-sizing:border-box}
+.mx section{display:flow-root;padding:9vw var(--gx)}
+.mx .dark{background:var(--ink);color:var(--cre)}
+.mx .sand{background:var(--sand)}
+.mx .eb{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 18px}
+.mx .dark .eb{color:var(--cit)}
+.mx h2{font:400 clamp(40px,6vw,96px)/.92 Anton,Impact,sans-serif;margin:0 0 28px;text-transform:uppercase}
+.mx p{font-size:clamp(15px,1.2vw,18px);line-height:1.65;margin:0 0 14px;max-width:620px}
+.mx .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4vw}
+.mx .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+/* hero */
+.hero{background:var(--ink);color:var(--cre);min-height:90vh;display:flex;gap:5vw;align-items:center;flex-wrap:wrap}
+.hero-t{flex:1 1 320px}
+.hero-t h1{margin:0 0 24px;font:400 clamp(90px,14vw,230px)/.85 Anton,Impact,sans-serif;letter-spacing:.01em}
+.hero-t h1 span{color:var(--cit)}
+.dots{display:flex;gap:10px;margin-top:26px}.dots i{width:34px;height:34px;border-radius:50%;border:1px solid #333}
+.hero-e{flex:1.6 1 520px;display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.scr{position:relative;aspect-ratio:600/900;overflow:hidden;border-radius:8px;background:var(--sand)}
+.scr img{position:absolute;left:0;top:0;width:100%;display:block;animation:scr 22s ease-in-out infinite alternate}
+.hero-e .scr:nth-child(2) img{animation-delay:-7s}.hero-e .scr:nth-child(3) img{animation-delay:-14s}
+@keyframes scr{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + var(--h,100cqh)))}}
+.scr{container-type:size}
+.scr img{--h:100cqh}
+/* type */
+.typ{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4vw;align-items:end}
+.big{font:400 clamp(90px,15vw,240px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;min-height:1.75em;display:flex;flex-direction:column;justify-content:flex-end}
+.big b{font-weight:400;display:block;transition:color .5s}
+.big .ch{display:inline-block;transform:translateY(40%);opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none;opacity:1}}
+.dm{font-size:clamp(20px,2.2vw,32px);line-height:1.35}
+.dm .w{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:15px}
+.dm .w span{border:2px solid var(--ink);border-radius:99px;padding:8px 18px}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2vw;margin-top:40px}
+.sw{border-radius:22px;aspect-ratio:3/5;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:transform .6s cubic-bezier(.2,.8,.2,1),flex .6s;font-size:13px;font-weight:700;letter-spacing:.06em;position:relative;overflow:hidden}
+.sw small{display:block;font-weight:400;opacity:.8;margin-top:4px}
+.sw.hot{transform:translateY(-6%)}
+.sw::after{content:"copied";position:absolute;top:14px;left:16px;font-size:11px;opacity:0;transition:opacity .3s}
+.sw.cp::after{opacity:1}
+.pal.in .sw{animation:pop .7s cubic-bezier(.2,.8,.2,1) backwards}
+.pal .sw:nth-child(2){animation-delay:.08s}.pal .sw:nth-child(3){animation-delay:.16s}.pal .sw:nth-child(4){animation-delay:.24s}.pal .sw:nth-child(5){animation-delay:.32s}.pal .sw:nth-child(6){animation-delay:.4s}
+@keyframes pop{from{transform:translateY(40%) scale(.9);opacity:0}}
+/* waves */
+.wv{background:var(--ink);overflow:hidden;padding:0!important}
+.wv svg{display:block;width:200%;height:auto;animation:wv 9s linear infinite}
+.wv.cit{background:var(--cit)}
+@keyframes wv{to{transform:translateX(-50%)}}
+/* grid */
+.gr{position:relative;max-width:640px;margin:40px auto 0;aspect-ratio:600/1300;background:var(--cre);border-radius:6px;overflow:hidden}
+.gr img{width:100%;display:block;opacity:.9}
+.gr .cols{position:absolute;inset:0 6.67%;display:grid;grid-template-columns:repeat(6,1fr);gap:2.3%}
+.gr .cols i{background:rgba(242,107,58,.22);transform:scaleY(0);transform-origin:top;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.gr .m{position:absolute;top:0;bottom:0;width:2px;background:var(--plum)}
+.gr .bl{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.54% - 1px),rgba(91,30,79,.5) calc(1.54% - 1px),rgba(91,30,79,.5) 1.54%);opacity:0;transition:opacity 1.5s .6s}
+.gr.in .cols i{transform:none}.gr.in .bl{opacity:.5}
+.gr .cols i:nth-child(2){transition-delay:.1s}.gr .cols i:nth-child(3){transition-delay:.2s}.gr .cols i:nth-child(4){transition-delay:.3s}.gr .cols i:nth-child(5){transition-delay:.4s}.gr .cols i:nth-child(6){transition-delay:.5s}
+.gnote{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.08em}
+/* laptop */
+.lap{max-width:1000px;margin:40px auto 0}
+.lap .lid{background:#1d1d1f;border-radius:18px 18px 0 0;padding:2.2% 2.2% 3%;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.lap .lid::before{content:"";position:absolute;top:.9%;left:50%;width:6px;height:6px;border-radius:50%;background:#3a3a3c;transform:translateX(-50%)}
+.lap .sc{aspect-ratio:16/10;background:#f5f2ee;overflow:hidden;display:grid;grid-template-columns:30% 1fr;font-size:11px}
+.lap .ib{background:#fff;border-right:1px solid #e4ddd5;padding:14px 0}
+.lap .ib div{padding:10px 14px;border-bottom:1px solid #f0ebe5;line-height:1.35}
+.lap .ib div.on{background:#FCEFD9}
+.lap .ib b{display:block;font-size:11px}
+.lap .ib span{color:#7a6f66}
+.lap .rd{position:relative;overflow:hidden;container-type:size}
+.lap .rd img{position:absolute;left:50%;width:62%;transform:translateX(-50%);top:0;animation:lscr 16s ease-in-out infinite alternate}
+@keyframes lscr{0%,10%{top:0}90%,100%{top:calc(100cqh - 62cqw * 3.416)}}
+.lap .base{height:16px;background:linear-gradient(#c9c9cc,#8e8e92);border-radius:0 0 22px 22px;margin:0 -6%}
+/* all three */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:40px;align-items:start}
+.three img{width:100%;display:block;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.three .k{margin-top:16px}
+/* phones */
+.ph{display:flex;justify-content:center;gap:4vw;flex-wrap:wrap;margin-top:40px}
+.phone{width:min(260px,28vw);min-width:200px;aspect-ratio:9/19.3;background:#0d0d0d;border-radius:44px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 2px #2b2b2d;position:relative}
+.phone .in{width:100%;height:100%;border-radius:35px;overflow:hidden;position:relative;background:var(--cre);container-type:size}
+.phone .in img{position:absolute;top:0;left:0;width:100%;animation:pscr 18s ease-in-out infinite alternate}
+.phone:nth-child(2) .in img{animation-delay:-6s}.phone:nth-child(3) .in img{animation-delay:-12s}
+@keyframes pscr{0%,8%{top:0}92%,100%{top:calc(100cqh - 100cqw * 3.416)}}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:20px;background:#000;z-index:2}
+/* specs */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2vw;margin-top:30px}
+.spec div{border-top:2px solid currentColor;padding-top:14px;font-size:15px;line-height:1.55}
+.spec b{display:block;font:400 28px/1 Anton,sans-serif;margin-bottom:8px}
+footer.ft{background:var(--ink);color:#bdb3a8;font:14px "Noto Serif",Georgia,serif;padding:40px var(--gx);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer.ft a{color:var(--cit);text-decoration:none}
+@media(max-width:760px){
+ .hero-e{grid-template-columns:repeat(3,1fr);gap:8px}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .three{grid-template-columns:1fr}
+ .lap .sc{grid-template-columns:1fr}.lap .ib{display:none}
+ .lap .rd img{width:100%}
+ @keyframes lscr{0%,10%{top:0}90%,100%{top:calc(100cqh - 100cqw * 3.416)}}
+ .phone{width:70vw}
+}
+</style></head>
+<body>
+<header class="clh"><nav><a class="me" href="https://lescieur.xyz/" target="_top">cath lescieur</a><a class="on" href="https://lescieur.xyz/projects/" target="_top">projects</a><a href="https://lescieur.xyz/about/" target="_top">about</a><a href="https://lescieur.xyz/contact/" target="_top">contact</a></nav>
+<a class="back" href="https://lescieur.xyz/projects/" target="_top">← projects</a><h1>Maré</h1><p>Email templates</p></header>
+<div class="mx">
+
+<section class="hero">
+ <div class="hero-t">
+  <h1>MAR<span>É</span></h1>
+  <p>An email system for a concept curl-care brand: welcome, product launch and abandoned cart.</p>
+  <div class="dots"><i style="background:#5B1E4F"></i><i style="background:#F26B3A"></i><i style="background:#F6C343"></i><i style="background:#1F6B4B"></i><i style="background:#F3E2CC"></i></div>
+ </div>
+ <div class="hero-e">
+  <div class="scr"><img src="img/welcome.jpg" alt="Maré welcome email"></div>
+  <div class="scr"><img src="img/launch.jpg" alt="Maré Óleo Leve launch email"></div>
+  <div class="scr"><img src="img/cart.jpg" alt="Maré abandoned cart email"></div>
+ </div>
+</section>
+
+<div class="wv cit"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path id="w1" fill="none" stroke="#141414" stroke-width="6" d=""/><path id="w2" fill="none" stroke="#141414" stroke-width="6" d=""/></svg></div>
+
+<section class="sand">
+ <div class="two">
+  <div><div class="eb">The brief</div><h2>Born by the sea, made for curls</h2></div>
+  <div>
+   <p>Maré is a concept haircare brand for curly hair, made for heat, salt and humidity. The brief was a set of email templates that feel loud and sunny, like a beach town, while staying clear and easy to shop.</p>
+   <p>The system is three emails built on one 600 px grid: a welcome with a first-order code, a product launch for Óleo Leve, and an abandoned cart reminder. Packaging for the three products was designed alongside the emails.</p>
+   <div class="spec">
+    <div><b>3</b>Emails: welcome, launch, cart</div>
+    <div><b>600 px</b>Width, 6 columns, 40 px margins</div>
+    <div><b>2</b>Typefaces: Anton and DM Sans</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="dark">
+ <div class="eb">Typography</div>
+ <div class="typ">
+  <div class="big" id="big"></div>
+  <div class="dm">
+   <div class="k">Headlines · Anton</div>
+   <p style="font:400 40px/1 Anton,sans-serif;margin-bottom:26px">AÁBCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p>
+   <div class="k">Body · DM Sans 400 / 500 / 700</div>
+   Curl care made for heat, humidity and long days at the beach.
+   <div class="w"><span>SHOP NOW</span><span style="background:#F6C343;color:#141414;border-color:#F6C343">ADD TO BAG</span><span style="background:#5B1E4F;border-color:#5B1E4F">FINISH CHECKOUT</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="eb">Color</div>
+ <h2>Six colors, one beach</h2>
+ <p>Click a color to copy its hex.</p>
+ <div class="pal" id="pal">
+  <div class="sw" data-hex="#5B1E4F" style="background:#5B1E4F;color:#FFF8EE">PLUM<small>#5B1E4F</small></div>
+  <div class="sw" data-hex="#F26B3A" style="background:#F26B3A;color:#141414">SUNSET<small>#F26B3A</small></div>
+  <div class="sw" data-hex="#F6C343" style="background:#F6C343;color:#141414">CITRUS<small>#F6C343</small></div>
+  <div class="sw" data-hex="#1F6B4B" style="background:#1F6B4B;color:#FFF8EE">PALM<small>#1F6B4B</small></div>
+  <div class="sw" data-hex="#F3E2CC" style="background:#F3E2CC;color:#141414;box-shadow:inset 0 0 0 1px #e3cfb5">SAND<small>#F3E2CC</small></div>
+  <div class="sw" data-hex="#141414" style="background:#141414;color:#FFF8EE">INK<small>#141414</small></div>
+ </div>
+</section>
+
+<div class="wv"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path id="w3" fill="none" stroke="#FFF8EE" stroke-width="6" d=""/><path id="w4" fill="none" stroke="#FFF8EE" stroke-width="6" d=""/></svg></div>
+
+<section class="sand">
+ <div class="eb">Grid</div>
+ <h2>Six columns, 600 px</h2>
+ <p>Every block snaps to a six-column grid with 40 px margins, so photos, cards and buttons line up across all three emails.</p>
+ <div class="gr" id="gr"><img src="img/launch.jpg" alt=""><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bl"></div><div class="m" style="left:6.67%"></div><div class="m" style="right:6.67%"></div></div>
+ <div class="gnote"><span>600 px WIDTH</span><span>40 px MARGINS</span><span>6 COLUMNS</span><span>14 px GUTTER</span></div>
+</section>
+
+<section class="dark">
+ <div class="eb">In the inbox</div>
+ <h2>Óleo Leve, just dropped</h2>
+ <div class="lap"><div class="lid"><div class="sc">
+  <div class="ib">
+   <div class="on"><b>Maré</b>Novidade: Óleo Leve<br><span>The oil that tames 90% humidity.</span></div>
+   <div><b>Maré</b>Your curls are still waiting<br><span>We saved your bag.</span></div>
+   <div><b>Maré</b>Olá! Your 15% is inside<br><span>Welcome to Maré.</span></div>
+   <div><b>Studio</b>Friday plans<br><span>See you at 7.</span></div>
+   <div><b>Newsletter</b>This week<br><span>Five things to read.</span></div>
+  </div>
+  <div class="rd"><img src="img/launch.jpg" alt="Óleo Leve launch email"></div>
+ </div></div><div class="base"></div></div>
+</section>
+
+<section>
+ <div class="eb">The system</div>
+ <h2>Three emails</h2>
+ <div class="three">
+  <div><img src="img/welcome.jpg" alt="Welcome email"><div class="k">01 · Welcome</div><p>Plum hero, the OLA15 code in citrus and the wash-day steps.</p></div>
+  <div><img src="img/launch.jpg" alt="Launch email"><div class="k">02 · Launch</div><p>A full orange hero for Óleo Leve, a ticker and its three ingredients.</p></div>
+  <div><img src="img/cart.jpg" alt="Abandoned cart email"><div class="k">03 · Abandoned cart</div><p>Palm green, the saved bag and two products to pair with it.</p></div>
+ </div>
+</section>
+
+<section class="sand">
+ <div class="eb">Mobile</div>
+ <h2>On the phone</h2>
+ <div class="ph">
+  <div class="phone"><div class="in"><img src="img/welcome.jpg" alt=""></div></div>
+  <div class="phone"><div class="in"><img src="img/launch.jpg" alt=""></div></div>
+  <div class="phone"><div class="in"><img src="img/cart.jpg" alt=""></div></div>
+ </div>
+</section>
+
+</div>
+<footer class="ft"><span>cath lescieur</span><span>los angeles</span><a href="https://lescieur.xyz/projects/" target="_top">← projects</a></footer>
+<script>
+// waves
+function wave(y,a,n){let d=`M0 ${y}`;const w=1200/n;for(let i=0;i<n;i++){const x=i*w;d+=` Q ${x+w/4} ${y-a} ${x+w/2} ${y} T ${x+w} ${y}`}return d}
+[['w1',14],['w2',42],['w3',14],['w4',42]].forEach(([id,y])=>{const e=document.getElementById(id);if(e)e.setAttribute('d',wave(y,8,24))});
+// type
+const words=[['OLÁ,','CURLS'],['ÓLEO','LEVE'],['STILL','WAITING']],cols=['#F6C343','#F26B3A','#FFF8EE'];let wi=0;const big=document.getElementById('big');
+function show(){const w=words[wi%3];big.innerHTML=w.map((l,li)=>'<b style="color:'+(li?cols[wi%3]:'#FFF8EE')+'">'+[...l].map((c,ci)=>'<span class="ch" style="animation-delay:'+(li*.25+ci*.05)+'s">'+c+'</span>').join('')+'</b>').join('');wi++}
+show();setInterval(show,2600);
+// palette
+const pal=document.getElementById('pal'),sws=[...pal.children];let h=0;
+setInterval(()=>{sws.forEach(s=>s.classList.remove('hot'));sws[h%6].classList.add('hot');h++},1100);
+sws.forEach(s=>s.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(s.dataset.hex);s.classList.add('cp');setTimeout(()=>s.classList.remove('cp'),1200)});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+['pal','gr'].forEach(id=>io.observe(document.getElementById(id)));
+setTimeout(()=>{pal.classList.add('in');document.getElementById('gr').classList.add('in')},2500);
+</script>
+</body></html>
