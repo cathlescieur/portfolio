@@ -107,6 +107,9 @@
     .soon{border-top:1px solid #eee;padding:12px 0}
     .soon i{font-size:clamp(18px,3vw,24px)}
   }
+.sub{font-size:13px;color:var(--grey);letter-spacing:.02em;margin:22px 0 6px;padding-left:25px}
+.sub:first-child{margin-top:4px}
+@media (max-width:999px){.sub{padding-left:0;margin:20px 0 4px}}
 @media (min-width:700px){main{padding-left:1.2vw!important;padding-right:1.2vw!important}}
 </style>
 </head>
@@ -140,14 +143,17 @@ const SECTIONS=[
     {t:"tijuana's late party assistant", m:"video performance · thesis presentation for <i>affective frontiers</i>", y:"2020", href:"/tijuana/", img:"img/tijuana.gif", c:"#F2C200"},
   ]},
   {id:"graphic", name:"graphic work", rows:[
-    {t:"Maré", m:"email templates, concept · email design, packaging and copy", y:"2026", href:"/mare/", img:"img/mare.jpg", c:"#F26B3A"},
+    {sub:"branding & email systems"},
+    {t:"Maré", m:"brand identity & email system, concept · identity, packaging, email design and copy", y:"2026", href:"/mare/", img:"img/mare.jpg", c:"#F26B3A"},
     {t:"Museo Remedios Varo", m:"email template system, concept · identity, email design and copy", y:"2026", href:"/remedios/", img:"img/remedios-varo.jpg", c:"#D9A441"},
+    {sub:"print"},
   ], soon:["posters", "records"]},
 ];
 
 const list=document.getElementById('list');
 for(const s of SECTIONS){
   const rows = (s.rows||[]).map(r=>{
+      if(r.sub) return `<div class="sub">${r.sub}</div>`;
       const tag=r.href?'a':'div', link=r.href?` href="${SITE}${r.href}" target="_top"`:'';
       return `<${tag} class="row"${link} data-img="${r.img}" style="--c:${r.c}"><span class="t"><span class="dot"></span><span class="tt">${r.t}<i class="mark"></i></span></span><span class="m">${r.m}</span><span class="y">${r.y}</span><span class="go">${r.href?'→':''}</span>${r.img?`<img class="thumb" src="${r.img}" alt="" loading="lazy">`:''}</${tag}>`}).join('')
     + (s.soon||[]).map(x=>`<div class="soon"><span class="dot" style="--c:#ddd"></span><i>${x}</i> · coming soon</div>`).join('');
