@@ -59,6 +59,8 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-
 .info li{counter-increment:t;display:flex;gap:14px;border-bottom:1px solid #1f1f1f;padding:9px 0;font-size:15px}
 .info li::before{content:counter(t,decimal-leading-zero);color:var(--c);font-size:12px;width:20px;padding-top:2px}
 .info .meta{font-size:12px;letter-spacing:.12em;color:var(--mut);line-height:1.8}
+.qt{margin:0 0 26px;padding-left:18px;border-left:2px solid var(--c);font:italic 400 clamp(17px,1.4vw,21px)/1.45 "Noto Serif",serif;color:var(--tx);max-width:520px}
+.qt span{display:block;margin-top:10px;font:500 11px Inter;letter-spacing:.12em;color:var(--mut);font-style:normal}
 .spf{display:block;width:100%;max-width:460px;border:0;border-radius:12px;margin-top:26px}
 .fade{transition:opacity .4s}.fade.out{opacity:0}
 .zoom{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 var(--gx) 8vw}
@@ -132,7 +134,7 @@ footer a{color:var(--acc);text-decoration:none}
 <script>
 const R=[
  {n:"01",artist:"Pulp",title:"This Is Hardcore",year:"1998",c:"#D8393B",sleeve:"img/pulp-sleeve.jpg",spotify:"https://open.spotify.com/track/1so0qYkfkiZNNcvJN02qdo",disc:"img/pulp-disc.webp",
-  idea:"The album's showgirl glamour, pushed warm and grainy like a worn print. The disc turns cold: teal and black feathers, the after-party colours. The die-cut sleeve shows the label before you pull the record out.",
+  idea:"Based on the music video for the title track, \"This Is Hardcore\": its showgirl glamour, pushed warm and grainy like a worn print. The disc turns cold, teal and black feathers, the after-party colours, and the die-cut sleeve shows the label before you pull the record out. I wrote about the song and its video in my thesis, <i>drought &amp; erosion: desperately seeking utopia</i>.",quote:"",
   tracks:["The Fear","Dishes","Party Hard","Help the Aged","This Is Hardcore"],meta:"7\" PICTURE DISC · DIE-CUT SLEEVE<br>BLACK LABEL, RED TITLE, PULP MARK"},
  {n:"02",artist:"Portishead",title:"Dummy",year:"1994",c:"#C99A92",sleeve:"img/dummy-sleeve.jpg",spotify:"https://open.spotify.com/track/1cpnpMvnvmdy3hzYgd5oo9",disc:"img/dummy-disc.webp",
   idea:"A torch singer caught mid-song: no face, only rhinestones, a sequined dress and an old chrome microphone, printed in halftone. The disc turns cold and blue, from the stage to after hours.",
@@ -147,7 +149,7 @@ function play(i,first){const r=R[i];document.documentElement.style.setProperty('
  document.querySelectorAll('.sl[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
  deck.classList.remove('play');pd.classList.add('swap');info.classList.add('out');
  setTimeout(()=>{pd.src=r.disc;zs.src=r.sleeve;zl.style.backgroundImage=`url(${r.disc})`;
-  info.innerHTML=`<div class="np"><span class="eq"><i></i><i></i><i></i></span>NOW PLAYING · ${r.n}</div><h2>${r.title}</h2><div class="by">${r.artist.toUpperCase()} · ${r.year} · CONCEPT REDESIGN</div><p>${r.idea}</p><ol>${r.tracks.map(t=>`<li>${t}</li>`).join('')}</ol><div class="meta">${r.meta}</div>${sp(r.spotify)}`;
+  info.innerHTML=`<div class="np"><span class="eq"><i></i><i></i><i></i></span>NOW PLAYING · ${r.n}</div><h2>${r.title}</h2><div class="by">${r.artist.toUpperCase()} · ${r.year} · CONCEPT REDESIGN</div><p>${r.idea}</p>${r.quote?`<blockquote class="qt">“${r.quote}”<span>from <i>drought &amp; erosion</i>, 2026</span></blockquote>`:''}<ol>${r.tracks.map(t=>`<li>${t}</li>`).join('')}</ol><div class="meta">${r.meta}</div>${sp(r.spotify)}`;
   pd.classList.remove('swap');info.classList.remove('out');setTimeout(()=>deck.classList.add('play'),200)},first?0:420);}
 row.addEventListener('click',e=>{const b=e.target.closest('.sl[data-i]');if(b){play(+b.dataset.i);if(innerWidth<760)deck.scrollIntoView({behavior:'smooth',block:'center'})}});
 play(0,true);
