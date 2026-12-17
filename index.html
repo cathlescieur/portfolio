@@ -325,6 +325,8 @@ function load(els,first){ els=els.filter(e=>e&&e.dataset.bg); const set=new Set(
 // the grid adapts: 5 columns on a big screen, fewer on laptops, 2 on phones.
 const CELLW=250, CELLH=330;
 let TOP=90, GW=0, GH=0;
+// light cover for the wall (the reader still opens the full-size page)
+const coverOf=w=>w.pages[0].replace(/01\.jpg$/,"cover.webp");
 const stage=document.getElementById('stage'), items=[];
 editorial.forEach((work,idx)=>{
   const el=document.createElement('div');
@@ -337,7 +339,7 @@ editorial.forEach((work,idx)=>{
   } else {
     const T=Math.max(2,Math.min(10,work.pages.length/9)); el.style.setProperty('--t',T+'px');
     el.innerHTML=`<div class="edge"></div><div class="edge r"></div><div class="edge b"></div><div class="inside" data-bg="${work.pages[1]}"></div>
-                  <div class="cover" data-bg="${work.pages[0]}"><div class="grain"></div><div class="sheen"></div></div>${lab}`;
+                  <div class="cover" data-bg="${coverOf(work)}"><div class="grain"></div><div class="sheen"></div></div>${lab}`;
   }
   plane.appendChild(el);
   items.push({el, work, jitter:Math.random()*30-15});
@@ -371,7 +373,7 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
 (function(){
   const cv=document.getElementById('htc'), c=cv.getContext('2d');
   const n=editorial.length; let ready=0, done=false;
-  editorial.forEach(w=>{ const im=new Image(); im.onload=im.onerror=()=>{ready++}; im.src=w.pages[0]; });
+  editorial.forEach(w=>{ const im=new Image(); im.onload=im.onerror=()=>{ready++}; im.src=coverOf(w); });
   setTimeout(()=>{ready=n},8000);
   const pink=getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()||'#f2a7c3';
   let W,H,dpr,dots=[],G;

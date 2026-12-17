@@ -194,10 +194,11 @@
 
 <div id="lb"><span class="x">close ✕</span><div class="side"></div><div class="big"><img alt=""></div></div>
 <script>
+const small=u=>u.replace(/img\/(\d+)\.jpg/,"img/s/$1.webp");   // light copies for the little windows; the full view uses the big ones
 const PICS=["19", "12", "22", "03", "09", "04", "08", "18", "15", "01", "13", "10", "14", "11", "16", "20", "06", "07", "17", "21"].map(n=>"img/"+n+".jpg");
 const stage=document.getElementById('drift'), belt=stage.querySelector('.belt');
 // the strip: every photo twice, so it can loop forever
-belt.innerHTML=[...PICS,...PICS].map((u,i)=>`<img src="${u}" data-i="${i%PICS.length}" alt="" loading="lazy">`).join('');
+belt.innerHTML=[...PICS,...PICS].map((u,i)=>`<img src="${small(u)}" data-i="${i%PICS.length}" alt="" loading="lazy">`).join('');
 // pop-ups: little windows open one after another around the text, like tabs you can't stop opening;
 // the oldest closes when there are too many. hover pauses them; click opens the photo big.
 const wins=[]; let next=0, paused=false, MAX=innerWidth<700?4:innerWidth<1000?6:8;
@@ -209,11 +210,14 @@ function spot(w,h){ const W=stage.clientWidth, H=stage.clientHeight-(innerWidth<
     const nearText = x < cx1 && x+w+6 > cx0 && y < cy1 && y+h+30 > cy0;
     if(!nearText) return [x,y]; }
   return [10,10]; }
-function popup(){
-  const i=next%PICS.length; next++;
+// a window only opens once its photo has arrived
+let waiting=false;
+function popup(){ if(waiting) return; waiting=true; const i=next%PICS.length; next++;
+  const im=new Image(); im.onload=()=>{ waiting=false; show(i); }; im.onerror=()=>{ waiting=false; }; im.src=small(PICS[i]); }
+function show(i){
   const w=innerWidth<700?84+Math.random()*30:innerWidth<1000?110+Math.random()*50:150+Math.random()*90;
   const el=document.createElement('div'); el.className='pop'; el.dataset.i=i; el.style.width=w+'px';
-  el.innerHTML=`<div class="bar"><span>tijuana_${String(i+1).padStart(3,'0')}.jpg</span><b class="cl">×</b></div><img src="${PICS[i]}" alt="">`;
+  el.innerHTML=`<div class="bar"><span>tijuana_${String(i+1).padStart(3,'0')}.jpg</span><b class="cl">×</b></div><img src="${small(PICS[i])}" alt="">`;
   stage.appendChild(el);
   const [x,y]=spot(w,w*1.25+18); el.style.left=x+'px'; el.style.top=y+'px';
   el.style.zIndex=10+next;
@@ -240,7 +244,7 @@ setInterval(()=>{ if(!paused && !document.hidden) popup(); },1100);
 
 // full view
 const lb=document.getElementById('lb'), big=lb.querySelector('.big img'), side=lb.querySelector('.side');
-side.innerHTML=PICS.map((u,i)=>`<img src="${u}" data-i="${i}" alt="" loading="lazy">`).join('');
+side.innerHTML=PICS.map((u,i)=>`<img src="${small(u)}" data-i="${i}" alt="" loading="lazy">`).join('');
 function openAt(i){ i=(+i+PICS.length)%PICS.length; lb.dataset.i=i; big.src=PICS[i];
   side.querySelectorAll('img').forEach(m=>m.classList.toggle('on',+m.dataset.i===i));
   side.querySelector(`img[data-i="${i}"]`).scrollIntoView({block:'nearest',inline:'nearest'}); lb.classList.add('on'); }
