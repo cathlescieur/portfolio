@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cath lescieur</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
   /* ======= YOUR STYLE ======= */
   :root{
@@ -43,11 +43,17 @@
   .shelf::after{content:"";position:absolute;left:0;right:0;top:0;height:46px;transform-origin:top;transform:rotateX(90deg);background:linear-gradient(#f6f5f1,#ebe9e3)}
   .item{position:absolute;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   .item:hover{transform:rotate(0) translateY(-6px) scale(1.06);z-index:3}
-  .label{position:absolute;top:100%;left:0;margin-top:10px;width:220px;background:#fff;padding:6px 8px 8px 0;z-index:5;font-size:10px;line-height:1.4;opacity:0;transition:opacity .3s;pointer-events:none}
+  .label{position:absolute;top:100%;left:0;margin-top:10px;width:220px;background:#fff;padding:6px 8px 8px 0;z-index:5;font-size:11px;line-height:1.4;opacity:1;transition:opacity .3s;pointer-events:none}
   .zine.thesis::after{content:"";position:absolute;top:-30px;right:-34px;width:60px;height:40px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' fill='none' stroke='%23141414' stroke-linecap='round' stroke-linejoin='round'><path d='M3 30 C 16 27, 28 24, 40 21' stroke-width='2.2'/><path d='M45 9 L 48 33' stroke-width='3'/><path d='M36 15 L 57 27' stroke-width='3'/><path d='M37 27 L 56 14' stroke-width='3'/></svg>") no-repeat center/contain;pointer-events:none;z-index:3}
-  .label i{display:block}
+  .label i{display:inline}
+  .label .no{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.15em;color:var(--pink)}
+  .label > span{display:block}
+  .item:hover .label i{color:var(--pink)}
+  .item:hover .cover{box-shadow:0 22px 40px -18px rgba(0,0,0,.35)}
   .label span{color:var(--grey)}
   .item:hover .label{opacity:1}
+  .label .paperlabel{display:none}
+  .label br{display:none}
   .item:hover{z-index:20}
   .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.3;
     background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>")}
@@ -85,11 +91,14 @@
   .fade{position:fixed;inset:0;pointer-events:none;z-index:5;
         background:radial-gradient(ellipse at 65% 45%,transparent 35%,rgba(255,255,255,.9) 100%),
                    linear-gradient(to top,#fff 0%,rgba(255,255,255,0) 38%)}
-  .hero{position:fixed;left:28px;bottom:36px;z-index:6;pointer-events:none;max-width:none}
+  .hero{position:fixed;left:28px;top:70px;z-index:6;pointer-events:none;max-width:none}
+  .hero::before{content:"";position:absolute;inset:-14px -40px -14px -28px;background:linear-gradient(#fff 70%,rgba(255,255,255,0));z-index:-1}
   .hero .ln{white-space:nowrap}
   .hero h1{font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.3}
   .hero h1 em{color:var(--pink);transition:color .4s ease}
-  .hint{position:fixed;right:28px;bottom:36px;z-index:6;font-size:10px;color:var(--grey)}
+  .hint{margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#666}
+  .mail{position:fixed;left:28px;bottom:20px;z-index:6;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:#555;text-decoration:none;background:#fff;padding:2px 4px 2px 0}
+  .mail:hover{text-decoration:underline}
 
   /* ---- SPREADS shown as finished images (pages of two sizes) ---- */
   .book.contain .face{background-size:contain;background-color:transparent;box-shadow:none}
@@ -149,7 +158,13 @@
   #intro{position:fixed;inset:0;z-index:60;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;
          transition:transform .9s cubic-bezier(.6,.05,.3,1),opacity .6s ease .35s}
   #intro.done{transform:translateY(-105%);opacity:0;pointer-events:none}          /* the copy slides out of the machine */
-  #intro canvas{display:block;width:100%;height:100%}
+  #intro canvas{display:none}
+  #intro{flex-direction:column;transition:opacity .6s ease,transform .8s cubic-bezier(.7,0,.2,1)}
+  #intro .wm{font-style:italic;font-size:clamp(34px,5vw,64px);font-weight:400;letter-spacing:-.01em}
+  #intro .sub{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--grey);margin:18px 0 26px}
+  #intro .bar{width:min(220px,50vw);height:1px;background:#e6e6e6;position:relative;overflow:hidden}
+  #intro .bar i{position:absolute;inset:0;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+  #intro .num{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.3em;color:var(--pink);margin-top:12px;font-variant-numeric:tabular-nums}
   #intro .ct{position:absolute;left:0;right:0;bottom:4vh;text-align:center;font-size:10px;letter-spacing:.4em;color:#9e9e9e;font-variant-numeric:tabular-nums;text-transform:uppercase}
   /* ======= PHONES ======= */
   @media (max-width:700px){
@@ -158,10 +173,12 @@
     nav{display:flex;align-items:center;gap:18px;padding:14px 14px 0;height:62px!important}
     nav a,nav .name,nav .l:nth-of-type(n){position:static;left:auto;top:auto}
     nav .name{margin-right:auto}
-    .hero{left:14px;right:14px;bottom:18px;max-width:none}
+    .hero{left:14px;right:14px;top:66px;bottom:auto;max-width:none}
     .hero h1{font-size:15px}
-    .hint{display:none}
-    .label{display:none}
+    .hint{font-size:8.5px;letter-spacing:.1em;margin-top:6px}
+    .label{width:auto;max-width:42vw;font-size:9px;padding:4px 4px 4px 0}
+    .label > span{display:none}
+    .mail{left:14px;bottom:12px;font-size:12px}
     #viewer{gap:14px;padding:0 8px}
     .controls{gap:10px 18px;font-size:12px;flex-wrap:wrap;justify-content:center;align-items:center}
     .controls button{padding:8px 2px}
@@ -244,11 +261,11 @@
 </nav>
 
 <svg width="0" height="0" style="position:absolute"><filter id="toner"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6"/></filter></svg>
-<div id="intro"><canvas id="htc"></canvas></div>
+<div id="intro"><canvas id="htc"></canvas><div class="wm">cath lescieur</div><div class="sub">editorial projects · artistic research</div><div class="bar"><i id="ibar"></i></div><div class="num" id="inum">000</div></div>
 <div id="stage"><div id="plane"></div></div>
 <div class="fade"></div>
-<div class="hero"><h1><span class="ln">artist and writer working across</span><br><span class="ln"><em>editorial projects</em> and artistic research.</span></h1></div>
-<div class="hint">publications, newest to oldest · drag to explore · click to read</div>
+<div class="hero"><h1><span class="ln">artist and writer working across</span><br><span class="ln"><em>editorial projects</em> and artistic research.</span></h1><div class="hint">publications, newest to oldest · drag to explore · click to read</div></div>
+<a class="mail" href="mailto:cathlescieur@gmail.com">cathlescieur@gmail.com</a>
 
 <div id="zoom"><img id="zImg" alt=""><div class="zbar"><button id="zOut">−</button><span id="zPct">100%</span><button id="zIn">+</button><span>drag to move · scroll to zoom</span><button id="zClose">close ✕</button></div></div>
 <div id="viewer">
@@ -332,7 +349,7 @@ editorial.forEach((work,idx)=>{
   const el=document.createElement('div');
   el.className=`item zine p-${work.paper||'bond'}${work.thesis?' thesis':''}${work.binding==='top'?' top':''}`; el.style.setProperty('--tilt','0deg');
   el.dataset.type='zine'; el.dataset.i=idx;
-  const lab=`<div class="label"><i>${work.title}</i><span>${work.meta||'publication'}<br><span class="paperlabel">${specOf(work)}</span></span></div>`;
+  const lab=`<div class="label"><b class="no">${String(editorial.indexOf(work)+1).padStart(2,'0')} —</b> <i>${work.title}</i><span>${work.meta||'publication'}<br><span class="paperlabel">${specOf(work)}</span></span></div>`;
   if(work.format==="accordion"){
     el.innerHTML=work.pages.slice(0,5).map((u,k)=>`<div class="pn" style="--k:${k};--o:${k%2}" data-bg="${u}"></div>`).join('')+lab;
     el.classList.add('accordion');
@@ -347,10 +364,10 @@ editorial.forEach((work,idx)=>{
 function layout(){
   if(innerWidth<10) return setTimeout(layout,100);
   const vw=innerWidth, mobile=vw<700;
-  TOP=mobile?70:90;
+  TOP=mobile?150:200;
   const cols=mobile?3:4;   // desktop: 4 per row, big   // desktop: as many columns as fill the width
   const s=mobile?(vw*.5)/CELLW:Math.min(2,(vw-120)/(cols*CELLW));          // shrink cells to fit the window
-  const cw=mobile?CELLW*s:(vw-120)/cols, PX=17*Math.min(s,1.7), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+30:maxH+60*s;
+  const cw=mobile?CELLW*s:(vw-120)/cols, PX=17*Math.min(s,1.7), maxH=Math.max(...items.map(it=>(it.work.size||[5.5,8.5])[1]))*PX, ch=mobile?maxH+56:maxH+110*s;
   GW=cols*cw; GH=Math.ceil(items.length/cols)*ch + (mobile?220:300); // room so the last row can be dragged clear of the headline
   items.forEach((it,idx)=>{
     const [iw,ih]=it.work.size||[5.5,8.5]; const W=iw*PX, H=ih*PX; let CW=W;
@@ -421,11 +438,15 @@ if(innerWidth<700){ setTimeout(()=>{ tx=x=Math.max(0,(GW-innerWidth)/2)+10; },0)
   setTimeout(()=>{ done=true; intro.classList.add('done'); },6000);   // safety: the intro always lifts
   addEventListener('resize',()=>{ if(!done && innerWidth>10){ try{build()}catch(e){} } });
   intro.addEventListener('click',()=>intro.classList.add('done'));
+  { const bar=document.getElementById('ibar'), num=document.getElementById('inum'), t0=performance.now();
+    (function tick(now){ const p=Math.min(1,(now-t0)>2600?1:Math.min((now-t0)/1300, Math.max(.6,ready/n)));
+      bar.style.transform=`scaleX(${p})`; num.textContent=String(Math.round(p*100)).padStart(3,'0');
+      if(p<1&&!intro.classList.contains('done')) requestAnimationFrame(tick); else setTimeout(()=>intro.classList.add('done'),250); })(t0); }
 })();
 
 /* the pink word in the headline shifts colour as you move across the screen (or drag on a phone) */
 const heroEm=document.querySelector('.hero h1 em');
-function heroColour(fx,fy){ const h=275+fx*85, l=62+fy*10; heroEm.style.color=`hsl(${h%360} 70% ${l}%)`; }
+function heroColour(fx,fy){ heroEm.style.color='#FF0099'; }
 let heroLock=false;
 addEventListener('pointermove',e=>{ if(!heroLock) heroColour(e.clientX/innerWidth,e.clientY/innerHeight) });
 
@@ -446,7 +467,7 @@ function coverColour(it){
   return it.col;
 }
 items.forEach(it=>{
-  it.el.addEventListener('pointerenter',()=>{ const c=coverColour(it); if(c){heroLock=true; heroEm.style.color=c} });
+  it.el.addEventListener('pointerenter',()=>{ const c=coverColour(it); if(c){heroLock=true;} });
   it.el.addEventListener('pointerleave',()=>{ heroLock=false });
 });
 
@@ -508,7 +529,7 @@ function openAccordion(w){
   track.style.setProperty('--p',PW+'px');
   panels=[...track.children];
   panels.forEach((pn,k)=>pn.onclick=()=>{cur=k;update()});
-  {const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||''; if(c)heroEm.style.color=c;}
+  {const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||''; }
   vTitle.textContent=w.title; vMeta.textContent=w.meta; update(); viewer.classList.add('open');
 }
 function open(type,i){
@@ -531,7 +552,7 @@ function open(type,i){
     build(f); show(w);
   }
 }
-function show(w){const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||''; if(c)heroEm.style.color=c; vTitle.textContent=w.title;vMeta.textContent=w.meta; if(w.buy){vMeta.insertAdjacentHTML('beforeend',` <span class="pv">· a preview of selected spreads ·</span> <a class="buy" href="${w.buy}" target="_blank" rel="noopener">get the book at antenne books ↗</a>`)}book.classList.toggle('single',single);update();viewer.classList.add('open')}
+function show(w){const it=items.find(t=>t.work===w), c=it&&coverColour(it); vTitle.style.color=c||'';  vTitle.textContent=w.title;vMeta.textContent=w.meta; if(w.buy){vMeta.insertAdjacentHTML('beforeend',` <span class="pv">· a preview of selected spreads ·</span> <a class="buy" href="${w.buy}" target="_blank" rel="noopener">get the book at antenne books ↗</a>`)}book.classList.toggle('single',single);update();viewer.classList.add('open')}
 function go(d){cur=Math.max(0,Math.min(acc?panels.length-1:slides?leaves.length-1:leaves.length,cur+d));update()}
 function update(){
   loadNear();
