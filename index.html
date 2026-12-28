@@ -43,7 +43,7 @@
   .shelf::after{content:"";position:absolute;left:0;right:0;top:0;height:46px;transform-origin:top;transform:rotateX(90deg);background:linear-gradient(#f6f5f1,#ebe9e3)}
   .item{position:absolute;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   .item:hover{transform:rotate(0) translateY(-6px) scale(1.06);z-index:3}
-  .label{position:absolute;top:100%;left:0;margin-top:10px;width:220px;background:#fff;padding:6px 8px 8px 0;z-index:5;font-size:11px;line-height:1.4;opacity:1;transition:opacity .3s;pointer-events:none}
+  .label{position:absolute;top:100%;left:0;margin-top:10px;width:100%;min-width:120px;background:#fff;padding:6px 8px 8px 0;z-index:5;font-size:11px;line-height:1.4;opacity:1;transition:opacity .3s;pointer-events:none}
   .zine.thesis::after{content:"";position:absolute;top:-30px;right:-34px;width:60px;height:40px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' fill='none' stroke='%23141414' stroke-linecap='round' stroke-linejoin='round'><path d='M3 30 C 16 27, 28 24, 40 21' stroke-width='2.2'/><path d='M45 9 L 48 33' stroke-width='3'/><path d='M36 15 L 57 27' stroke-width='3'/><path d='M37 27 L 56 14' stroke-width='3'/></svg>") no-repeat center/contain;pointer-events:none;z-index:3}
   .label i{display:inline}
   .label .no{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.15em;color:var(--pink)}
@@ -52,6 +52,7 @@
   .item:hover .cover{box-shadow:0 22px 40px -18px rgba(0,0,0,.35)}
   .label span{color:var(--grey)}
   .item:hover .label{opacity:1}
+  @media (max-width:1200px){ .label > span{display:none} }
   .label .paperlabel{display:none}
   .label br{display:none}
   .item:hover{z-index:20}
