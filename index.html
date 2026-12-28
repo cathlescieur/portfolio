@@ -32,6 +32,8 @@
   #stage{position:fixed;inset:0;perspective:1400px;perspective-origin:50% 45%}
   #plane{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
   #stage .item{transform-style:preserve-3d}
+  /* the wall itself never catches clicks, only the publications do */
+  #plane{pointer-events:none} #plane .item{pointer-events:auto}
   /* book thickness: spine + bottom edge, only visible when the shelf tilts */
   .edge{position:absolute;top:0;left:0;height:100%;width:var(--t);transform-origin:left center;transform:rotateY(90deg);
         background:repeating-linear-gradient(90deg,#f3f1ec 0 1px,#dcd9d2 1px 2px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
@@ -488,12 +490,13 @@ const lim=()=>({X:Math.max(0,(GW-innerWidth)/2)+(innerWidth<700?10:0), Y:Math.ma
   requestAnimationFrame(loop);
 })();
 const P=e=>e.touches?e.touches[0]:e;
-const begin=e=>{down=true;moved=0;lx=P(e).clientX;ly=P(e).clientY;vx=vy=0;document.body.classList.add('dragging')};
+let pressed=null;   // the publication under the pointer when the click began
+const begin=e=>{pressed=e.target.closest&&e.target.closest('.item');down=true;moved=0;lx=P(e).clientX;ly=P(e).clientY;vx=vy=0;document.body.classList.add('dragging')};
 stage.addEventListener('mousedown',begin); stage.addEventListener('touchstart',begin,{passive:true});
 const mv=e=>{if(!down)return;const p=P(e),dx=p.clientX-lx,dy=p.clientY-ly;lx=p.clientX;ly=p.clientY;tx+=dx;ty+=dy;vx=dx;vy=dy;moved+=Math.abs(dx)+Math.abs(dy)};
 addEventListener('mousemove',mv); addEventListener('touchmove',mv,{passive:true});
 const up=e=>{if(!down)return;down=false;document.body.classList.remove('dragging');
-  const t=e.target.closest&&e.target.closest('.item'); if(t&&moved<6)open(t.dataset.type,+t.dataset.i)};
+  const t=(e.target.closest&&e.target.closest('.item'))||pressed; pressed=null; if(t&&moved<6)open(t.dataset.type,+t.dataset.i)};
 addEventListener('mouseup',up); addEventListener('touchend',up);
 addEventListener('wheel',e=>{if(!viewer.classList.contains('open')){tx-=e.deltaX;ty-=e.deltaY}},{passive:true});
 
